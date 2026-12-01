@@ -1628,6 +1628,7 @@ a.annex-link svg { width: 16px; height: 16px; }
     <p class="anim" style="max-width:860px; margin-bottom:18px;">No depende de nosotros: es información del club, y sin ella la Etapa 1 no arranca.</p>
     <div class="def-table anim">
       <div class="def-row def-row--head"><div>Tema</div><div>Qué tiene que definir el club</div><div>Nuestra propuesta de partida</div></div>
+      <div class="def-row"><h4>La USL</h4><p class="def-club" data-label="Qué tiene que definir el club">La confirmación de que está todo ok con la USL para avanzar con PSLSC ID.</p><p class="def-ours" data-label="Propuesta de partida">Si la USL pide algo, lo sumamos al plan.</p></div>
       <div class="def-row"><h4>La School</h4><p class="def-club" data-label="Qué tiene que definir el club">Categorías y rangos de edad. Packs: días, horarios, duración y sede. Cupo por grupo. Precio de la mensualidad y descuentos (hermanos, prepago). Fecha de apertura, calendario del período y coach de cada grupo.</p><p class="def-ours" data-label="Propuesta de partida">Una mensualidad por hijo, a la tarjeta, con packs por categoría.</p></div>
       <div class="def-row"><h4>Lo suelto</h4><p class="def-club" data-label="Qué tiene que definir el club">Qué es una clínica, cada cuánto, a qué precio, con qué cupo y si es abierta a no inscriptos. Si hay daycare, que pide consulta legal antes de venderlo.</p><p class="def-ours" data-label="Propuesta de partida">Se paga con saldo, por fecha y con cupo.</p></div>
       <div class="def-row"><h4>Los números</h4><p class="def-club" data-label="Qué tiene que definir el club">Cuánto bonifica cada pack de tokens y cuánto se regala por cada hito, con qué tope.</p><p class="def-ours" data-label="Propuesta de partida">Packs de 50, 100 y 250 tokens con bono en los grandes. Hitos con tope, regulables desde el panel.</p></div>
@@ -1649,7 +1650,7 @@ a.annex-link svg { width: 16px; height: 16px; }
       </div>
       <div class="anim" style="display:flex; flex-direction:column; gap:16px;">
         <div class="card card--sm card--accent-1"><div class="card-sub">Paso 1</div><h4 style="font-size:1.35rem; margin-bottom:8px;">Validar el enfoque</h4><p class="card-body">Una cuenta única para todo lo que el club vende, que empieza por la School.</p></div>
-        <div class="card card--sm card--accent-2"><div class="card-sub">Paso 2</div><h4 style="font-size:1.35rem; margin-bottom:8px;">Que el club cierre las definiciones de la School</h4><p class="card-body">Categorías, packs, cupos, precios y calendario; lo suelto, los números, la operación y lo legal. Sin eso la Etapa 1 no arranca.</p></div>
+        <div class="card card--sm card--accent-2"><div class="card-sub">Paso 2</div><h4 style="font-size:1.35rem; margin-bottom:8px;">Que el club cierre las definiciones de la School</h4><p class="card-body">El ok de la USL. Categorías, packs, cupos, precios y calendario; lo suelto, los números, la operación y lo legal. Sin eso la Etapa 1 no arranca.</p></div>
       </div>
     </div>
   </div>
@@ -1929,8 +1930,8 @@ const QA_ENTRIES = [
     answer: 'Las fechas son estimadas: ordenan el trabajo y se ajustan con las definiciones de la School. Etapa 1 de diciembre 2026 a febrero 2027, con piloto en febrero. Etapa 2 de marzo a mayo 2027. Etapa 3 de junio a septiembre 2027. Etapa 4 en 2028.'
   },
   {
-    keywords: ['definir', 'definiciones', 'qué tiene que definir', 'que tiene que definir', 'qué falta', 'que falta', 'pendiente', 'pendientes', 'depende', 'qué necesitan', 'que necesitan', 'necesitamos', 'clínica', 'clinica', 'clínicas', 'clinicas', 'daycare', 'rangos de edad', 'packs', 'cupos', 'cupo', 'categorías', 'categorias', 'calendario', 'waiver', 'consentimiento', 'consentimientos', 'abogado'],
-    answer: 'Para avanzar, el club tiene que definir cinco cosas; no depende de nosotros y sin ellas la Etapa 1 no arranca. La School: categorías y rangos de edad, packs (días, horarios, duración y sede), cupo por grupo, precio de la mensualidad y descuentos, fecha de apertura, calendario y coach de cada grupo. Lo suelto: qué es una clínica, cada cuánto, a qué precio y con qué cupo, y si hay daycare. Los números: cuánto bonifica cada pack de tokens y cuánto se regala por hito. La operación: quién coordina y aprueba, la cuenta de cobro del club, el contacto de cada coach y la coordinación con IT. Lo legal: waiver, consentimientos, datos médicos y términos revisados por el abogado del club, y la validación de los tokens. En cada punto dejamos una propuesta de partida para no empezar de cero.'
+    keywords: ['definir', 'definiciones', 'qué tiene que definir', 'que tiene que definir', 'qué falta', 'que falta', 'pendiente', 'pendientes', 'depende', 'qué necesitan', 'que necesitan', 'necesitamos', 'clínica', 'clinica', 'clínicas', 'clinicas', 'daycare', 'rangos de edad', 'packs', 'cupos', 'cupo', 'categorías', 'categorias', 'calendario', 'waiver', 'consentimiento', 'consentimientos', 'abogado', 'usl', 'liga', 'united soccer league', 'aprobación', 'aprobacion', 'permiso'],
+    answer: 'Para avanzar, el club tiene que definir seis cosas; no depende de nosotros y sin ellas la Etapa 1 no arranca. La USL: la confirmación de que está todo ok con la liga para avanzar con PSLSC ID. La School: categorías y rangos de edad, packs (días, horarios, duración y sede), cupo por grupo, precio de la mensualidad y descuentos, fecha de apertura, calendario y coach de cada grupo. Lo suelto: qué es una clínica, cada cuánto, a qué precio y con qué cupo, y si hay daycare. Los números: cuánto bonifica cada pack de tokens y cuánto se regala por hito. La operación: quién coordina y aprueba, la cuenta de cobro del club, el contacto de cada coach y la coordinación con IT. Lo legal: waiver, consentimientos, datos médicos y términos revisados por el abogado del club, y la validación de los tokens. En cada punto dejamos una propuesta de partida para no empezar de cero.'
   },
   {
     keywords: ['propuesta de partida', 'supuesto', 'supuestos', 'qué proponen', 'que proponen', 'punto de partida'],
@@ -1938,7 +1939,7 @@ const QA_ENTRIES = [
   },
   {
     keywords: ['próximos pasos', 'proximos pasos', 'siguiente paso', 'cómo seguimos', 'como seguimos', 'arrancar', 'empezar', 'comenzar', 'validar'],
-    answer: 'Son dos pasos. Uno: validar el enfoque, una cuenta única para todo lo que el club vende, que empieza por la School. Dos: que el club cierre las definiciones de la School (categorías, packs, cupos, precios y calendario, más lo suelto, los números, la operación y lo legal). Sin eso la Etapa 1 no arranca.'
+    answer: 'Son dos pasos. Uno: validar el enfoque, una cuenta única para todo lo que el club vende, que empieza por la School. Dos: que el club confirme que está todo ok con la USL y cierre las definiciones de la School (categorías, packs, cupos, precios y calendario, más lo suelto, los números, la operación y lo legal). Sin eso la Etapa 1 no arranca.'
   },
   {
     keywords: ['carnet', 'qr', 'credencial', 'identificación', 'identificacion'],
