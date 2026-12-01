@@ -1091,7 +1091,7 @@ svg.lucide { flex-shrink: 0; }
   background: rgba(255,255,255,0.02); overflow: hidden;
 }
 .def-row {
-  display: grid; grid-template-columns: 0.5fr 1.25fr 1.25fr; gap: 28px;
+  display: grid; grid-template-columns: 0.45fr 1.55fr 1fr; gap: 28px;
   padding: 14px 24px; border-bottom: 1px solid var(--border-subtle); align-items: start;
 }
 .def-row:last-child { border-bottom: none; }
@@ -1101,7 +1101,8 @@ svg.lucide { flex-shrink: 0; }
 }
 .def-row h4 { font-size: 1.2rem; margin: 0; }
 .def-row p { font-size: 0.95rem; line-height: 1.45; margin: 0; }
-.def-row p.def-ours { color: var(--text-primary); }
+.def-row p.def-club { color: var(--text-primary); }
+.def-row p.def-ours { color: var(--text-secondary); }
 
 a.annex-link { text-decoration: none; transition: border-color 0.3s, color 0.3s; }
 a.annex-link:hover { color: var(--text-primary); border-color: var(--text-secondary); }
@@ -1622,17 +1623,18 @@ a.annex-link svg { width: 16px; height: 16px; }
 
 <section class="slide" data-slide="11">
   <div class="slide-content">
-    <div class="label anim">05 · Lo que definimos juntos</div>
-    <h2 class="shimmer-text anim" style="font-size:2.2rem; margin-bottom:12px;">La plataforma es nuestra parte. Qué se vende lo define el club.</h2>
-    <p class="anim" style="max-width:820px; margin-bottom:22px;">Para no arrancar de cero, llevamos una propuesta de partida en cada punto. El club la confirma o la corrige.</p>
+    <div class="label anim">05 · Lo que define el club</div>
+    <h2 class="shimmer-text anim" style="font-size:2.2rem; margin-bottom:12px;">Para avanzar, el club tiene que definir esto.</h2>
+    <p class="anim" style="max-width:860px; margin-bottom:18px;">No depende de nosotros: es información del club, y sin ella la Etapa 1 no arranca.</p>
     <div class="def-table anim">
-      <div class="def-row def-row--head"><div>Tema</div><div>Qué falta definir</div><div>Nuestra propuesta de partida</div></div>
-      <div class="def-row"><h4>La School</h4><p data-label="Qué falta definir">Rangos de edad, packs (días, horarios, sedes), cupos y valor de la mensualidad.</p><p class="def-ours" data-label="Propuesta de partida">Una mensualidad por hijo, a la tarjeta, con packs por categoría.</p></div>
-      <div class="def-row"><h4>Lo suelto</h4><p data-label="Qué falta definir">Qué es una clínica, cada cuánto, a qué precio y si es abierta a no inscriptos. Si hay daycare.</p><p class="def-ours" data-label="Propuesta de partida">Se paga con saldo, por fecha y con cupo.</p></div>
-      <div class="def-row"><h4>Los números</h4><p data-label="Qué falta definir">Cuánto bonifica cada pack y cuánto se regala por cada hito.</p><p class="def-ours" data-label="Propuesta de partida">Packs de 50, 100 y 250 tokens con bono en los grandes. Hitos con tope, regulables desde el panel.</p></div>
-      <div class="def-row"><h4>La operación</h4><p data-label="Qué falta definir">Quién coordina, la cuenta de cobro del club y la coordinación con IT.</p><p class="def-ours" data-label="Propuesta de partida">Cobros a nombre del club. Una coordinadora carga las actividades. IT del club revisa y es dueño de los accesos.</p></div>
+      <div class="def-row def-row--head"><div>Tema</div><div>Qué tiene que definir el club</div><div>Nuestra propuesta de partida</div></div>
+      <div class="def-row"><h4>La School</h4><p class="def-club" data-label="Qué tiene que definir el club">Categorías y rangos de edad. Packs: días, horarios, duración y sede. Cupo por grupo. Precio de la mensualidad y descuentos (hermanos, prepago). Fecha de apertura, calendario del período y coach de cada grupo.</p><p class="def-ours" data-label="Propuesta de partida">Una mensualidad por hijo, a la tarjeta, con packs por categoría.</p></div>
+      <div class="def-row"><h4>Lo suelto</h4><p class="def-club" data-label="Qué tiene que definir el club">Qué es una clínica, cada cuánto, a qué precio, con qué cupo y si es abierta a no inscriptos. Si hay daycare, que pide consulta legal antes de venderlo.</p><p class="def-ours" data-label="Propuesta de partida">Se paga con saldo, por fecha y con cupo.</p></div>
+      <div class="def-row"><h4>Los números</h4><p class="def-club" data-label="Qué tiene que definir el club">Cuánto bonifica cada pack de tokens y cuánto se regala por cada hito, con qué tope.</p><p class="def-ours" data-label="Propuesta de partida">Packs de 50, 100 y 250 tokens con bono en los grandes. Hitos con tope, regulables desde el panel.</p></div>
+      <div class="def-row"><h4>La operación</h4><p class="def-club" data-label="Qué tiene que definir el club">Quién coordina y quién aprueba por el club. La cuenta de cobro a nombre del club. El contacto de cada coach. La coordinación con IT.</p><p class="def-ours" data-label="Propuesta de partida">Una coordinadora carga las actividades. IT del club revisa y es dueño de los accesos.</p></div>
+      <div class="def-row"><h4>Lo legal</h4><p class="def-club" data-label="Qué tiene que definir el club">Waiver, consentimientos, datos médicos que se piden y términos, revisados por el abogado del club. La validación de los tokens.</p><p class="def-ours" data-label="Propuesta de partida">Les pasamos la lista de textos y datos que pide la plataforma.</p></div>
     </div>
-    <div class="foot-note anim" style="margin-top:20px;"><i data-lucide="box"></i><span>La plataforma es la misma cualquiera sea la respuesta. Estas definiciones la llenan de contenido. Los números de la propuesta son un punto de partida para el producto, no un análisis financiero ni de negocio.</span></div>
+    <div class="foot-note anim" style="margin-top:18px;"><i data-lucide="flag"></i><span>La propuesta es solo para no empezar de cero: un punto de partida para el producto, no un análisis financiero ni de negocio.</span></div>
   </div>
   <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
 </section>
@@ -1647,7 +1649,7 @@ a.annex-link svg { width: 16px; height: 16px; }
       </div>
       <div class="anim" style="display:flex; flex-direction:column; gap:16px;">
         <div class="card card--sm card--accent-1"><div class="card-sub">Paso 1</div><h4 style="font-size:1.35rem; margin-bottom:8px;">Validar el enfoque</h4><p class="card-body">Una cuenta única para todo lo que el club vende, que empieza por la School.</p></div>
-        <div class="card card--sm card--accent-2"><div class="card-sub">Paso 2</div><h4 style="font-size:1.35rem; margin-bottom:8px;">Trabajar juntos las definiciones de la School</h4><p class="card-body">La oferta, lo suelto, los números y la operación, sobre nuestra propuesta de partida.</p></div>
+        <div class="card card--sm card--accent-2"><div class="card-sub">Paso 2</div><h4 style="font-size:1.35rem; margin-bottom:8px;">Que el club cierre las definiciones de la School</h4><p class="card-body">Categorías, packs, cupos, precios y calendario; lo suelto, los números, la operación y lo legal. Sin eso la Etapa 1 no arranca.</p></div>
       </div>
     </div>
   </div>
@@ -1927,16 +1929,16 @@ const QA_ENTRIES = [
     answer: 'Las fechas son estimadas: ordenan el trabajo y se ajustan con las definiciones de la School. Etapa 1 de diciembre 2026 a febrero 2027, con piloto en febrero. Etapa 2 de marzo a mayo 2027. Etapa 3 de junio a septiembre 2027. Etapa 4 en 2028.'
   },
   {
-    keywords: ['definir', 'definiciones', 'qué tiene que definir', 'que tiene que definir', 'qué falta', 'que falta', 'pendiente', 'pendientes', 'depende', 'clínica', 'clinica', 'clínicas', 'clinicas', 'daycare', 'rangos de edad', 'packs'],
-    answer: 'La plataforma es nuestra parte; qué se vende lo define el club. Faltan cuatro definiciones. La School: rangos de edad, packs, cupos y valor de la mensualidad. Lo suelto: qué es una clínica, cada cuánto, a qué precio, si es abierta, y si hay daycare. Los números: cuánto bonifica cada pack y cuánto se regala por hito. La operación: quién coordina, la cuenta de cobro del club y la coordinación con IT. Para cada punto llevamos una propuesta de partida que el club confirma o corrige.'
+    keywords: ['definir', 'definiciones', 'qué tiene que definir', 'que tiene que definir', 'qué falta', 'que falta', 'pendiente', 'pendientes', 'depende', 'qué necesitan', 'que necesitan', 'necesitamos', 'clínica', 'clinica', 'clínicas', 'clinicas', 'daycare', 'rangos de edad', 'packs', 'cupos', 'cupo', 'categorías', 'categorias', 'calendario', 'waiver', 'consentimiento', 'consentimientos', 'abogado'],
+    answer: 'Para avanzar, el club tiene que definir cinco cosas; no depende de nosotros y sin ellas la Etapa 1 no arranca. La School: categorías y rangos de edad, packs (días, horarios, duración y sede), cupo por grupo, precio de la mensualidad y descuentos, fecha de apertura, calendario y coach de cada grupo. Lo suelto: qué es una clínica, cada cuánto, a qué precio y con qué cupo, y si hay daycare. Los números: cuánto bonifica cada pack de tokens y cuánto se regala por hito. La operación: quién coordina y aprueba, la cuenta de cobro del club, el contacto de cada coach y la coordinación con IT. Lo legal: waiver, consentimientos, datos médicos y términos revisados por el abogado del club, y la validación de los tokens. En cada punto dejamos una propuesta de partida para no empezar de cero.'
   },
   {
     keywords: ['propuesta de partida', 'supuesto', 'supuestos', 'qué proponen', 'que proponen', 'punto de partida'],
-    answer: 'Nuestra propuesta de partida: una mensualidad por hijo, a la tarjeta, con packs por categoría; lo suelto se paga con saldo, por fecha y con cupo; packs de 50, 100 y 250 tokens con bono en los grandes e hitos con tope, regulables desde el panel; cobros a nombre del club, una coordinadora que carga las actividades y el IT del club como revisor y dueño de los accesos.'
+    answer: 'Para no empezar de cero, en cada punto dejamos una propuesta de partida que el club confirma o corrige: una mensualidad por hijo, a la tarjeta, con packs por categoría; lo suelto se paga con saldo, por fecha y con cupo; packs de 50, 100 y 250 tokens con bono en los grandes e hitos con tope, regulables desde el panel; una coordinadora que carga las actividades y el IT del club como revisor y dueño de los accesos. Es un punto de partida para el producto, no un análisis financiero ni de negocio. Las definiciones siguen siendo del club.'
   },
   {
     keywords: ['próximos pasos', 'proximos pasos', 'siguiente paso', 'cómo seguimos', 'como seguimos', 'arrancar', 'empezar', 'comenzar', 'validar'],
-    answer: 'Son dos pasos. Uno: validar el enfoque, una cuenta única para todo lo que el club vende, que empieza por la School. Dos: trabajar juntos las definiciones de la School sobre nuestra propuesta de partida. Es una idea para probar con la School; si funciona ahí, el resto del recorrido ya tiene base.'
+    answer: 'Son dos pasos. Uno: validar el enfoque, una cuenta única para todo lo que el club vende, que empieza por la School. Dos: que el club cierre las definiciones de la School (categorías, packs, cupos, precios y calendario, más lo suelto, los números, la operación y lo legal). Sin eso la Etapa 1 no arranca.'
   },
   {
     keywords: ['carnet', 'qr', 'credencial', 'identificación', 'identificacion'],
