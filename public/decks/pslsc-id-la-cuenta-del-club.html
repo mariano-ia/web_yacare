@@ -1104,9 +1104,6 @@ svg.lucide { flex-shrink: 0; }
 .def-row p.def-club { color: var(--text-primary); }
 .def-row p.def-ours { color: var(--text-secondary); }
 
-a.annex-link { text-decoration: none; transition: border-color 0.3s, color 0.3s; }
-a.annex-link:hover { color: var(--text-primary); border-color: var(--text-secondary); }
-a.annex-link svg { width: 16px; height: 16px; }
 
 @media (min-width: 901px) {
   .roadmap--4 { grid-template-columns: repeat(4, 1fr); }
@@ -1129,7 +1126,6 @@ a.annex-link svg { width: 16px; height: 16px; }
     letter-spacing: 0.12em; color: var(--text-muted);
   }
   .shot--side img { max-height: none; }
-  a.annex-link { font-size: 0.78rem; text-align: center; }
 }
 @media (max-width: 600px) {
   .rules { grid-template-columns: 1fr; }
@@ -1664,8 +1660,6 @@ a.annex-link svg { width: 16px; height: 16px; }
     <img src="../yacare-logotipo-horizontal-blanco.svg" alt="Yacaré" class="cover-logo anim">
     <h2 class="shimmer-text anim">Let's build PSLSC ID.</h2>
     <p class="anim" style="color:var(--text-secondary); font-size:1.1rem; margin-top:8px; max-width:640px; margin-left:auto; margin-right:auto;">La cuenta del club. Para la School hoy, para todo el club mañana.</p>
-    <div class="anim" style="margin-top:28px;"><a class="club-chip annex-link" href="pslsc-id-bases-del-producto.html">El detalle completo: las bases del producto <i data-lucide="arrow-right"></i></a></div>
-    <p class="anim" style="font-size:0.82rem; color:var(--text-muted); margin-top:12px; max-width:560px; margin-left:auto; margin-right:auto;">Arquitectura, reglas completas de los tokens, notificaciones, pantallas y alcance por etapa.</p>
     <div class="contact-row anim">
       <div class="contact-item"><i data-lucide="globe" style="width:16px; height:16px;"></i> yacare.io</div>
       <div class="contact-item"><i data-lucide="mail" style="width:16px; height:16px;"></i> contact@yacare.io</div>
@@ -1946,8 +1940,8 @@ const QA_ENTRIES = [
     answer: 'El carnet es el PSLSC ID de la familia en el teléfono: escudo, nombre, estado y un QR. Hoy identifica en la School. Más adelante lo puede leer un comercio amigo o el acceso del estadio.'
   },
   {
-    keywords: ['detalle', 'arquitectura', 'técnico', 'tecnico', 'tecnología', 'tecnologia', 'notificaciones', 'push', 'bases del producto', 'anexo', 'más información', 'mas informacion'],
-    answer: 'Esta presentación es la versión corta. El detalle completo (arquitectura, reglas de los tokens, notificaciones, todas las pantallas y el alcance por etapa) está en el deck Las bases del producto, enlazado en la lámina de cierre.'
+    keywords: ['detalle', 'arquitectura', 'técnico', 'tecnico', 'tecnología', 'tecnologia', 'notificaciones', 'push', 'más información', 'mas informacion'],
+    answer: 'Esta presentación cuenta la idea y la Etapa 1. Para el detalle técnico (arquitectura, notificaciones y todas las pantallas), escribí a contact@yacare.io.'
   },
   {
     keywords: ['análisis financiero', 'analisis financiero', 'financiero', 'financiera', 'negocio', 'modelo de negocio', 'rentable', 'rentabilidad', 'ingresos', 'margen', 'proyección', 'proyeccion'],
