@@ -304,7 +304,7 @@ html,body{margin:0;padding:0;background:#0B0D0B}
 
 /* semana */
 .carga .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:72px;align-items:end}
-.carga .wk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.carga .wk div{display:grid;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;justify-items:center;align-items:end;row-gap:6px;height:100%}
 .carga .wk i{display:block;width:100%;background:var(--sur3);border-radius:4px;height:var(--h)}
 .carga .wk .m i{background:var(--acc)}
 .carga .wk .p i{background:var(--sur2);border:1px dashed var(--line2)}
@@ -730,7 +730,7 @@ html,body{margin:0;padding:0;background:#0B0D0B}
     </div>
     <div class="why r">
       <div><span class="i">01</span><p><b>Ya pagan por rendir.</b> Botines, inscripciones, suplementos, gimnasio, entrenador.</p></div>
-      <div><span class="i">02</span><p><b>Ya miden.</b> Whoop o Apple Watch en la muñeca, Strava en el teléfono. Los datos existen; nadie los convierte en una decisión sobre qué comer.</p></div>
+      <div><span class="i">02</span><p><b>Ya miden.</b> Whoop o Apple Watch en la muñeca, Strava en el teléfono. Los datos existen; rara vez se convierten en una decisión sobre qué comer.</p></div>
       <div><span class="i">03</span><p><b>Lo que falta.</b> Criterio profesional entre consulta y consulta. Y una oferta pensada para el rugby y para el deportista argentino.</p></div>
     </div>
   </div>
@@ -748,7 +748,7 @@ html,body{margin:0;padding:0;background:#0B0D0B}
         <hr class="rule r">
         <div class="datablock r">
           <p>En un club de la URBA, el <b>46 %</b> de la energía del día entra en la cena. El <b>60 %</b> desayuna poco o nada. Los forwards llegan a la <b>mitad</b> del carbohidrato recomendado.</p>
-          <p class="small" style="margin-top:8px">Holway, 2024. Único dato publicado sobre rugby amateur argentino.</p>
+          <p class="small" style="margin-top:8px">Holway, 2024. Uno de los pocos estudios sobre rugby amateur argentino.</p>
         </div>
       </div>
       <div class="r">
@@ -941,7 +941,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 
 /* semana */
 .proto .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:96px;align-items:end;margin-top:10px}
-.proto .wk div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;height:100%}
+.proto .wk div{display:grid;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;justify-items:center;align-items:end;row-gap:7px;height:100%}
 .proto .wk i{display:block;width:100%;background:var(--sur3);border-radius:5px;height:var(--h)}
 .proto .wk .m i{background:var(--acc)}
 .proto .wk .now i{outline:1px solid var(--acc);outline-offset:2px}
@@ -1280,7 +1280,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class=&quot;ok&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>Rugby, segunda línea, club</div>
       <div class=&quot;ok&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>Masa y fuerza sin perder velocidad</div>
       <div class=&quot;ok&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>Cuatro sesiones, partido el sábado, cena 23:00</div>
-      <div class=&quot;ok&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>Casi todo lo que comés entra después de las 22</div>
+      <div class=&quot;ok&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>La mayor parte de lo que comés, después de las 22</div>
       <div class=&quot;ok&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>Sin novedades de salud</div>
     </div>
     <p class=&quot;note&quot;>Esto queda en tu perfil y lo podés corregir cuando quieras.</p>
@@ -1290,10 +1290,10 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 <div class=&quot;view&quot; data-view=&quot;ob-devolucion&quot; data-clock=&quot;21:19&quot; data-ob>
   <div class=&quot;hd&quot;><div><div class=&quot;k&quot;>Tomás · segunda línea · gratis</div><h1>Tu perfil deportivo</h1></div><span class=&quot;wm&quot;>CARGA</span></div>
   <div class=&quot;body&quot;>
-    <p class=&quot;lead&quot;>Cuatro sesiones y partido el sábado. Por lo que contaste, <b>cerca de la mitad de lo que comés entra después de las 22.</b> Para ganar masa, probablemente ahí esté el margen.</p>
+    <p class=&quot;lead&quot;>Cuatro sesiones y partido el sábado. Por lo que contaste, <b>la mayor parte de lo que comés entra después de las 22.</b> Para ganar masa, probablemente ahí esté el margen.</p>
     <div class=&quot;pts&quot;>
       <div><span class=&quot;i&quot;>01</span><div><b>Repartir la proteína</b><span>Hoy va casi toda a la cena. Repartida tiende a rendir más.</span></div></div>
-      <div><span class=&quot;i&quot;>02</span><div><b>Llegar comido al campo</b><span>Entrenar a las 20:30 con el almuerzo de las 13 explica el jueves fundido.</span></div></div>
+      <div><span class=&quot;i&quot;>02</span><div><b>Llegar comido al campo</b><span>Entrenar a las 20:30 con el almuerzo de las 13 puede ser parte del jueves fundido.</span></div></div>
       <div><span class=&quot;i&quot;>03</span><div><b>El sábado tiene plan propio</b><span>Previa, entretiempo, tercer tiempo. Hoy lo resolvés sobre la marcha.</span></div></div>
     </div>
     <div class=&quot;prof&quot;><div class=&quot;row&quot;><div><span class=&quot;k&quot;>Cómo te voy a hablar</span><b>Al grano y con números</b></div><span class=&quot;lnk&quot; data-nav=&quot;vos/medida&quot;>Ajustar</span></div><p>Lo leí en cómo escribís: pocos mensajes, el dato primero. Si no te representa, lo cambiás.</p></div>
@@ -1313,7 +1313,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg><div><b>Plan vivo, todos los días</b><span>Con los datos de tu reloj y el calendario del club.</span></div></div>
       <div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg><div><b>Chat con memoria</b><span>El asado, el viaje, el menú, los 15 minutos. Sin reproche.</span></div></div>
       <div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg><div><b>Semana de partido</b><span>Del martes al tercer tiempo, con una regla.</span></div></div>
-      <div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg><div><b>Tu nutricionista detrás</b><span>Cada regla la escribe y firma él. Si algo amerita una persona, lo mira él.</span></div></div>
+      <div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg><div><b>Tu nutricionista detrás</b><span>Cada regla la escribe y firma él. Si hace falta una persona, lo ve él o un médico.</span></div></div>
     </div>
     <p class=&quot;note&quot;>Primer mes de prueba. Después, mensual; cancelás cuando querés.</p>
     <div class=&quot;ob-foot&quot;>
@@ -1371,7 +1371,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
         <div class=&quot;mini&quot;><button class=&quot;pri&quot; data-sheet><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M5 12l5 5L20 7&quot;/></svg>Fue lo del plan</button><button data-sheet><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M4 8h3l2-3h6l2 3h3v11H4z&quot;/><circle cx=&quot;12&quot; cy=&quot;13&quot; r=&quot;3.5&quot;/></svg></button><button data-sheet><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><rect x=&quot;9&quot; y=&quot;3&quot; width=&quot;6&quot; height=&quot;11&quot; rx=&quot;3&quot;/><path d=&quot;M5 11a7 7 0 0 0 14 0M12 18v3&quot;/></svg></button></div></div></li>
       <li><span class=&quot;t&quot;>14:00</span><div><b>Previa</b><span>Hidratos fáciles, agua con sodio.</span></div></li>
       <li><span class=&quot;t&quot;>16:15</span><div><b>Entretiempo</b><span>Lo ensayado el martes. Nada nuevo.</span></div></li>
-      <li><span class=&quot;t&quot;>18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope acordado: tres.</span></div></li>
+      <li><span class=&quot;t&quot;>18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope acordado: tres latas.</span></div></li>
     </ol>
     <div class=&quot;sect&quot;><span class=&quot;k&quot;>Si cambia el día</span><div class=&quot;chips&quot;><button data-nav=&quot;chat&quot;>Cambió el horario</button><button data-nav=&quot;chat&quot;>No juego hoy</button><button data-nav=&quot;chat&quot;>Otra cosa</button></div></div>
     <button class=&quot;card tap&quot; data-nav=&quot;chat&quot;><div><span class=&quot;k&quot;>Mañana</span><div class=&quot;v&quot;>Te pregunto cómo jugaste y cómo dormiste. Dos minutos, en el chat.</div></div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></button>
@@ -1382,7 +1382,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
   <div class=&quot;hd&quot;><div><div class=&quot;k&quot;>Lun 20 abr · Primer día</div><h1>Hoy</h1></div><span class=&quot;wm&quot;>CARGA</span></div>
   <div class=&quot;body&quot;>
     <div class=&quot;sync&quot;><span><i>Whoop</i><b>Conectado</b></span><span><i>Peso</i><b>98,2 kg</b></span><span><i>Campo</i><b>Mar 20:30</b></span></div>
-    <div class=&quot;card&quot;><span class=&quot;k&quot;>Esta semana</span><div class=&quot;v&quot; style=&quot;margin-top:4px&quot;><b>Miro antes de cambiar.</b> Siete días viendo cómo comés y entrenás; el jueves te propongo el primer ajuste. Dos cosas desde ya, abajo.</div></div>
+    <div class=&quot;card&quot;><span class=&quot;k&quot;>Esta semana</span><div class=&quot;v&quot; style=&quot;margin-top:4px&quot;><b>Miro antes de cambiar.</b> Siete días viendo cómo comés y entrenás; después te propongo el primer ajuste. Dos cosas desde ya, abajo.</div></div>
     <div class=&quot;sect&quot;><span class=&quot;k&quot;>Mañana · martes · campo 20:30</span>
     <ol class=&quot;plan&quot;>
       <li><span class=&quot;t&quot;>13:00</span><div><b>Almuerzo</b><span>Como siempre. Sacale una foto si querés; no es obligatorio.</span></div></li>
@@ -1399,12 +1399,12 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
   <div class=&quot;body&quot;>
     <button class=&quot;card warn tap&quot; data-nav=&quot;chat&quot;><div><span class=&quot;k&quot;>Revisión humana abierta</span><div class=&quot;v&quot;>Lo mira tu nutricionista antes del jueves 25. Mientras, el plan sigue igual, sin cambios para abajo. <b>Ver en el chat</b></div></div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; style=&quot;color:var(--warn)&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></button>
     <div class=&quot;sync&quot;><span><i>Whoop</i><b>48 %</b></span><span><i>Sueño</i><b>5 h 50</b></span><span><i>Gym</i><b>13:00</b></span></div>
-    <div class=&quot;card&quot;><span class=&quot;k&quot;>Carga de hoy</span><div class=&quot;bar&quot;><i style=&quot;--w:55%&quot;></i></div><div class=&quot;v&quot;><b>Mantenimiento.</b> Gym al mediodía como siempre. Sin ajustes hasta que lo revise él.</div></div>
+    <div class=&quot;card&quot;><span class=&quot;k&quot;>Carga de hoy</span><div class=&quot;bar&quot;><i style=&quot;--w:55%&quot;></i></div><div class=&quot;v&quot;><b>Sin recortes.</b> Gym al mediodía como siempre. Sin ajustes hasta que lo revise él.</div></div>
     <ol class=&quot;plan&quot;>
       <li class=&quot;done&quot;><span class=&quot;t&quot;>07:30</span><div><b>Desayuno</b><span>Avena con yogur, huevos, fruta.</span></div></li>
       <li class=&quot;hl&quot;><span class=&quot;t&quot;>12:00</span><div><b>Antes del gym</b><span>Fruta y tostadas.</span></div></li>
       <li><span class=&quot;t&quot;>14:00</span><div><b>Almuerzo</b><span>Carne, arroz, verduras. Porción grande, no menos.</span></div></li>
-      <li><span class=&quot;t&quot;>21:30</span><div><b>Cena</b><span>Pastas con pollo. Y dormir: hoy pesa más que la comida.</span></div></li>
+      <li><span class=&quot;t&quot;>21:30</span><div><b>Cena</b><span>Pastas con pollo. Y dormir: hoy cuenta tanto como la comida.</span></div></li>
     </ol>
     <div class=&quot;sect&quot;><span class=&quot;k&quot;>Si cambia el día</span><div class=&quot;chips&quot;><button data-nav=&quot;chat&quot;>Hoy no entreno</button><button data-nav=&quot;chat&quot;>Me siento peor</button><button data-nav=&quot;chat&quot;>Otra cosa</button></div></div>
   </div>
@@ -1450,7 +1450,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class=&quot;r2 hl&quot;><span class=&quot;t&quot;>Sáb 11:30</span><div><b>Comida de partido</b><span>Cuatro horas antes. Conocida.</span></div></div>
       <div class=&quot;r2 hl&quot;><span class=&quot;t&quot;>14:00</span><div><b>Previa</b><span>Hidratos fáciles, agua con sodio.</span></div></div>
       <div class=&quot;r2 hl&quot;><span class=&quot;t&quot;>16:15</span><div><b>Entretiempo</b><span>Lo ensayado el martes. Nada nuevo.</span></div></div>
-      <div class=&quot;r2&quot;><span class=&quot;t&quot;>18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope acordado: tres.</span></div></div>
+      <div class=&quot;r2&quot;><span class=&quot;t&quot;>18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope acordado: tres latas.</span></div></div>
     </div>
     <div class=&quot;card&quot;><span class=&quot;k&quot;>Ensayado esta semana</span><div class=&quot;v&quot;>Entretiempo probado el martes. Comida de partido: la misma de los últimos tres partidos. <b>El sábado no se prueba nada.</b></div></div>
     <div class=&quot;sect&quot;><span class=&quot;k&quot;>Próximo</span>
@@ -1465,15 +1465,15 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 <div class=&quot;view&quot; data-view=&quot;semana-guard&quot; data-tab=&quot;semana&quot; data-clock=&quot;09:14&quot; data-next=&quot;Antes del gym · 12:00|Fruta y tostadas.|en 2 h 45&quot; data-when=&quot;Lun 22 · 09:14&quot;>
   <div class=&quot;hd&quot;><div><div class=&quot;k&quot;>Partido sáb 27 · 15:30 · visitante</div><h1>Semana de partido</h1></div><span class=&quot;wm&quot;>CARGA</span></div>
   <div class=&quot;body&quot;>
-    <button class=&quot;card warn tap&quot; data-nav=&quot;chat&quot;><div><span class=&quot;k&quot;>Plan en mantenimiento</span><div class=&quot;v&quot;>Hasta la revisión del jueves no hay carga extra ni ajustes para abajo. La semana de partido sigue con lo conocido.</div></div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; style=&quot;color:var(--warn)&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></button>
+    <button class=&quot;card warn tap&quot; data-nav=&quot;chat&quot;><div><span class=&quot;k&quot;>Plan sin recortes</span><div class=&quot;v&quot;>Hasta la revisión del jueves no hay ajustes para abajo. La semana de partido sigue con lo conocido.</div></div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; style=&quot;color:var(--warn)&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></button>
     <div class=&quot;card&quot;><span class=&quot;k&quot;>Carga de hidratos por día · sesiones</span>
       <div class=&quot;wk&quot;>
         <div class=&quot;now&quot;><i style=&quot;--h:55%&quot;></i><span>Lun</span><em>Gym</em></div>
         <div><i style=&quot;--h:60%&quot;></i><span>Mar</span><em>Campo</em></div>
         <div><i style=&quot;--h:55%&quot;></i><span>Mié</span><em>Gym</em></div>
-        <div><i style=&quot;--h:60%&quot;></i><span>Jue</span><em>Campo</em></div>
-        <div><i style=&quot;--h:65%&quot;></i><span>Vie</span><em>—</em></div>
-        <div class=&quot;m&quot;><i style=&quot;--h:75%&quot;></i><span>Sáb</span><em>Partido</em></div>
+        <div><i style=&quot;--h:78%&quot;></i><span>Jue</span><em>Campo</em></div>
+        <div><i style=&quot;--h:88%&quot;></i><span>Vie</span><em>—</em></div>
+        <div class=&quot;m&quot;><i style=&quot;--h:100%&quot;></i><span>Sáb</span><em>Partido</em></div>
         <div><i style=&quot;--h:50%&quot;></i><span>Dom</span><em>—</em></div>
       </div>
     </div>
@@ -1512,8 +1512,8 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     <div class=&quot;thread&quot; data-chatthread>
       <span class=&quot;day&quot;>Martes 9</span>
       <div class=&quot;msg me&quot;>Hoy después de entrenar hay asado en el club</div>
-      <div class=&quot;msg them&quot;>Dale. Venís de un lunes tranquilo y mañana no entrenás: esta noche no te cambia nada.</div>
-      <div class=&quot;msg them&quot;>Carne y guarnición, agua entre copas. No te quedes sin comer esperando: salís 22:30 y comer a la 1 es lo que te cuesta el jueves.</div>
+      <div class=&quot;msg them&quot;>Dale. Venís de un lunes tranquilo y mañana no tenés campo: esta noche no cambia mucho.</div>
+      <div class=&quot;msg them&quot;>Carne y guarnición, agua entre copas. No te quedes sin comer esperando: salís 22:30 y comer a la 1 probablemente te cueste el jueves.</div>
       <div class=&quot;msg them&quot;>Mañana a las 9 te paso cómo arrancar el día.</div>
       <span class=&quot;day&quot;>Miércoles 10</span>
       <div class=&quot;msg them&quot;><span class=&quot;lab&quot;>Aviso · 09:00</span>Buen día. Ayer comiste tarde: desayuno completo y agua. El resto del día sigue igual.</div>
@@ -1532,7 +1532,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     <div class=&quot;thread&quot; data-chatthread>
       <span class=&quot;day&quot;>Lunes 22 · 09:10</span>
       <div class=&quot;msg them&quot;>Tomás, antes de seguir. En quince días bajaste cerca de 2 kg y en tres check-ins seguidos marcaste cansancio alto. Puede ser muchas cosas, y no me corresponde interpretarlo.</div>
-      <div class=&quot;msg them&quot;>Lo que hago: dejo el plan en mantenimiento, sin ajustes para abajo, y se lo paso a tu nutricionista. Lo va a mirar antes del jueves.</div>
+      <div class=&quot;msg them&quot;>Lo que hago: dejo el plan sin ajustes para abajo y se lo paso a tu nutricionista. Lo va a mirar antes del jueves.</div>
       <div class=&quot;msg them&quot;>Si aparece mareo, fiebre o te sentís mal, no esperes al jueves: médico.</div>
       <div class=&quot;sys&quot;><span class=&quot;k&quot;>Revisión humana abierta</span>Lo mira él antes del jueves 25. <span>Mientras, el plan sigue igual, sin cambios para abajo.</span></div>
       <div class=&quot;msg me&quot;>Dormí mal toda la semana, mucho laburo. No me enfermé</div>
@@ -1565,7 +1565,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
   <div class=&quot;body&quot;>
     <div class=&quot;thread&quot;>
       <span class=&quot;day&quot;>Hoy · 21:16</span>
-      <div class=&quot;msg them&quot;>Última, y es por tu seguridad, no por curiosidad: ¿alguna lesión en curso, medicación o algo de salud que tenga que saber antes de proponerte nada?</div>
+      <div class=&quot;msg them&quot;>Última, y es por tu seguridad, no por curiosidad: ¿alguna lesión en curso, medicación, suplementos o algo de salud que tenga que saber antes de proponerte nada?</div>
       <div class=&quot;msg me&quot;>Nada. Un tobillo el año pasado, ya está</div>
       <div class=&quot;msg them&quot;>Listo. Tu perfil está en Vos.</div>
     </div>
@@ -1578,7 +1578,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 <div class=&quot;view&quot; data-view=&quot;vos&quot; data-tab=&quot;vos&quot; data-clock=&quot;12:30&quot; data-next=&quot;Antes de salir · 17:30|Tostadas con dulce y banana.|en 5 h&quot; data-when=&quot;Jue 11 · 12:30&quot;>
   <div class=&quot;hd&quot;><div><div class=&quot;k&quot;>Tomás · 29 · segunda línea · 98 kg</div><h1>Vos</h1></div><span class=&quot;wm&quot;>CARGA</span></div>
   <div class=&quot;body&quot;>
-    <button class=&quot;prof&quot; data-nav=&quot;vos/perfil&quot; style=&quot;width:100%&quot;><div class=&quot;row&quot;><div><span class=&quot;k&quot;>Perfil deportivo</span><b>Masa y fuerza, sin perder movilidad</b></div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; style=&quot;color:var(--mu);width:18px;height:18px&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></div><p>Gym lun y mié · campo mar y jue 20:30 · partido sáb · cena 23:00</p></button>
+    <button class=&quot;prof&quot; data-nav=&quot;vos/perfil&quot; style=&quot;width:100%&quot;><div class=&quot;row&quot;><div><span class=&quot;k&quot;>Perfil deportivo</span><b>Masa y fuerza, sin perder velocidad</b></div><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot; style=&quot;color:var(--mu);width:18px;height:18px&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></div><p>Gym lun y mié · campo mar y jue 20:30 · partido sáb · cena 23:00</p></button>
     <div class=&quot;sect&quot;><span class=&quot;k&quot;>Tu temporada</span>
       <div class=&quot;list&quot;>
         <button data-nav=&quot;vos/evolucion&quot; data-lock><b>Evolución</b><span class=&quot;v&quot;>98,4 kg · +1,1 en 8 sem</span><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></button>
@@ -1607,10 +1607,10 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
   <div class=&quot;hd bk&quot;><button class=&quot;bkb&quot; data-nav=&quot;vos&quot;><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 5l-7 7 7 7&quot;/></svg>Vos</button><span class=&quot;ttl&quot;>Perfil deportivo</span><span class=&quot;sp&quot;></span></div>
   <div class=&quot;body&quot;>
     <span class=&quot;k&quot;>Tomás · 29 · segunda línea · 98 kg</span>
-    <p class=&quot;lead&quot; style=&quot;margin-top:-6px&quot;>Cuatro sesiones y partido el sábado. Por lo que contaste, <b>cerca de la mitad de lo que comés entra después de las 22.</b> Para ganar masa, probablemente ahí esté el margen.</p>
+    <p class=&quot;lead&quot; style=&quot;margin-top:-6px&quot;>Cuatro sesiones y partido el sábado. Por lo que contaste, <b>la mayor parte de lo que comés entra después de las 22.</b> Para ganar masa, probablemente ahí esté el margen.</p>
     <div class=&quot;pts&quot;>
       <div><span class=&quot;i&quot;>01</span><div><b>Repartir la proteína</b><span>Hoy va casi toda a la cena. Repartida tiende a rendir más.</span></div></div>
-      <div><span class=&quot;i&quot;>02</span><div><b>Llegar comido al campo</b><span>Entrenar a las 20:30 con el almuerzo de las 13 explica el jueves fundido.</span></div></div>
+      <div><span class=&quot;i&quot;>02</span><div><b>Llegar comido al campo</b><span>Entrenar a las 20:30 con el almuerzo de las 13 puede ser parte del jueves fundido.</span></div></div>
       <div><span class=&quot;i&quot;>03</span><div><b>El sábado tiene plan propio</b><span>Previa, entretiempo, tercer tiempo. Hoy lo resolvés sobre la marcha.</span></div></div>
     </div>
     <div class=&quot;list&quot;>
@@ -1632,7 +1632,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class=&quot;v&quot; style=&quot;margin-top:6px&quot;>Subida lenta y sostenida, compatible con el objetivo de masa. La línea punteada es tu promedio semanal; el día a día no lo mires.</div></div>
     <div>
       <div class=&quot;ev&quot;><b>Energía percibida</b><span class=&quot;v&quot;>7,4 / 10</span><span>Venías de 6,1 en abril.</span></div>
-      <div class=&quot;ev&quot;><b>Sueño</b><span class=&quot;v&quot;>6 h 40</span><span>Sigue corto. Probablemente sea lo que más te frena.</span></div>
+      <div class=&quot;ev&quot;><b>Sueño</b><span class=&quot;v&quot;>6 h 40</span><span>Sigue corto. Probablemente te esté frenando.</span></div>
       <div class=&quot;ev&quot;><b>Adherencia</b><span class=&quot;v&quot;>5 de 7 días</span><span>Lo típico tuyo. No hace falta más.</span></div>
       <div class=&quot;ev&quot;><b>Rendimiento en partido</b><span class=&quot;v&quot;>7 · 8 · 6 · 8</span><span>Tu nota de los últimos cuatro partidos.</span></div>
       <div class=&quot;ev&quot;><b>Digestión</b><span class=&quot;v&quot;>Sin molestias</span><span>Ningún partido con problemas desde abril.</span></div>
@@ -1665,13 +1665,13 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     <div>
       <div class=&quot;fld&quot;><span class=&quot;k&quot;>Hipótesis</span><p>Comer algo a las 17:30 <b>te deja mejor para entrenar</b> que ir solo con el almuerzo.</p></div>
       <div class=&quot;fld&quot;><span class=&quot;k&quot;>Se mide</span><p>Energía al entrar (1 a 10), segunda mitad, hambre a la noche.</p></div>
-      <div class=&quot;fld&quot;><span class=&quot;k&quot;>Cómo</span><p>Cuatro semanas, alternando martes y jueves. Te pregunto al salir del campo, en el chat.</p></div>
+      <div class=&quot;fld&quot;><span class=&quot;k&quot;>Cómo</span><p>Cuatro semanas, cambiando qué día va con merienda. Te pregunto al salir del campo, en el chat.</p></div>
     </div>
     <div class=&quot;card&quot;><span class=&quot;k&quot;>4 semanas · alternando · 6 de 8 sesiones</span><div class=&quot;bar&quot;><i style=&quot;--w:75%&quot;></i></div>
       <div class=&quot;res&quot;><div><span class=&quot;k&quot;>Con merienda</span><b>7,8<small>/ 10</small></b></div><div><span class=&quot;k&quot;>Sin merienda</span><b>6,2<small>/ 10</small></b></div></div>
       <div class=&quot;v&quot; style=&quot;margin-top:10px&quot;>Seis sesiones no alcanzan para afirmar nada. Dos más y lo cerramos.</div></div>
-    <div class=&quot;var&quot;><span class=&quot;k&quot;>Próximo, si querés</span><p>¿El café antes del partido te sirve o te acelera? Lo aprueba él antes de arrancar.</p></div>
-    <p class=&quot;note&quot;>Un experimento a la vez. Nunca en semana de partido sin su aprobación.</p>
+    <div class=&quot;var&quot;><span class=&quot;k&quot;>Próximo, si querés</span><p>¿El café antes del partido te sirve o te acelera? Primero se prueba en el gym. Lo aprueba él.</p></div>
+    <p class=&quot;note&quot;>Un experimento a la vez, aprobado por él. Nunca el día de partido.</p>
   </div>
 </div>
 
@@ -1687,7 +1687,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <button><b>Progreso</b><span class=&quot;v&quot;>Un número contra el objetivo</span><svg class=&quot;ic&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 6l6 6-6 6&quot;/></svg></button>
     </div>
     <div class=&quot;var&quot;><span class=&quot;k&quot;>Así te llega hoy · al grano</span><p>Hoy carga alta. Pastas al llegar, no a la 1.</p></div>
-    <div class=&quot;var&quot; style=&quot;border-style:dashed&quot;><span class=&quot;k&quot; style=&quot;color:var(--mu)&quot;>Si pedís contexto</span><p style=&quot;color:var(--tx2)&quot;>Último entrenamiento fuerte antes del sábado y recuperación en 61 %: por eso hoy la carga es alta. Cená pastas al llegar; comer a la 1 es lo que te está costando el jueves.</p></div>
+    <div class=&quot;var&quot; style=&quot;border-style:dashed&quot;><span class=&quot;k&quot; style=&quot;color:var(--mu)&quot;>Si pedís contexto</span><p style=&quot;color:var(--tx2)&quot;>Último entrenamiento fuerte antes del sábado: por eso hoy la carga es alta. Con 61 % de recuperación, cama temprano. Cená pastas al llegar; comer a la 1 probablemente te esté costando el jueves.</p></div>
     <p class=&quot;note&quot;>Esto cambia cómo te acompaño. No cambia tu plan.</p>
   </div>
 </div>
@@ -1773,8 +1773,8 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     <div>
       <div class=&quot;fld&quot;><span class=&quot;k&quot;>Protocolos</span><p>Dieciséis vigentes para rugby amateur de club: plan base, tipo de día, semana de partido, asado, viaje, señales.</p></div>
       <div class=&quot;fld&quot;><span class=&quot;k&quot;>Supervisión</span><p>Cada respuesta se puede rastrear hasta la regla y la versión que la originó. Él revisa una muestra todas las semanas.</p></div>
-      <div class=&quot;fld&quot;><span class=&quot;k&quot;>Señales</span><p>Si algo amerita una persona, el plan se frena y lo mira él. Nunca se profundiza una restricción con una alarma encendida.</p></div>
-      <div class=&quot;fld&quot;><span class=&quot;k&quot;>Límites</span><p>No diagnostica. No indica medicación ni suplementos fuera de su lista. No da planes a menores ni con patología declarada.</p></div>
+      <div class=&quot;fld&quot;><span class=&quot;k&quot;>Señales</span><p>Si algo amerita una persona, el plan se frena y lo mira él o un médico. Nunca se profundiza una restricción con una alarma encendida.</p></div>
+      <div class=&quot;fld&quot;><span class=&quot;k&quot;>Límites</span><p>No diagnostica. No indica medicación ni suplementos fuera de su lista. No da planes a menores, embarazadas ni con patología declarada.</p></div>
     </div>
     <div class=&quot;prof&quot;><div class=&quot;row&quot;><div><span class=&quot;k&quot;>Tu nutricionista</span><b>Nutricionista deportivo</b></div><span class=&quot;lnk&quot;>Ver equipo</span></div><p>Matrícula, trayectoria y equipo. Si pide verte en consulta, te avisa por acá.</p></div>
   </div>
@@ -1820,10 +1820,10 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     'hoy-normal':{t:'Hoy · jueves de semana de partido',c:'Hoy',d:'El plan vivo del día: datos del reloj, carga, comidas con horario y la que sigue con sus tres formas de registrar. Abajo, qué hacer si cambia el día y el puente a la semana.',s:'Probá <b>Se cancela el campo</b>: el plan se reacomoda. <b>Ceno afuera</b> abre el chat con el pedido ya hecho. El punto en Chat es el aviso de las 16:30 sin leer.'},
     'hoy-partido':{t:'Hoy · día de partido',c:'Hoy',d:'El sábado el plan es una línea de tiempo: comida de partido, previa, entretiempo y tercer tiempo con regla. Nada nuevo ese día.',s:'Mañana el chat pregunta cómo jugó y cómo dormió: así se cierra el loop semanal.'},
     'hoy-primero':{t:'Hoy · primer día',c:'Hoy',d:'Recién terminó la charla y conectó el reloj. La primera semana el asistente mira antes de cambiar; pide dos cosas y nada más.',s:'Para el estilo &quot;al grano&quot; de Tomás: corto, con la acción. Un &quot;paso a paso&quot; vería lo mismo con más reaseguro.'},
-    'hoy-guard':{t:'Hoy · con una señal abierta',c:'Hoy',d:'Arriba, el banner de revisión humana: lo mira el nutricionista antes del jueves. La carga pasa a mantenimiento. El resto del día sigue igual.',s:'El banner lleva al chat, donde está la conversación de la señal. No desaparece hasta que él cierre el caso.'},
+    'hoy-guard':{t:'Hoy · con una señal abierta',c:'Hoy',d:'Arriba, el banner de revisión humana: lo mira el nutricionista antes del jueves. La carga no baja. El resto del día sigue igual.',s:'El banner lleva al chat, donde está la conversación de la señal. No desaparece hasta que él cierre el caso.'},
     'hoy-gratis':{t:'Hoy · vista previa',c:'Hoy · estado gratis',d:'Quien terminó la charla y no empezó ve la estructura del producto, no el contenido: dónde va a vivir el plan y qué ya se sabe de él.',s:'Toda la invitación lleva a <b>Empezar</b>. El perfil deportivo sigue disponible en Vos.'},
     'semana':{t:'Semana de partido',c:'Semana',d:'La carga de cada día con las sesiones debajo, la línea de tiempo del martes al tercer tiempo, lo ensayado y lo que viene.',s:'Cuando no hay partido, esta pantalla es el calendario de sesiones con la carga de cada día. Running usa la misma estructura con otro protocolo.'},
-    'semana-guard':{t:'Semana · plan en mantenimiento',c:'Semana',d:'La señal abierta se nota también acá: sin carga extra, sin ajustes para abajo, y la revisión del jueves como hito de la semana.',s:'El viaje del sábado tiene su propia línea: hay protocolo de viaje.'},
+    'semana-guard':{t:'Semana · plan sin recortes',c:'Semana',d:'La señal abierta se nota también acá: sin recortes, la carga del partido intacta y la revisión del jueves como hito de la semana.',s:'El viaje del sábado tiene su propia línea: hay protocolo de viaje.'},
     'semana-gratis':{t:'Semana · vista previa',c:'Semana · estado gratis',d:'Qué es la semana de partido, con el gráfico atenuado como anticipo.',s:''},
     'chat':{t:'Chat · el asado del martes',c:'Chat',d:'Un solo hilo con memoria. Los avisos proactivos entran acá como mensajes marcados. El asado se resuelve con contexto, sin reproche.',s:'Arriba, &quot;lo que tengo en cuenta&quot; muestra la memoria que usa. Las respuestas rápidas son del motor; el estilo decide cuántas se muestran.'},
     'chat-guard':{t:'Chat · una señal, un humano',c:'Chat',d:'Dos señales juntas frenan el plan y abren una revisión. El asistente dice qué vio, qué hace y cuándo ir al médico. No interpreta.',s:'Llega siempre, cualquiera sea la frecuencia configurada. La redacción se adapta al estilo; la seguridad no.'},
@@ -1831,7 +1831,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     'chat-gratis':{t:'Chat · estado gratis',c:'Chat · estado gratis',d:'El hilo de la charla queda, en modo lectura. La conversación sigue cuando empieza.',s:''},
     'vos':{t:'Vos',c:'Vos',d:'La temporada y cómo trabajamos. Arriba el perfil deportivo; después evolución, pasaporte y Lab; luego a tu medida, registro y conexiones; al final la cuenta.',s:'En estado gratis, lo que no está disponible se ve igual, apagado, con &quot;al empezar&quot;.'},
     'vos-perfil':{t:'Perfil deportivo',c:'Vos › Perfil deportivo',d:'La devolución de la charla, que queda como perfil editable: objetivo, semana tipo, salud. Compartible.',s:'Si algo cambia (lesión, viaje, objetivo), se cuenta en el chat y se actualiza acá.'},
-    'vos-evolucion':{t:'Evolución',c:'Vos › Evolución',d:'Tendencias, no decimales: peso semanal, energía, sueño, adherencia, rendimiento en partido, digestión. Sin grasa de balanza.',s:'Qué se muestra primero depende del ajuste &quot;Progreso&quot; de A tu medida.'},
+    'vos-evolucion':{t:'Evolución',c:'Vos › Evolución',d:'Tendencias, sin precisión falsa: peso semanal, energía, sueño, adherencia, rendimiento en partido, digestión. Sin grasa de balanza.',s:'Qué se muestra primero depende del ajuste &quot;Progreso&quot; de A tu medida.'},
     'vos-pasaporte':{t:'Pasaporte antropométrico',c:'Vos › Pasaporte',d:'Mediciones hechas por profesionales acreditados, comparables entre sí, con la próxima agendada.',s:'El informe le llega al nutricionista el mismo día. El aviso de medición abre esta pantalla.'},
     'vos-lab':{t:'Nutrition Lab',c:'Vos › Nutrition Lab',d:'Un experimento a la vez: hipótesis, qué se mide, cómo, resultado parcial leído con cautela y el próximo propuesto.',s:'Lo aprueba el profesional antes de arrancar. Las preguntas del experimento llegan por el chat al salir del campo.'},
     'vos-medida':{t:'A tu medida',c:'Vos › A tu medida',d:'La lectura del estilo en una frase y cinco ajustes: mensajes, avisos, el porqué, registro, progreso. El estilo elige los valores iniciales; la persona los mueve.',s:'Abajo, el mismo aviso de dos maneras. Nada de esto toca el plan.'},
@@ -1856,8 +1856,8 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     {q:'Segunda línea: scrum, contacto y mucho trabajo que no se ve. ¿Qué querés que cambie este año?',a:'Ganar masa sin ponerme lento. Y llegar mejor al sábado, los jueves estoy fundido',step:1,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b>',min:2},
     {q:'Son dos cosas distintas y las dos se trabajan. ¿Qué días entrenás, a qué hora, y a qué hora terminás cenando?',a:'Gym lunes y miércoles al mediodía. Campo martes y jueves 20:30. Ceno a las 23',step:2,half:true,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b> · 4 sesiones por semana · cena 23:00',min:4},
     {q:'¿Y el partido? ¿Siempre sábado? ¿Hay tercer tiempo después?',a:'Sábados, 15:30 o 13. Tercer tiempo casi siempre, con asado',step:2,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b> · 4 sesiones · partido sáb · tercer tiempo con asado',min:5},
-    {q:'Contame un día de semana normal: qué comés desde que te levantás hasta la cena.',a:'Café y nada. Al mediodía algo rápido en el trabajo. Después del campo ceno fuerte, tipo 23',step:3,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b> · 4 sesiones · partido sáb · <b>casi todo después de las 22</b>',min:7},
-    {q:'Última, y es por tu seguridad, no por curiosidad: ¿alguna lesión en curso, medicación o algo de salud que tenga que saber antes de proponerte nada?',a:'Nada. Un tobillo el año pasado, ya está',step:4,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b> · 4 sesiones · partido sáb · casi todo después de las 22 · sin novedades de salud',min:9},
+    {q:'Contame un día de semana normal: qué comés desde que te levantás hasta la cena.',a:'Café y nada. Al mediodía algo rápido en el trabajo. Después del campo ceno fuerte, tipo 23',step:3,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b> · 4 sesiones · partido sáb · <b>lo grueso después de las 22</b>',min:7},
+    {q:'Última, y es por tu seguridad, no por curiosidad: ¿alguna lesión en curso, medicación, suplementos o algo de salud que tenga que saber antes de proponerte nada?',a:'Nada. Un tobillo el año pasado, ya está',step:4,mem:'<b>Rugby · Segunda línea · Masa sin perder velocidad</b> · 4 sesiones · partido sáb · lo grueso después de las 22 · sin novedades de salud',min:9},
     {q:'Listo. Dame unos segundos: armo tu perfil con esto.',end:true,min:10}
   ];
   var ci=0, ctimer=null;
@@ -2000,7 +2000,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
     'Tengo tostadas y una banana':'Perfecto, eso. A las 17:30, no al salir. Después, campo y cena al llegar.',
     'Pasame opciones':'Kiosco: barrita de cereal y una banana; o galletitas de agua con queso; o un yogur bebible y fruta. Cualquiera a las 17:30.',
     'No voy a llegar a comer':'Entonces al llegar al club, antes de cambiarte: una banana o lo que haya. Mejor algo que nada. La cena, igual.',
-    'Ceno afuera':'¿Dónde? Si me mandás el menú o una foto, te digo qué pedir. Si no, regla corta: carne o pollo con guarnición con hidratos, agua, y hoy sin postre. No a la 1.',
+    'Ceno afuera':'¿Dónde? Si me mandás el menú o una foto, te digo qué pedir. Si no, regla corta: carne o pollo con guarnición con hidratos, y agua. No a la 1.',
     'Hay algo más':'Contame. Lo que me digas se lo paso tal cual a tu nutricionista, con lo demás.',
     'Entendido':'Bien. Hasta el jueves, lo del plan. Si aparece algo nuevo, escribime a cualquier hora.',
     'El sábado jugamos 15:30':'Anotado: sábado 15:30. El jueves te paso cómo viene la semana hasta el partido.',
@@ -2078,10 +2078,10 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 
       <div class="sb"><span>21:19</span><span>●●● ▮</span></div>
       <div class="apph"><div><div class="k">Tomás · segunda línea · gratis</div><h4>Tu perfil deportivo</h4></div><span class="wm">CARGA</span></div>
-      <p class="lead">Cuatro sesiones y partido el sábado. Por lo que contaste, <b>cerca de la mitad de lo que comés entra después de las 22.</b> Para ganar masa, probablemente ahí esté el margen.</p>
+      <p class="lead">Cuatro sesiones y partido el sábado. Por lo que contaste, <b>la mayor parte de lo que comés entra después de las 22.</b> Para ganar masa, probablemente ahí esté el margen.</p>
       <div class="pts">
         <div><span class="i">01</span><div><b>Repartir la proteína</b><span>Hoy va casi toda a la cena. Repartida tiende a rendir más.</span></div></div>
-        <div><span class="i">02</span><div><b>Llegar comido al campo</b><span>Entrenar a las 20:30 con el almuerzo de las 13 explica el jueves fundido.</span></div></div>
+        <div><span class="i">02</span><div><b>Llegar comido al campo</b><span>Entrenar a las 20:30 con el almuerzo de las 13 puede ser parte del jueves fundido.</span></div></div>
         <div><span class="i">03</span><div><b>El sábado tiene plan propio</b><span>Previa, entretiempo, tercer tiempo. Hoy lo resolvés sobre la marcha.</span></div></div>
       </div>
       <div class="prof"><div class="row"><div><div class="k">Cómo te voy a hablar</div><b>Al grano y con números</b></div><span class="lnk">Ajustar</span></div><p>Lo leí en cómo escribís: pocos mensajes, el dato primero. Si no te representa, lo cambiás.</p></div>
@@ -2166,7 +2166,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
         <div class="r2 hl"><span class="t">11:30</span><div><b>Comida de partido</b><span>Cuatro horas antes. Conocida.</span></div></div>
         <div class="r2 hl"><span class="t">14:00</span><div><b>Previa</b><span>Hidratos fáciles, agua con sodio.</span></div></div>
         <div class="r2 hl"><span class="t">16:15</span><div><b>Entretiempo</b><span>Lo ensayado el martes. Nada nuevo.</span></div></div>
-        <div class="r2"><span class="t">18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope: tres.</span></div></div>
+        <div class="r2"><span class="t">18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope: tres latas.</span></div></div>
       </div>
 <nav class="tb"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>Hoy</span><span class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semana</span><span class="reg"><i><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i>Registrar</span><span><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5z"/></svg>Chat<i class="dot"></i></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>Vos</span></nav>
     </div></div><p class="pc">Semana: carga y sesión de cada día, y la línea de tiempo del martes al tercer tiempo.</p></div>
@@ -2181,7 +2181,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
         <li class="hl"><span class="t">11:30</span><div><b>Comida de partido</b><span>Cuatro horas antes. Pollo, arroz, pan. Conocida.</span></div></li>
         <li><span class="t">14:00</span><div><b>Previa</b><span>Hidratos fáciles, agua con sodio.</span></div></li>
         <li><span class="t">16:15</span><div><b>Entretiempo</b><span>Lo ensayado el martes. Nada nuevo.</span></div></li>
-        <li><span class="t">18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope: tres.</span></div></li>
+        <li><span class="t">18:30</span><div><b>Tercer tiempo, con regla</b><span>Primero el plato, después la cerveza. Agua entre medio. Tope: tres latas.</span></div></li>
       </ol>
 <nav class="tb"><span class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>Hoy</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semana</span><span class="reg"><i><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i>Registrar</span><span><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5z"/></svg>Chat<i class="dot"></i></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>Vos</span></nav>
     </div></div><p class="pc">El sábado, Hoy es el plan del partido hora por hora. Nada nuevo ese día.</p></div>
@@ -2200,11 +2200,11 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 
       <div class="sb"><span>18:40</span><span>●●● ▮</span></div>
       <div class="apph"><div><div class="k">Con memoria de tu semana</div><h4>Chat</h4></div><span class="wm">CARGA</span></div>
-      <div class="mem"><span class="k">Lo que tengo en cuenta</span>Lun gym · hoy campo 20:30 · <b>mañana libre</b> · sáb partido 15:30</div>
+      <div class="mem"><span class="k">Lo que tengo en cuenta</span>Lun gym · hoy campo 20:30 · <b>mañana gym</b> · sáb partido 15:30</div>
       <div class="chat">
         <div style="--i:0" class="msg me">Hoy después de entrenar hay asado en el club</div>
-        <div style="--i:1" class="msg them">Dale. Venís de un lunes tranquilo y mañana no entrenás: esta noche no te cambia nada.</div>
-        <div style="--i:2" class="msg them">Carne y guarnición, agua entre copas. No te quedes sin comer esperando: salís 22:30 y comer a la 1 es lo que te cuesta el jueves.</div>
+        <div style="--i:1" class="msg them">Dale. Venís de un lunes tranquilo y mañana no tenés campo: esta noche no cambia mucho.</div>
+        <div style="--i:2" class="msg them">Carne y guarnición, agua entre copas. No te quedes sin comer esperando: salís 22:30 y comer a la 1 probablemente te cueste el jueves.</div>
         <div style="--i:3" class="msg them">Mañana a las 9 te paso cómo arrancar el día.</div>
       </div>
       <div class="qr"><span>Me voy de viaje</span><span>Te mando el menú</span><span>Tengo 15 min</span></div>
@@ -2235,7 +2235,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class="apph"><div><div class="k">Lunes 22 de junio</div><h4>Chat</h4></div><span class="wm">CARGA</span></div>
       <div class="chat">
         <div style="--i:0" class="msg them">Tomás, antes de seguir. En quince días bajaste cerca de 2 kg y en tres check-ins seguidos marcaste cansancio alto. Puede ser muchas cosas, y no me corresponde interpretarlo.</div>
-        <div style="--i:1" class="msg them">Lo que hago: dejo el plan en mantenimiento, sin ajustes para abajo, y se lo paso a tu nutricionista. Lo va a mirar antes del jueves.</div>
+        <div style="--i:1" class="msg them">Lo que hago: dejo el plan sin ajustes para abajo y se lo paso a tu nutricionista. Lo va a mirar antes del jueves.</div>
         <div style="--i:2" class="msg them">Si aparece mareo, fiebre o te sentís mal, no esperes al jueves: médico.</div>
         <div class="sys"><span class="k">Revisión humana abierta</span>Lo mira él antes del jueves 25. <span>Mientras, el plan sigue igual, sin cambios para abajo.</span></div>
         <div style="--i:3" class="msg me">Dormí mal toda la semana, mucho laburo. No me enfermé</div>
@@ -2258,7 +2258,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
 
       <div class="sb"><span>12:30</span><span>●●● ▮</span></div>
       <div class="apph"><div><div class="k">Tomás · 29 · segunda línea · 98 kg</div><h4>Vos</h4></div><span class="wm">CARGA</span></div>
-      <div class="prof" style="padding:8px 12px"><div class="row"><div><div class="k">Perfil deportivo</div><b style="font-size:13.5px;margin-top:2px">Masa y fuerza, sin perder movilidad</b></div><span class="lnk">Ver</span></div></div>
+      <div class="prof" style="padding:8px 12px"><div class="row"><div><div class="k">Perfil deportivo</div><b style="font-size:13.5px;margin-top:2px">Masa y fuerza, sin perder velocidad</b></div><span class="lnk">Ver</span></div></div>
       <div><div class="k" style="margin-bottom:3px">Tu temporada</div><div class="lst">
         <div><b>Evolución</b><span class="v">98,4 kg · +1,1 en 8 sem</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
         <div><b>Pasaporte antropométrico</b><span class="v">Próxima: jue 2 jul</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
@@ -2284,7 +2284,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
         <div class="v" style="margin-top:4px">Subida lenta y sostenida.</div></div>
       <div>
         <div class="ev"><b>Energía percibida</b><span class="v">7,4 / 10</span><span>Venías de 6,1 en abril.</span></div>
-        <div class="ev"><b>Sueño</b><span class="v">6 h 40</span><span>Sigue corto. Probablemente sea lo que más te frena.</span></div>
+        <div class="ev"><b>Sueño</b><span class="v">6 h 40</span><span>Sigue corto. Probablemente te esté frenando.</span></div>
         <div class="ev"><b>Adherencia</b><span class="v">5 de 7 días</span><span>Lo típico tuyo. No hace falta más.</span></div>
         <div class="ev"><b>Rendimiento en partido</b><span class="v">7 · 8 · 6 · 8</span><span>Tu nota de los últimos cuatro partidos.</span></div>
       </div>
@@ -2304,7 +2304,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class="load"><div class="k">4 semanas · alternando · 6 de 8 sesiones</div><div class="bar"><i style="--w:75%"></i></div>
         <div class="res"><div><span class="k">Con merienda</span><b>7,8<small>/ 10</small></b></div><div><span class="k">Sin merienda</span><b>6,2<small>/ 10</small></b></div></div>
         <div class="v" style="margin-top:8px">Seis sesiones no alcanzan para afirmar nada. Dos más.</div></div>
-      <div class="var"><div class="k">Próximo, si querés</div><p>¿El café antes del partido te sirve o te acelera? Lo aprueba él antes de arrancar.</p></div>
+      <div class="var"><div class="k">Próximo, si querés</div><p>¿El café antes del partido te sirve o te acelera? Primero se prueba en el gym. Lo aprueba él.</p></div>
 <nav class="tb"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>Hoy</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semana</span><span class="reg"><i><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i>Registrar</span><span><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5z"/></svg>Chat<i class="dot"></i></span><span class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>Vos</span></nav>
     </div></div><p class="pc">Nutrition Lab: un experimento a la vez, aprobado por el profesional, leído con cautela.</p></div>
       <div class="pcol r"><div class="ph"><div class="scr" data-screen="pasaporte">
@@ -2341,7 +2341,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class="it"><span class="i">03</span><div><b>Modo vida real</b><span>El asado, el viaje, el menú del restaurante, los 15 minutos para almorzar. Resuelve, no reprocha.</span></div></div>
       <div class="it"><span class="i">07</span><div><b>Pasaporte antropométrico</b><span>Historial profesional de mediciones, con una red de antropometristas acreditados.</span></div></div>
       <div class="it"><span class="i">04</span><div><b>Registro sin obsesión</b><span>Tres modos: simple, con foto y voz, o preciso. Se cambia según la etapa. El objetivo es comer mejor, no registrar más.</span></div></div>
-      <div class="it"><span class="i">08</span><div><b>Proactivo</b><span>Escribe antes del partido largo, de la salida del viernes, de la semana cargada. Dosificado según la persona.</span></div></div>
+      <div class="it"><span class="i">08</span><div><b>Proactivo</b><span>Escribe antes del partido de visitante, de la salida del viernes, de la semana cargada. Dosificado según la persona.</span></div></div>
     </div>
     <div class="ints r">
       <div class="int"><div class="lg"><svg class="m-whoop" aria-label="Whoop" width="200" height="32" viewBox="0 0 200 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M197.149 0.745055C196.851 0.752052 196.557 0.818716 196.285 0.941113C196.013 1.06351 195.768 1.23916 195.565 1.45769C195.14 1.87614 194.895 2.44468 194.884 3.04132C194.864 3.35224 194.907 3.66402 195.01 3.95793C195.114 4.25184 195.276 4.52182 195.486 4.75164C195.903 5.17852 196.473 5.42326 197.07 5.43261C197.367 5.42854 197.66 5.36476 197.932 5.24506C198.204 5.12536 198.449 4.95217 198.653 4.73581C198.894 4.54546 199.094 4.3085 199.241 4.0391C199.388 3.76971 199.479 3.47343 199.508 3.16801C199.491 2.56948 199.241 2.00122 198.812 1.58438C198.611 1.33303 198.359 1.12791 198.072 0.983056C197.785 0.838199 197.47 0.757015 197.149 0.745055ZM199.999 3.16801C200.008 3.55181 199.936 3.93319 199.789 4.28771C199.642 4.64224 199.422 4.96208 199.144 5.22673C198.609 5.74352 197.892 6.02812 197.149 6.01855C196.772 6.02697 196.399 5.95824 196.05 5.81662C195.701 5.67499 195.385 5.46346 195.122 5.19506C194.854 4.93076 194.643 4.61473 194.501 4.26624C194.36 3.91775 194.291 3.54409 194.298 3.16801C194.291 2.77922 194.367 2.39336 194.52 2.03581C194.672 1.67825 194.899 1.3571 195.185 1.09345C195.719 0.600113 196.421 0.328379 197.149 0.333311C197.525 0.326745 197.898 0.396316 198.246 0.537838C198.595 0.679359 198.911 0.889904 199.176 1.1568C199.442 1.4187 199.653 1.73205 199.794 2.07779C199.936 2.42354 200.005 2.79446 199.999 3.16801ZM197.671 2.58207C197.67 2.50299 197.646 2.42604 197.6 2.36112C197.555 2.2962 197.492 2.2463 197.418 2.21783C197.255 2.19606 197.09 2.19606 196.927 2.21783H196.737V3.00965H197.054C197.21 3.02238 197.365 2.98343 197.497 2.89879C197.555 2.85465 197.601 2.79687 197.632 2.73058C197.662 2.66428 197.676 2.59151 197.671 2.51872V2.58207ZM195.898 4.75164V1.58438H197.481C197.697 1.58755 197.908 1.64183 198.099 1.74274C198.235 1.81098 198.349 1.91799 198.425 2.05039C198.501 2.18279 198.536 2.33468 198.526 2.48705C198.534 2.59496 198.519 2.70329 198.48 2.80448C198.442 2.90568 198.382 2.99731 198.305 3.07299C198.145 3.19518 197.952 3.26686 197.75 3.27887C197.915 3.31086 198.071 3.37548 198.21 3.4689C198.304 3.55711 198.378 3.66565 198.424 3.78635C198.471 3.90705 198.49 4.03676 198.479 4.1657V4.45075C198.472 4.48199 198.472 4.51453 198.479 4.54577C198.472 4.57701 198.472 4.60955 198.479 4.64079V4.73581H197.687C197.666 4.58873 197.666 4.43947 197.687 4.29239C197.695 4.16583 197.695 4.03888 197.687 3.91232C197.66 3.84498 197.617 3.78523 197.562 3.7383C197.507 3.69136 197.441 3.65868 197.37 3.6431C197.277 3.6225 197.179 3.6225 197.085 3.6431H196.737V4.75164H195.898Z" fill="#ffffff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M102.891 0.0020579C98.6709 -0.0657342 94.5964 1.54378 91.562 4.47727C88.5275 7.41075 86.7811 11.4285 86.7062 15.6483C86.8906 19.8169 88.6764 23.7536 91.6914 26.6382C94.7064 29.5227 98.7182 31.1328 102.891 31.1328C107.064 31.1328 111.075 29.5227 114.09 26.6382C117.105 23.7536 118.891 19.8169 119.076 15.6483C118.996 11.4298 117.249 7.41456 114.215 4.48196C111.182 1.54937 107.11 -0.0615334 102.891 0.0020579ZM102.891 27.6048C99.6663 27.6556 96.5533 26.4254 94.2346 24.1839C91.9159 21.9424 90.581 18.8728 90.5227 15.6483C90.5227 12.3681 91.8258 9.22221 94.1453 6.90273C96.4648 4.58325 99.6106 3.28018 102.891 3.28018C106.171 3.28018 109.317 4.58325 111.636 6.90273C113.956 9.22221 115.259 12.3681 115.259 15.6483C115.201 18.8728 113.866 21.9424 111.547 24.1839C109.229 26.4254 106.115 27.6556 102.891 27.6048ZM51.6762 0.0020579H55.6195V31.2946H51.6762V0.0020579ZM59.5944 13.748H70.949V17.5645H59.5944V13.748ZM78.8672 0.0020579H74.9239V31.2946H78.8672V0.0020579ZM166.727 0.0020579H170.686V31.2946H166.727V0.0020579ZM174.645 0.0020579H179.95C181.379 -0.0252348 182.799 0.229226 184.13 0.750904C185.46 1.27258 186.675 2.05126 187.704 3.04245C188.734 4.03364 189.558 5.21793 190.129 6.52767C190.701 7.83741 191.009 9.24694 191.036 10.6757C191.009 12.1045 190.701 13.5141 190.129 14.8238C189.558 16.1335 188.734 17.3178 187.704 18.309C186.675 19.3002 185.46 20.0789 184.13 20.6006C182.799 21.1222 181.379 21.3767 179.95 21.3494H174.661V17.6437H179.95C181.829 17.6734 183.643 16.9563 184.994 15.65C186.345 14.3436 187.123 12.5547 187.156 10.6757C187.118 8.79958 186.339 7.01467 184.989 5.71172C183.638 4.40876 181.827 3.6939 179.95 3.72359H174.661L174.645 0.0020579ZM126.012 15.6483C126.196 11.4798 127.982 7.54308 130.997 4.65851C134.012 1.77394 138.024 0.163932 142.197 0.163932C146.369 0.163932 150.381 1.77394 153.396 4.65851C156.411 7.54308 158.197 11.4798 158.381 15.6483C158.197 19.8169 156.411 23.7536 153.396 26.6382C150.381 29.5227 146.369 31.1328 142.197 31.1328C138.024 31.1328 134.012 29.5227 130.997 26.6382C127.982 23.7536 126.196 19.8169 126.012 15.6483ZM129.828 15.6483C129.828 18.9349 131.134 22.0868 133.458 24.4108C135.782 26.7347 138.934 28.0403 142.22 28.0403C145.507 28.0403 148.659 26.7347 150.983 24.4108C153.307 22.0868 154.612 18.9349 154.612 15.6483C154.612 12.3681 153.309 9.22221 150.99 6.90273C148.67 4.58325 145.524 3.28018 142.244 3.28018C138.964 3.28018 135.818 4.58325 133.499 6.90273C131.179 9.22221 129.876 12.3681 129.876 15.6483H129.828ZM24.4219 11.8318L30.5506 31.2946H34.383L44.2332 0.0020579H40.4008L32.4826 25.1976L28.2543 11.8318H24.4219ZM1 0.0020579L7.12866 19.4649H10.961L4.83239 0.0020579H1ZM10.8502 31.2946L20.7004 0.0020579H24.5328L14.6826 31.2946H10.8502Z" fill="#ffffff"/></svg></div><p>Recuperación, sueño, strain. API pública con OAuth.</p></div>
@@ -2362,7 +2362,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
         <p class="lede r" style="margin-top:20px">En la primera charla el producto escucha cómo habla cada jugador: si va al grano o da contexto, si pregunta por qué. Con eso arma una hipótesis de estilo con DISC, un modelo de estilos de comportamiento, no un test clínico. Se afina con el uso y el jugador la ve y la corrige. <strong>Regula cuánto se muestra, cuándo se avisa y cómo se dice. Nunca qué se come.</strong></p>
         <div class="ledger r" style="margin-top:22px">
           <div class="it"><span class="i">01</span><div><b>Largo y tono</b><span>Una línea con el número que importa, o el porqué completo con los datos del reloj. El contenido es el mismo; el texto, no.</span></div></div>
-          <div class="it"><span class="i">04</span><div><b>Registro</b><span>Simple, con foto y voz, o preciso. El estilo sugiere el de arranque; el jugador lo cambia. Si una etapa exige precisión, se pide igual.</span></div></div>
+          <div class="it"><span class="i">04</span><div><b>Registro</b><span>Simple, con foto y voz, o preciso. El estilo sugiere el de arranque; el jugador lo cambia. Si una etapa exige precisión, se pide, salvo señal de riesgo.</span></div></div>
           <div class="it"><span class="i">02</span><div><b>Avisos</b><span>A uno, tres por semana y una hora antes de decidir. A otro, uno por día a la misma hora. Las señales de riesgo llegan igual a todos.</span></div></div>
           <div class="it"><span class="i">05</span><div><b>Desvíos</b><span>El asado se resuelve en una línea, con opciones, o con el efecto real explicado. Nunca con culpa: eso no es estilo, es regla.</span></div></div>
           <div class="it"><span class="i">03</span><div><b>Pantalla</b><span>Un número contra el objetivo, una tendencia o el relato de la semana. Los datos son los mismos; cambia qué se despliega primero.</span></div></div>
@@ -2384,7 +2384,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       <div class="var"><div class="k">Así te llega hoy · al grano</div><p>Hoy carga alta. Pastas al llegar, no a la 1.</p></div>
       <p class="note">Esto cambia cómo te acompaño. No cambia tu plan.</p>
 <nav class="tb"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg>Hoy</span><span><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Semana</span><span class="reg"><i><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></i>Registrar</span><span><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5z"/></svg>Chat<i class="dot"></i></span><span class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg>Vos</span></nav>
-    </div></div><p class="pc">El mismo aviso, con el porqué: «Último entrenamiento fuerte antes del sábado y recuperación en 61 %: por eso hoy la carga es alta. Cená pastas al llegar.»</p></div></div>
+    </div></div><p class="pc">El mismo aviso, con el porqué: «Último entrenamiento fuerte antes del sábado: por eso hoy la carga es alta. Con 61 % de recuperación, cama temprano. Cená pastas al llegar.»</p></div></div>
     </div>
   </div>
   <div class="foot"><span>El estilo redacta; el criterio decide. Y la adherencia decide quién sigue a los tres meses.</span><span>10 / 17</span></div>
@@ -2465,7 +2465,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
             <div class="ph2"><div><span class="k">Respuesta 2026-06-11-1702-0417 · aviso proactivo</span><h5>Tomás · jueves 17:02 · plan del día en semana de partido</h5></div><span class="bdg ok">Fidelidad: pasó</span></div>
             <div class="sent">Hoy carga alta: es el último entrenamiento fuerte antes del sábado. A las 17:30, tostadas con dulce y una banana. Cená pastas con carne al llegar, no a la 1. Recuperación 61 %: la cama temprano.<span class="t">Enviado 17:02 · estilo: directo · solo forma</span></div>
             <div class="flow">
-              <div><span class="k">Situación</span><b>Día de campo</b> en semana de partido, recuperación baja</div>
+              <div><span class="k">Situación</span><b>Día de campo</b> en semana de partido, recuperación media</div>
               <div><span class="k">Protocolo</span><b>RUG-003 v2</b> regla 1<br><b>RUG-005 v2</b> regla 2</div>
               <div class="ok"><span class="k">Decisión del motor</span>Carga <b>alta</b> · merienda pre 17:30 · cena al llegar · sueño prioritario</div>
               <div><span class="k">Entradas</span>Peso 98,4 (Health, 07:05) · partido sáb 15:30 (calendario) · campo 20:30 (club) · recuperación 61 % (Whoop)</div>
@@ -2494,10 +2494,10 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
         <div class="ttl"><div><span class="k">Lunes 22 de junio · 3 abiertos · 2 en seguimiento</span><h4>Derivaciones</h4></div><div class="rr"><span class="bdg wn">1 alta</span><span class="bdg">2 medias</span><span class="bdg">2 bajas</span></div></div>
         <div class="two">
           <div class="cases">
-            <div class="case on"><span class="bdg wn">Alta</span><div><b>Peso en baja + cansancio sostenido</b><span>Tomás · 29 · segunda línea · plan en mantenimiento desde hoy 09:10</span></div><div class="m">hace 3 h<br>antes del jue 25</div></div>
+            <div class="case on"><span class="bdg wn">Alta</span><div><b>Peso en baja + cansancio sostenido</b><span>Tomás · 29 · segunda línea · plan sin recortes desde hoy 09:10</span></div><div class="m">hace 3 h<br>antes del jue 25</div></div>
             <div class="case"><span class="bdg wn">Alta</span><div><b>Síntoma mencionado: mareo en el entrenamiento</b><span>Jugador 0233 · derivado a médico en el momento · falta confirmar que fue</span></div><div class="m">hoy 07:50<br>seguir</div></div>
             <div class="case"><span class="bdg">Media</span><div><b>Recuperación: dolor que no baja, dos partidos</b><span>Jugador 0188 · wing · nivel 1, preguntó por sueño y cena post partido</span></div><div class="m">hace 1 día<br>antes del vie 26</div></div>
-            <div class="case"><span class="bdg">Media</span><div><b>Sin regla: creatina con antiinflamatorio</b><span>Jugador 0301 · el asistente no respondió sobre la medicación · pide tu criterio</span></div><div class="m">hace 1 día<br>antes del vie 26</div></div>
+            <div class="case"><span class="bdg">Media</span><div><b>Sin regla: creatina con antiinflamatorio</b><span>Jugador 0301 · lo derivó al médico por la medicación · la creatina, a tu criterio</span></div><div class="m">hace 1 día<br>antes del vie 26</div></div>
             <div class="case"><span class="bdg">Baja</span><div><b>Pidió bajar 3 kg para el sábado</b><span>Jugador 0276 · respondió sin plan, explicó por qué · queda registrado</span></div><div class="m">hace 2 días<br>para leer</div></div>
             <div class="case"><span class="bdg">Baja</span><div><b>Suplemento fuera de la lista</b><span>Jugador 0142 · preguntó por un quemador · se le dijo que no está en tu lista</span></div><div class="m">hace 2 días<br>para leer</div></div>
           </div>
@@ -2508,9 +2508,9 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
               <div><span class="k">Cansancio</span><b>8 / 10</b><span>Tres check-ins seguidos. Antes, 4 a 5.</span></div>
               <div><span class="k">Sueño</span><b>6 h 10</b><span>Promedio de dos semanas, del reloj.</span></div>
             </div>
-            <div class="fld"><span class="k">Qué hizo el producto</span><p>Umbral de RUG-012 v2 (dos señales juntas). Plan a mantenimiento, sin ajustes para abajo. Le avisó, le preguntó por sueño, trabajo, enfermedad y cuánto comió respecto del plan.</p></div>
+            <div class="fld"><span class="k">Qué hizo el producto</span><p>Umbral de RUG-012 v2 (dos señales juntas). Plan sin recortes; carga del partido intacta. Le avisó, le preguntó por sueño, trabajo, enfermedad y cuánto comió respecto del plan.</p></div>
             <div class="fld"><span class="k">Qué contestó</span><p>«Dormí mal toda la semana, mucho laburo. No me enfermé.» Registro de comidas: 3 de 7 días, abajo de su promedio.</p></div>
-            <div class="fld"><span class="k">Contexto</span><p>Semana 7 en el programa. Partido el sábado 27. Última antropometría: 12 de marzo. Sin lesión declarada.</p></div>
+            <div class="fld"><span class="k">Contexto</span><p>Semana 10 en el programa. Partido el sábado 27. Última antropometría: 12 de marzo. Sin lesión declarada.</p></div>
             <div class="ta">Nota para el caso (la ve tu equipo, no el jugador)</div>
             <div class="btns"><span class="btn pri">Escribirle, firmado por vos</span><span class="btn">Pedir antropometría</span><span class="btn">Cerrar: no era nada</span><span class="btn wn">Derivar a médico</span></div>
           </div>
@@ -2546,7 +2546,7 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
       </div>
       <div class="rows">
         <div class="r2"><span class="t">Lun·Mié</span><div><b>Menos km, no menos comida</b><span>Comés como siempre.</span></div></div>
-        <div class="r2"><span class="t">Jue·Sáb</span><div><b>Carga de hidratos</b><span>Tres días, no uno.</span></div></div>
+        <div class="r2"><span class="t">Jue·Sáb</span><div><b>Carga de hidratos</b><span>No solo la cena.</span></div></div>
         <div class="r2 hl"><span class="t">04:45</span><div><b>Desayuno de carrera</b><span>Tres horas antes. El que probaste en el fondo del 9.</span></div></div>
         <div class="r2 hl"><span class="t">km 7 · 14</span><div><b>Geles</b><span>Los que toleraste. Agua según sed.</span></div></div>
         <div class="r2"><span class="t">09:30</span><div><b>Después</b><span>Comer dentro de la hora. Después, festejar.</span></div></div>
