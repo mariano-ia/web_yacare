@@ -1238,7 +1238,7 @@ html.noanim .r,html.noanim .msg{opacity:1;transform:none;animation:none}
 </svg></div>
   <h1 class="r">Gracias.</h1>
   <p class="lede r">Queremos aprovechar esta oportunidad.</p>
-  <div class="fin r"><a href="https://www.yacare.io">Yacaré · yacare.io</a><a href="../?desk">Versión para pantalla grande</a></div>
+  <div class="fin r"><a href="https://www.yacare.io">Yacaré · yacare.io</a><a href="../?desk" id="deskLink">Versión para pantalla grande</a></div>
 </section>
 
 </main>
@@ -2545,6 +2545,8 @@ html,body{margin:0;padding:0;background:#0B0D0B;min-height:100%}
   document.querySelectorAll('.scenes [data-pj]').forEach(function(b){ b.addEventListener('click',function(){ run({jump:b.dataset.pj}); }); });
   addEventListener('popstate',function(){ if(!(history.state&&history.state.pov)) close(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape'&&!pov.hidden) document.getElementById('povBack').click(); });
+  // el link al deck se calcula como las redirecciones: la URL puede venir sin barra final (/decks/nutricion/m)
+  var dl=document.getElementById('deskLink'); if(dl){ var dp=location.pathname; dp=/\.html?$/i.test(dp)?dp.replace(/[^/]*$/,''):dp.replace(/\/?$/,'/'); dl.href=dp.replace(/m\/$/,'')+'?desk'; }
   if(params.has('proto')) open({jump:params.get('proto')||'normal',push:params.get('push')||undefined});  // ?proto=normal&push=campo: para capturas
 })();
 </script>
