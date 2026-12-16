@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yacaré · Control de stock Adidas</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+   ═══════════════════════════════════════ */
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #080808;
+  --bg-elevated: #0A0A0A;
+  --bg-surface: #111111;
+  --text-primary: #ffffff;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent-primary: #8A5EFF;
+  --accent-glow: rgba(138, 94, 255, 0.15);
+  --color-magenta: #D1249D;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.15);
+  --font-display: 'Antonio', sans-serif;
+  --font-body: 'Figtree', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════ */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-weight: 700;
+  margin: 0 0 24px 0;
+}
+p, li {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0 0 12px 0;
+}
+ul, ol { list-style: none; padding: 0; margin: 0; }
+
+/* ═══════════════════════════════════════
+   GRAIN OVERLAY
+   ═══════════════════════════════════════ */
+.grain-overlay {
+  position: fixed; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  z-index: 9999; pointer-events: none;
+  opacity: 0.04;
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0) }
+  10% { transform: translate(-5%, -10%) }
+  20% { transform: translate(-15%, 5%) }
+  30% { transform: translate(7%, -25%) }
+  40% { transform: translate(-5%, 25%) }
+  50% { transform: translate(-15%, 10%) }
+  60% { transform: translate(15%, 0%) }
+  70% { transform: translate(0%, 15%) }
+  80% { transform: translate(3%, 35%) }
+  90% { transform: translate(-10%, 10%) }
+}
+
+/* ═══════════════════════════════════════
+   SHIMMER TEXT
+   ═══════════════════════════════════════ */
+.shimmer-text {
+  background: linear-gradient(to right, #999999 0%, #ffffff 50%, #999999 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 6s linear infinite;
+  padding-block: 0.05em;
+}
+@keyframes shine {
+  from { background-position: 0% center; }
+  to { background-position: -200% center; }
+}
+
+/* ═══════════════════════════════════════
+   BLOBS
+   ═══════════════════════════════════════ */
+.blob {
+  position: absolute; border-radius: 50%;
+  filter: blur(120px); pointer-events: none; z-index: 0;
+}
+.blob--purple {
+  background: radial-gradient(circle, rgba(138, 94, 255, 0.5) 0%, transparent 70%);
+  width: 500px; height: 500px;
+  animation: blob-float-1 18s ease-in-out infinite alternate;
+}
+.blob--magenta {
+  background: radial-gradient(circle, rgba(209, 36, 157, 0.3) 0%, transparent 70%);
+  width: 400px; height: 400px;
+  animation: blob-float-2 22s ease-in-out infinite alternate;
+}
+@keyframes blob-float-1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -50px) scale(1.1); }
+  66%  { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(10px, -30px) scale(1.05); }
+}
+@keyframes blob-float-2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-40px, 30px) scale(1.15); }
+  100% { transform: translate(20px, -20px) scale(0.95); }
+}
+
+/* ═══════════════════════════════════════
+   ANIMATION (IntersectionObserver driven)
+   ═══════════════════════════════════════ */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim { opacity: 0; transform: translateY(40px); }
+.anim.anim--visible { animation: slide-in 0.8s var(--ease-out) both; }
+.anim.anim--visible:nth-child(1) { animation-delay: 0.05s; }
+.anim.anim--visible:nth-child(2) { animation-delay: 0.12s; }
+.anim.anim--visible:nth-child(3) { animation-delay: 0.19s; }
+.anim.anim--visible:nth-child(4) { animation-delay: 0.26s; }
+.anim.anim--visible:nth-child(5) { animation-delay: 0.33s; }
+.anim.anim--visible:nth-child(6) { animation-delay: 0.40s; }
+
+/* ═══════════════════════════════════════
+   DECK & SLIDES
+   ═══════════════════════════════════════ */
+.deck { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+.slide {
+  min-height: 100vh; scroll-snap-align: start;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 60px 80px; position: relative; overflow: hidden;
+}
+.slide-content { width: 100%; max-width: 1100px; margin: 0 auto; }
+.slide-content--wide { max-width: 1260px; }
+
+/* ═══════════════════════════════════════
+   COMPONENTS
+   ═══════════════════════════════════════ */
+.label {
+  font-family: var(--font-body);
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.label::before { content: ''; width: 24px; height: 1px; background: var(--text-muted); }
+
+.card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: 24px; padding: 40px;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+  pointer-events: none;
+}
+.card--sm { padding: 24px; border-radius: 16px; }
+.card--accent-1::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #8A63F2, #D1249D); }
+.card--accent-2::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #D1249D, #FF6B6B); }
+.card--accent-3::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #FF6B6B, #FFB347); }
+.card--accent-4::after { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, #FFB347, #8A63F2); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: 100%; }
+.split--device { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: 56px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; width: 100%; }
+
+.steps { display: flex; gap: 24px; width: 100%; position: relative; }
+.steps::before { content: ''; position: absolute; top: 28px; left: 28px; right: 28px; height: 1px; background: var(--border-medium); z-index: 0; }
+.step { flex: 1; text-align: center; position: relative; z-index: 1; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+  color: var(--text-secondary); background: var(--bg-primary);
+}
+.step h4 { font-size: 1.15rem; margin-bottom: 8px; }
+.step p { font-size: 0.85rem; color: var(--text-secondary); }
+
+.icon-list { display: flex; flex-direction: column; gap: 20px; }
+.icon-list li { display: flex; align-items: flex-start; gap: 16px; font-size: 1.05rem; color: var(--text-secondary); margin: 0; }
+.icon-list li i, .icon-list li svg { color: var(--text-muted); flex-shrink: 0; margin-top: 3px; width: 22px; height: 22px; }
+.icon-list strong { color: var(--text-primary); font-weight: 600; }
+.icon-list--sm { gap: 14px; }
+.icon-list--sm li { font-size: 0.95rem; }
+.icon-list--sm li i, .icon-list--sm li svg { width: 19px; height: 19px; }
+
+.lead { font-size: 1.15rem; max-width: 640px; }
+.card-sub { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.card-sub i, .card-sub svg { width: 16px; height: 16px; }
+.card h4 { font-size: 1.35rem; margin-bottom: 10px; }
+.card p { font-size: 0.95rem; }
+.card .checklist li { font-size: 0.95rem; }
+
+.checklist li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 1rem; color: var(--text-secondary);
+  padding: 10px 0; border-bottom: 1px solid var(--border-subtle); margin: 0;
+}
+.checklist li:last-child { border-bottom: 0; }
+.checklist li i, .checklist li svg { color: var(--text-muted); width: 17px; height: 17px; flex-shrink: 0; }
+
+.foot-note {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin-top: 28px; padding: 16px 20px;
+  border: 1px solid var(--border-subtle); border-radius: 16px;
+  background: rgba(255,255,255,0.02);
+  font-size: 0.95rem; color: var(--text-secondary);
+}
+.foot-note i, .foot-note svg { color: var(--text-muted); width: 19px; height: 19px; flex-shrink: 0; margin-top: 3px; }
+.foot-note strong { color: var(--text-primary); font-weight: 600; }
+
+.try-hint { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 0.85rem; color: var(--text-muted); }
+.try-hint i, .try-hint svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+.club-chip {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 22px; border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  font-family: var(--font-display);
+  font-size: 0.95rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+.club-chip--accent { border-color: var(--accent-primary); font-family: var(--font-body); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 1rem; }
+.cover-kicker {
+  font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary);
+  margin: 0 0 30px;
+}
+
+/* Preguntas */
+.qs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 0 40px; }
+.qs li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; margin: 0; padding: 14px 0; border-top: 1px solid var(--border-subtle); font-size: 1rem; }
+.qs .qn {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--text-primary); color: #000;
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.qs strong { color: var(--text-primary); font-weight: 600; display: block; margin-bottom: 2px; }
+
+.brand-bar {
+  position: absolute; bottom: 28px; left: 80px; right: 80px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.65rem; color: var(--text-muted);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  font-weight: 500; z-index: 10;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE VARIANTS
+   ═══════════════════════════════════════ */
+.slide--cover { text-align: center; position: relative; overflow: hidden; }
+.slide--cover h1 { font-size: clamp(3.2rem, 7vw, 5.5rem); margin-bottom: 14px; }
+.slide--cover .meta { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; }
+.cover-logo { height: 32px; opacity: 0.7; margin-bottom: 40px; }
+
+.slide--thanks { text-align: center; position: relative; }
+.slide--thanks h2 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 16px; }
+.contact-row { display: flex; justify-content: center; gap: 40px; margin-top: 32px; }
+.contact-item { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-secondary); }
+.contact-item i, .contact-item svg { color: var(--text-muted); }
+
+/* ═══════════════════════════════════════
+   FLUJO (diagrama en tema oscuro)
+   ═══════════════════════════════════════ */
+.flow { margin: 0; }
+.flow-scroll { overflow-x: auto; }
+.flow svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 330px); }
+.flow svg text { font-family: var(--font-body); fill: var(--text-primary); }
+.flow .lane { fill: rgba(255,255,255,0.035); }
+.flow .lane.ls { fill: transparent; }
+.flow .ln { font-size: 19px; font-weight: 700; }
+.flow .lu { font-size: 15px; fill: var(--text-secondary) !important; }
+.flow .ph { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--text-secondary) !important; }
+.flow .pl { stroke: var(--text-muted); stroke-width: 1.5; }
+.flow .n rect, .flow .n path { fill: #000; stroke: rgba(255,255,255,0.4); stroke-width: 1.5; }
+.flow .n .t { font-size: 16.5px; font-weight: 600; text-anchor: middle; }
+.flow .n .t.s { font-size: 15.5px; }
+.flow .n.sy rect, .flow .n.sy path { fill: rgba(255,255,255,0.07); stroke: rgba(255,255,255,0.22); stroke-dasharray: 5 4; }
+.flow .n.key rect { fill: rgba(255,255,255,0.16); stroke: #fff; stroke-width: 2.5; }
+.flow .n.ad rect, .flow .n.ad path { fill: #fff; stroke: #fff; }
+.flow .n.ad .t { fill: #000; }
+.flow .e { fill: none; stroke: var(--text-secondary); stroke-width: 2; marker-end: url(#ar); }
+.flow .e.nh { marker-end: none; }
+.flow #ar path { fill: var(--text-secondary); }
+.flow .el { font-size: 15px; font-weight: 600; }
+.flow .q { fill: #fff; stroke: #000; stroke-width: 3; }
+.flow svg .qn { fill: #000; font-size: 15px; font-weight: 700; text-anchor: middle; }
+.flow-legend { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 18px; font-size: 0.85rem; color: var(--text-secondary); }
+.flow-legend span { display: inline-flex; align-items: center; gap: 9px; }
+.flow-legend i { display: inline-block; width: 18px; height: 13px; border-radius: 3px; border: 1.5px solid rgba(255,255,255,0.4); }
+.flow-legend .lg-sy { border-style: dashed; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.07); }
+.flow-legend .lg-ad { background: #fff; border-color: #fff; }
+.flow-legend .lg-q { width: auto; min-width: 18px; padding: 0 6px; height: 18px; border-radius: 999px; background: #fff; border: 0; color: #000; font-style: normal; font-size: 0.7rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ═══════════════════════════════════════
+   TABLET (maqueta interactiva)
+   La pantalla se diseña a 800 × 540 y se escala con --s.
+   ═══════════════════════════════════════ */
+.tablet { width: 100%; max-width: 760px; margin: 0 auto; }
+.tb-device {
+  padding: 14px; border-radius: 34px;
+  background: linear-gradient(160deg, #1d1d1d, #0b0b0b);
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 50px 90px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+.tb-viewport { position: relative; width: 100%; aspect-ratio: 800 / 540; border-radius: 20px; overflow: hidden; background: #F4F5F2; }
+.tb-screen {
+  --u-bg: #F4F5F2; --u-card: #FFFFFF; --u-ink: #0C0C0A; --u-muted: #6B6C67; --u-line: #E3E4DF;
+  --u-aqua: #AAF6E6; --u-ok-bg: #DDF6EF; --u-ok: #0B6B5C; --u-bad-bg: #FFE4E9; --u-bad: #C4002A;
+  position: absolute; left: 0; top: 0; width: 800px; height: 540px;
+  transform: scale(var(--s, 1)); transform-origin: 0 0;
+  display: flex; flex-direction: column;
+  background: var(--u-bg); color: var(--u-ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.3;
+  user-select: none; -webkit-user-select: none;
+}
+.tb-screen p, .tb-screen li { margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
+.tb-screen button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: inherit; }
+.tb-screen button:focus-visible { outline: 3px solid #0E8C79; outline-offset: 2px; }
+.tb-screen svg { width: 18px; height: 18px; flex-shrink: 0; }
+.tb-top {
+  height: 54px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 18px 0 22px; background: var(--u-card); border-bottom: 1px solid var(--u-line);
+}
+.tb-title { display: flex; align-items: baseline; gap: 12px; }
+.tb-title b { font-size: 19px; font-weight: 700; }
+.tb-title span { font-size: 14px; color: var(--u-muted); }
+.tb-right { display: flex; align-items: center; gap: 12px; }
+.tb-reset { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--u-muted) !important; padding: 6px 11px; border-radius: 999px; }
+.tb-reset:hover { background: var(--u-bg); }
+.tb-reset svg { width: 14px; height: 14px; }
+.tb-user { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3A3A37; }
+.tb-user i { width: 30px; height: 30px; border-radius: 50%; background: var(--u-ink); color: var(--u-aqua); font-style: normal; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; letter-spacing: 0.04em; }
+.tb-body { flex: 1; position: relative; min-height: 0; }
+.btn-u {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: var(--u-ink) !important; color: #fff !important;
+  padding: 13px 20px; border-radius: 14px; font-size: 15px !important; font-weight: 600 !important;
+}
+.btn-u:hover { background: #2A2A27 !important; }
+.btn-u[disabled] { opacity: 0.3; cursor: not-allowed; }
+.u-k { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--u-muted); }
+
+/* Pantalla 1 · cámara */
+.tablet[data-state="rx"] .cam, .tablet[data-state="cam"] .rx { display: none; }
+.cam { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #4A4740 0%, #24231F 55%, #121210 100%); }
+.cam-hint {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 3;
+  background: rgba(0,0,0,0.6); color: #fff; font-size: 13.5px; padding: 7px 15px; border-radius: 999px; white-space: nowrap;
+}
+.paper {
+  position: absolute; left: 50%; top: 52px; width: 292px; height: 300px; margin-left: -146px;
+  background: #FBFBF7; transform: rotate(-2.5deg); box-shadow: 0 22px 44px rgba(0,0,0,0.55);
+  padding: 20px 22px; color: #26261F; font-size: 10.5px; line-height: 1.35;
+}
+.pp-h { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #26261F; padding-bottom: 6px; }
+.pp-h b { font-size: 19px; letter-spacing: 0.12em; }
+.pp-h span { font-size: 11px; font-weight: 600; }
+.pp-s { margin: 7px 0 10px; color: #5E5E57; }
+.pp-t { width: 100%; border-collapse: collapse; }
+.pp-t td { padding: 3.5px 0; border-bottom: 1px solid #E2E2DA; }
+.pp-t td:last-child { text-align: right; font-weight: 600; }
+.pp-t tr.tot td { border-bottom: 0; border-top: 1.5px solid #26261F; font-weight: 700; padding-top: 6px; }
+.pp-sig { position: absolute; left: 22px; right: 22px; bottom: 18px; display: flex; justify-content: space-between; color: #8C8C84; font-size: 9.5px; }
+.pp-sig span { border-top: 1px solid #B9B9B1; padding-top: 3px; width: 44%; }
+.frame { position: absolute; left: 50%; top: 36px; width: 344px; height: 334px; margin-left: -172px; pointer-events: none; }
+.frame i { position: absolute; width: 30px; height: 30px; border: 3px solid var(--u-aqua); }
+.frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.scanline {
+  position: absolute; left: 10px; right: 10px; top: 8px; height: 2px; border-radius: 2px;
+  background: var(--u-aqua); box-shadow: 0 0 16px 4px rgba(170,246,230,0.55);
+  animation: scan 2.4s ease-in-out infinite alternate;
+}
+@keyframes scan { from { top: 8px; } to { top: calc(100% - 10px); } }
+.cam-ctl {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 118px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.78));
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px;
+}
+.seg { position: absolute; left: 22px; bottom: 32px; display: flex; background: rgba(255,255,255,0.14); border-radius: 999px; padding: 4px; }
+.seg button { padding: 8px 15px; border-radius: 999px; color: #fff !important; font-size: 13.5px; font-weight: 600; }
+.seg button.on { background: #fff !important; color: var(--u-ink) !important; }
+.shutter {
+  width: 70px; height: 70px; border-radius: 50%; border: 4px solid #fff !important;
+  background: rgba(255,255,255,0.22) !important; box-shadow: inset 0 0 0 5px rgba(0,0,0,0.35);
+  transition: transform 0.15s;
+}
+.shutter:hover { background: rgba(255,255,255,0.45) !important; }
+.shutter:active { transform: scale(0.92); }
+.cam-count { position: absolute; right: 24px; bottom: 40px; color: rgba(255,255,255,0.8); font-size: 13.5px; }
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 5; }
+.flash.go { animation: flash 0.5s ease-out; }
+@keyframes flash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+
+/* Pantalla 1 · resultado */
+.rx { position: absolute; inset: 0; display: grid; grid-template-columns: 236px 1fr; }
+.rx-doc { background: var(--u-card); border-right: 1px solid var(--u-line); padding: 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.mini { height: 132px; border-radius: 12px; background: #2D2B26; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.mini-p { width: 84px; height: 100px; background: #FBFBF7; transform: rotate(-2.5deg); padding: 9px 8px; display: flex; flex-direction: column; gap: 5px; box-shadow: 0 8px 18px rgba(0,0,0,0.5); }
+.mini-p i { display: block; height: 3px; background: #C9C9C0; border-radius: 2px; }
+.mini-p i:first-child { height: 6px; width: 60%; background: #26261F; margin-bottom: 3px; }
+.mini-ok { position: absolute; right: 9px; bottom: 9px; width: 26px; height: 26px; border-radius: 50%; background: var(--u-aqua); color: var(--u-ink); display: flex; align-items: center; justify-content: center; }
+.mini-ok svg { width: 15px; height: 15px; }
+.rx-meta { display: flex; flex-direction: column; gap: 12px; }
+.rx-meta div { display: flex; flex-direction: column; gap: 3px; }
+.rx-meta b { font-size: 15.5px; font-weight: 700; }
+.rx-meta .src { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--u-ok); font-weight: 600; }
+.rx-meta .src svg { width: 15px; height: 15px; }
+.rx-main { padding: 16px 22px 18px; display: flex; flex-direction: column; min-width: 0; }
+.rx-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.rx-head b { font-size: 17px; font-weight: 700; }
+.rx-head span { font-size: 13.5px; color: var(--u-muted); }
+.boxes { display: flex; flex-direction: column; }
+.boxes li {
+  display: grid; grid-template-columns: 62px 1fr 44px 140px; align-items: center; gap: 8px;
+  height: 46px; padding: 0 10px; border-bottom: 1px solid var(--u-line); font-size: 14.5px; position: relative;
+}
+.boxes .bx { font-weight: 700; }
+.boxes .qt { text-align: right; color: var(--u-muted); }
+.boxes .st { justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 999px; color: var(--u-muted); }
+.boxes .st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #C3C4BF; }
+.boxes li.ok .st { background: var(--u-ok-bg); color: var(--u-ok); }
+.boxes li.bad .st { background: var(--u-bad-bg); color: var(--u-bad); }
+.boxes li.ok .st::before { background: var(--u-ok); }
+.boxes li.bad .st::before { background: var(--u-bad); }
+.boxes li.next { background: #FFFFFF; box-shadow: inset 3px 0 0 var(--u-ink); }
+.boxes li.scanning::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(170,246,230,0.75), transparent);
+  background-size: 50% 100%; background-repeat: no-repeat;
+  animation: sweep 0.5s linear;
+}
+@keyframes sweep { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+.rx-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; }
+.rx-foot p { font-size: 14px; color: var(--u-muted); }
+.rx-foot p b { color: var(--u-ink); }
+
+/* Pantalla 2 · ubicar */
+.pl { position: absolute; inset: 0; display: grid; grid-template-columns: 292px 1fr; }
+.pool { background: var(--u-card); border-right: 1px solid var(--u-line); padding: 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.pool-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+.pool-head b { font-size: 16px; font-weight: 700; }
+.pool-head span { font-size: 13.5px; color: var(--u-muted); }
+.it {
+  display: grid !important; grid-template-columns: 40px 1fr auto; gap: 11px; align-items: center;
+  width: 100%; padding: 10px 12px !important; border: 1.5px solid var(--u-line) !important; border-radius: 14px;
+  background: var(--u-card) !important; touch-action: none; cursor: grab;
+  transition: box-shadow 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.it:hover { border-color: #BDBEB8 !important; }
+.it .ic { width: 40px; height: 40px; border-radius: 11px; background: #EEEFEB; display: flex; align-items: center; justify-content: center; }
+.it .ic svg { width: 20px; height: 20px; }
+.it .nm { display: flex; flex-direction: column; min-width: 0; }
+.it .nm b { font-size: 14.5px; font-weight: 600; line-height: 1.2; }
+.it .nm small { font-size: 12.5px; color: var(--u-muted); margin-top: 2px; }
+.it .q { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.it.sel { border-color: var(--u-ink) !important; box-shadow: 0 0 0 2px var(--u-ink); }
+.it.lifted { opacity: 0.3; }
+.it.done { display: none !important; }
+.it.lock { cursor: not-allowed; background: #FAFAF8 !important; border-style: dashed !important; }
+.it.lock .ic { background: var(--u-bad-bg); color: var(--u-bad); }
+.it.lock .nm small { color: var(--u-bad); font-weight: 600; }
+.it.lock .q { color: var(--u-muted); }
+.pool-empty { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 22px 10px; border-radius: 14px; background: var(--u-ok-bg); color: var(--u-ok); font-size: 14px; font-weight: 600; }
+.pool-empty svg { width: 24px; height: 24px; }
+.pool.all .pool-empty { display: flex; }
+.pool-tip { margin-top: auto; font-size: 12.5px; color: var(--u-muted); display: flex; gap: 7px; align-items: flex-start; }
+.pool-tip svg { width: 15px; height: 15px; margin-top: 1px; }
+.ghost { position: absolute !important; z-index: 20; pointer-events: none; width: 244px !important; box-shadow: 0 22px 44px rgba(0,0,0,0.28); transform: rotate(-3deg); border-color: var(--u-ink) !important; }
+.right { display: flex; flex-direction: column; padding: 16px 18px 16px; gap: 14px; min-width: 0; }
+.zones { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
+.zone {
+  display: flex !important; flex-direction: column; align-items: stretch; gap: 3px;
+  padding: 13px 14px !important; border-radius: 16px; background: var(--u-card) !important;
+  border: 1.5px solid var(--u-line) !important; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  min-height: 0; overflow: hidden;
+}
+.zone .zt { display: flex; align-items: center; gap: 8px; font-size: 16.5px; font-weight: 700; }
+.zone .zt svg { width: 17px; height: 17px; color: var(--u-muted); }
+.zone .zc { font-size: 13px; color: var(--u-muted); }
+.zone .zl { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.chip-u { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; padding: 7px 8px 7px 11px; border-radius: 10px; background: var(--u-ok-bg); color: var(--u-ok); animation: pop 0.3s var(--ease-out); }
+.chip-u em { font-style: normal; background: var(--u-ink); color: #fff; font-size: 11.5px; padding: 3px 8px; border-radius: 999px; }
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.picking .zone:not(.add) { border-style: dashed !important; border-color: #0E8C79 !important; }
+.zone.over, .picking .zone:not(.add):hover { border-style: solid !important; border-color: var(--u-ink) !important; background: #F3FFFC !important; box-shadow: 0 0 0 4px var(--u-aqua); }
+.zone.add { align-items: center; justify-content: center; border-style: dashed !important; border-color: #CFD0CA !important; background: transparent !important; color: #8A8B86 !important; font-size: 14px; font-weight: 600; cursor: default; flex-direction: row; gap: 7px; }
+.pl-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.pl-foot p { font-size: 14px; color: var(--u-muted); }
+.pl-foot p b { color: var(--u-ink); }
+.sheet { position: absolute; inset: 0; z-index: 30; background: rgba(12,12,10,0.38); display: none; align-items: flex-end; }
+.sheet.open { display: flex; }
+.sh { width: 100%; background: var(--u-card); border-radius: 22px 22px 0 0; padding: 20px 24px 22px; animation: up 0.28s var(--ease-out); }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sh-t { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.sh-t b { font-size: 18px; font-weight: 700; }
+.sh-t span { font-size: 14px; color: var(--u-muted); }
+.sh-q { margin: 4px 0 14px; font-size: 14.5px; color: var(--u-muted); }
+.dsts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.dst { display: flex !important; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 14px !important; border: 1.5px solid var(--u-line) !important; border-radius: 14px; font-size: 15px; font-weight: 600; }
+.dst:hover { border-color: var(--u-ink) !important; background: #F3FFFC !important; }
+.dst svg { width: 20px; height: 20px; color: var(--u-muted); }
+.sh-x { margin-top: 12px; font-size: 13.5px; color: var(--u-muted) !important; text-decoration: underline; }
+.toast {
+  position: absolute; left: 50%; bottom: 78px; z-index: 40;
+  transform: translate(-50%, 10px); opacity: 0; pointer-events: none;
+  background: var(--u-ink); color: #fff; padding: 11px 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 600; display: flex; gap: 9px; align-items: center; white-space: nowrap;
+  transition: opacity 0.25s, transform 0.25s var(--ease-out);
+}
+.toast svg { color: var(--u-aqua); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ═══════════════════════════════════════
+   TOOLBAR, COUNTER, CHAT
+   ═══════════════════════════════════════ */
+.deck-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9998; display: flex; align-items: center; gap: 8px; }
+.toolbar-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--border-medium);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  color: var(--text-secondary);
+  font-family: var(--font-body); font-size: 0.68rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  cursor: pointer; transition: all 0.3s var(--ease-out);
+  text-decoration: none; white-space: nowrap;
+}
+.toolbar-btn:hover { color: var(--text-primary); border-color: var(--text-muted); background: rgba(0, 0, 0, 0.8); }
+.toolbar-btn i, .toolbar-btn svg { width: 14px; height: 14px; }
+.slide-counter {
+  position: fixed; bottom: 28px; right: 32px; z-index: 9998;
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 500;
+  color: var(--text-muted); letter-spacing: 0.08em;
+  pointer-events: none; opacity: 0.6; transition: opacity 0.3s;
+}
+.chat-msg { max-width: 85%; padding: 12px 18px; border-radius: 16px; font-size: 0.88rem; line-height: 1.55; }
+.chat-msg p { color: var(--text-secondary); margin: 0; font-size: 0.88rem; }
+.chat-msg--user { align-self: flex-end; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-medium); }
+.chat-msg--user p { color: var(--text-primary); }
+.chat-msg--assistant { align-self: flex-start; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); }
+.chat-chip {
+  background: transparent; border: 1px solid var(--border-medium); border-radius: 999px;
+  padding: 8px 16px; color: var(--text-secondary);
+  font-family: var(--font-body); font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s var(--ease-out); white-space: nowrap;
+}
+.chat-chip:hover { color: var(--text-primary); border-color: var(--text-muted); background: rgba(255,255,255,0.05); }
+.chat-typing { align-self: flex-start; padding: 12px 18px; font-size: 0.85rem; color: var(--text-muted); }
+.chat-typing::after { content: '...'; animation: typing-dots 1.2s steps(3) infinite; }
+@keyframes typing-dots { 0% { content: '.'; } 33% { content: '..'; } 66% { content: '...'; } }
+#chat-messages::-webkit-scrollbar { width: 4px; }
+#chat-messages::-webkit-scrollbar-track { background: transparent; }
+#chat-messages::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 4px; }
+
+/* Scroll hint */
+.scroll-hint {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); z-index: 100;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: var(--text-muted); font-family: var(--font-body);
+  font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em;
+  animation: hint-pulse 2s ease-in-out infinite; transition: opacity 0.6s ease; pointer-events: none;
+}
+.scroll-hint i, .scroll-hint svg { width: 20px; height: 20px; }
+.scroll-hint.hidden { opacity: 0; }
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+}
+
+/* Pantallas bajas: menos aire */
+@media (max-height: 760px) and (min-width: 769px) {
+  .slide { padding: 44px 80px 56px; }
+  .split--device h2 { font-size: 2rem !important; }
+  .icon-list--sm { gap: 10px; }
+  .tablet { max-width: 680px; }
+}
+
+/* ═══════════════════════════════════════
+   MOBILE — <=768px
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+  body { font-size: 16px; }
+  .deck { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; }
+  .slide { min-height: 100vh; scroll-snap-align: start; scroll-snap-stop: always; padding: 64px 20px 40px; justify-content: center; overflow-y: auto; }
+  .slide-content { max-width: 100%; width: 100%; }
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.6rem !important; }
+  h4 { font-size: 1rem; }
+  p, li { font-size: 0.92rem; }
+  .split, .split--device { grid-template-columns: 1fr; gap: 26px; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
+  .qs { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; gap: 0; }
+  .qs li { padding: 11px 0; }
+  .steps { flex-direction: column; gap: 20px; }
+  .steps::before { display: none; }
+  .step { text-align: left; display: flex; gap: 16px; align-items: flex-start; }
+  .step-num { width: 40px; height: 40px; min-width: 40px; font-size: 1rem; margin: 0; }
+  .step h4 { font-size: 1rem; margin-bottom: 4px; }
+  .step > div { display: flex; flex-direction: column; }
+  .brand-bar { display: none; }
+  .slide--cover h1 { font-size: 2.8rem; }
+  .cover-logo { height: 22px; margin-bottom: 24px; }
+  .club-chip { font-size: 0.8rem; padding: 8px 16px; }
+  .club-chip--accent { font-size: 0.9rem; }
+  .slide--thanks h2 { font-size: 2.4rem; }
+  .contact-row { flex-direction: column; gap: 12px; align-items: center; }
+  .icon-list { gap: 14px; }
+  .icon-list li { font-size: 0.92rem; gap: 12px; }
+  .card { padding: 20px; border-radius: 16px; }
+  .card--sm { padding: 18px; border-radius: 14px; }
+  .lead { font-size: 1rem; }
+  .flow svg { min-width: 900px; max-height: none; }
+  .flow-scroll { margin: 0 -20px; padding: 0 20px; }
+  .tb-device { padding: 7px; border-radius: 18px; }
+  .tb-viewport { border-radius: 12px; }
+  .try-hint { margin-top: 14px; }
+  .blob { width: 200px !important; height: 200px !important; }
+  .deck-toolbar { top: 10px; right: 10px; gap: 6px; }
+  .toolbar-btn { padding: 6px 10px; font-size: 0.58rem; }
+  .slide-counter { display: none; }
+  #chat-container { border-radius: 16px; }
+  .anim { opacity: 1; transform: none; animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline, .shimmer-text, .blob, .grain-overlay, .scroll-hint { animation: none !important; }
+  .anim { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
+/* ═══════════════════════════════════════
+   PRINT
+   ═══════════════════════════════════════ */
+@media print {
+  .grain-overlay, .blob, .deck-toolbar, .slide-counter, .scroll-hint { display: none !important; }
+  .deck { height: auto; overflow: visible; scroll-snap-type: none; }
+  .slide { min-height: auto; break-inside: avoid; page-break-inside: avoid; scroll-snap-align: none; }
+  .anim { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .slide--chat { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<svg class="grain-overlay" aria-hidden="true">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+
+<!-- Toolbar -->
+<div class="deck-toolbar">
+  <button class="toolbar-btn" onclick="printPDF()"><i data-lucide="download"></i> PDF</button>
+  <button class="toolbar-btn" onclick="goToChat()"><i data-lucide="message-circle-question"></i> Dudas</button>
+</div>
+
+<div class="slide-counter" id="slide-counter">1 / 11</div>
+
+<div class="scroll-hint" id="scroll-hint"><span>Deslizá</span><i data-lucide="chevron-down"></i></div>
+
+<div class="deck" id="deck">
+
+
+<!-- ══════════════ 1. PORTADA ══════════════ -->
+<section class="slide slide--cover" data-slide="1">
+  <div class="blob blob--purple" style="top:-200px; left:-100px;"></div>
+  <div class="blob blob--magenta" style="bottom:-200px; right:-50px;"></div>
+  <div class="slide-content" style="position:relative; z-index:1;">
+    <img src="../yacare-logotipo-horizontal-blanco.svg" alt="Yacaré" class="cover-logo anim">
+    <div class="anim" style="margin-bottom:28px;"><span class="club-chip">Port St. Lucie SC</span></div>
+    <h1 class="shimmer-text anim">Control de stock</h1>
+    <div class="cover-kicker anim">La ropa Adidas, de la caja a quien la usa</div>
+    <div class="anim" style="margin-bottom:28px;"><span class="club-chip club-chip--accent">Todo lo que entra, se ubica y sale, registrado.</span></div>
+    <p class="meta anim" style="margin-top:8px;">Port St. Lucie SC · Yacaré · Diciembre 2026</p>
+  </div>
+</section>
+
+
+<!-- ══════════════ 2. HOY ══════════════ -->
+<section class="slide" data-slide="2">
+  <div class="slide-content">
+    <div class="split">
+      <div>
+        <div class="label anim">01 · Hoy</div>
+        <h2 class="anim" style="font-size:2.6rem;">La ropa está. Lo que falta es saber dónde y quién se la llevó.</h2>
+        <p class="anim lead" style="margin-top:8px;">Con la ropa Adidas no hay margen de error: llega con remito y factura, y después se reparte entre jugadores, staff y eventos.</p>
+      </div>
+      <ul class="icon-list anim">
+        <li><i data-lucide="map-pin"></i><div><strong>Stock repartido en varios lugares</strong>, sin un registro único de qué hay en cada uno.</div></li>
+        <li><i data-lucide="user-round-x"></i><div><strong>Sin registro de las salidas:</strong> no queda quién se llevó qué, para qué ni quién lo autorizó.</div></li>
+        <li><i data-lucide="file-text"></i><div><strong>El remito no se cruza con nada.</strong> Dice qué tiene que llegar, pero no hay dónde compararlo con lo que entra.</div></li>
+        <li><i data-lucide="shopping-bag"></i><div><strong>Falta separar</strong> lo que va al shop de lo que queda para el club.</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 3. LA IDEA ══════════════ -->
+<section class="slide" data-slide="3">
+  <div class="slide-content">
+    <div class="label anim">02 · La idea</div>
+    <h2 class="shimmer-text anim" style="font-size:2.6rem; margin-bottom:14px;">Un solo registro para todo lo que es Adidas.</h2>
+    <p class="anim lead" style="max-width:820px; margin-bottom:34px;">Un sistema propio del club: una tablet para operar y la computadora de la oficina para administrar. Es el paso anterior al shop: ahí se decide qué va a la venta y qué queda para el club.</p>
+    <div class="grid-3 anim">
+      <div class="card card--sm card--accent-1">
+        <div class="card-sub"><i data-lucide="package-check"></i> Entra</div>
+        <h4>Se controla contra el remito</h4>
+        <p>Se escanea el remito y cada caja. Lo que no coincide queda en revisión y no suma al stock.</p>
+      </div>
+      <div class="card card--sm card--accent-2">
+        <div class="card-sub"><i data-lucide="map-pin"></i> Se ubica</div>
+        <h4>Lugar y destino</h4>
+        <p>Cada prenda tiene un lugar (dónde está guardada) y un destino (para quién es: staff, jugadores o eventos).</p>
+      </div>
+      <div class="card card--sm card--accent-3">
+        <div class="card-sub"><i data-lucide="hand-helping"></i> Sale</div>
+        <h4>Con autorización</h4>
+        <p>Mover de lugar solo se registra. Entregar siempre necesita la aprobación de un admin y la firma de quien recibe.</p>
+      </div>
+    </div>
+    <div class="foot-note anim"><i data-lucide="layers"></i><span><strong>Empezamos por Adidas</strong> porque llega con remito y es lo más ordenado. La ropa de fan se suma después, con el mismo sistema.</span></div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 4. EL FLUJO ══════════════ -->
+<section class="slide" data-slide="4">
+  <div class="slide-content slide-content--wide">
+    <div class="label anim">03 · El flujo</div>
+    <h2 class="anim" style="font-size:2.4rem; margin-bottom:10px;">De la caja a quien la usa.</h2>
+    <p class="anim" style="font-size:0.95rem; margin-bottom:20px;">Los números en círculos blancos remiten a las preguntas para el club de la lámina 8.</p>
+    <figure class="flow anim">
+      <div class="flow-scroll">
+<svg viewBox="0 0 1650 604" role="img" aria-label="El operador recibe los envíos de Adidas, escanea remitos y asigna ubicación y destino. El stock queda disponible. Mover solo cambia la ubicación; entregar necesita la autorización de un admin. Lo que vuelve se ubica de nuevo."><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="lane lo" x="0" y="56" width="1650" height="229"/><text class="ln" x="16" y="168.5">Operador</text><text class="lu" x="16" y="189.5">Tablet</text><rect class="lane ls" x="0" y="285" width="1650" height="160"/><text class="ln" x="16" y="363">Sistema</text><text class="lu" x="16" y="384">Automático</text><rect class="lane la" x="0" y="445" width="1650" height="155"/><text class="ln" x="16" y="520.5">Admin</text><text class="lu" x="16" y="541.5">Computadora</text><text class="ph" x="135" y="26">Recepción</text><path class="pl" d="M135 40H690"/><text class="ph" x="715" y="26">Ubicación</text><path class="pl" d="M715 40H865"/><text class="ph" x="930" y="26">Pedido</text><path class="pl" d="M930 40H1090"/><text class="ph" x="1135" y="26">Entrega</text><path class="pl" d="M1135 40H1285"/><text class="ph" x="1320" y="26">Devolución</text><path class="pl" d="M1320 40H1635"/><path class="e" d="M285 222H323"/><path class="e" d="M400 261V324"/><path class="e" d="M475 365H495V222H513"/><path class="e" d="M590 261V315"/><path class="e" d="M670 365H690V222H713"/><path class="e nh" d="M665 520H690V365"/><path class="e" d="M590 413V479"/><path class="e" d="M475 112H513"/><path class="e" d="M665 112H790V181"/><path class="e" d="M790 261V324"/><path class="e" d="M865 345H900V222H933"/><path class="e" d="M1010 261V315"/><path class="e" d="M930 365H867"/><path class="e" d="M1010 413V470"/><path class="e" d="M930 520H790V406"/><path class="e" d="M1090 520H1112V222H1133"/><path class="e" d="M1210 261V324"/><path class="e" d="M1285 365H1318"/><path class="e" d="M1400 317V263"/><path class="e nh" d="M1400 183V112H790"/><path class="e" d="M1480 365H1523"/><text class="el" x="678" y="354" text-anchor="middle">Sí</text><text class="el" x="602" y="449" text-anchor="start">No</text><text class="el" x="700" y="478" text-anchor="start">Resuelto</text><text class="el" x="898" y="387" text-anchor="middle">Mover</text><text class="el" x="1022" y="449" text-anchor="start">Entregar</text><text class="el" x="898" y="510" text-anchor="middle">No</text><text class="el" x="1122" y="478" text-anchor="start">Sí</text><text class="el" x="1412" y="296" text-anchor="start">Sí</text><text class="el" x="1500" y="354" text-anchor="middle">No</text><text class="el" x="1095" y="102" text-anchor="middle">Lo que vuelve se ubica de nuevo</text><g class="n op"><rect x="135" y="183" width="150" height="78" rx="39"/><text class="t" x="210" y="218">Llega el envío</text><text class="t" x="210" y="238">de Adidas</text></g><circle class="q" cx="135.0" cy="183.0" r="13"/><text class="qn" x="135.0" y="188.5">1</text><g class="n op"><rect x="325" y="183" width="150" height="78" rx="0"/><text class="t" x="400" y="218">Escanea el</text><text class="t" x="400" y="238">remito general</text></g><circle class="q" cx="325.0" cy="183.0" r="13"/><text class="qn" x="325.0" y="188.5">2</text><g class="n op"><rect x="515" y="183" width="150" height="78" rx="0"/><text class="t" x="590" y="218">Escanea el remito</text><text class="t" x="590" y="238">de cada caja</text></g><circle class="q" cx="515.0" cy="183.0" r="13"/><text class="qn" x="515.0" y="188.5">2</text><g class="n sy"><rect x="325" y="326" width="150" height="78" rx="0"/><text class="t" x="400" y="361">Carga lo que</text><text class="t" x="400" y="381">debería llegar</text></g><circle class="q" cx="325.0" cy="326.0" r="13"/><text class="qn" x="325.0" y="331.5">3</text><g class="n sy"><path d="M510 365L590 317L670 365L590 413Z"/><text class="t s" x="590" y="362">¿Llegó lo</text><text class="t s" x="590" y="380">esperado?</text></g><g class="n ad"><rect x="515" y="481" width="150" height="78" rx="0"/><text class="t" x="590" y="506">Revisa la</text><text class="t" x="590" y="526">diferencia</text><text class="t" x="590" y="546">con Adidas</text></g><g class="n op"><rect x="325" y="80" width="150" height="64" rx="32"/><text class="t" x="400" y="108">Stock que ya</text><text class="t" x="400" y="128">está en el club</text></g><g class="n op"><rect x="515" y="80" width="150" height="64" rx="0"/><text class="t" x="590" y="108">Cuenta un lugar</text><text class="t" x="590" y="128">por vez</text></g><circle class="q" cx="515.0" cy="80.0" r="13"/><text class="qn" x="515.0" y="85.5">4</text><g class="n op"><rect x="715" y="183" width="150" height="78" rx="0"/><text class="t" x="790" y="218">Asigna ubicación</text><text class="t" x="790" y="238">y destino</text></g><circle class="q" cx="715.0" cy="183.0" r="13"/><text class="qn" x="715.0" y="188.5">5</text><g class="n key"><rect x="715" y="326" width="150" height="78" rx="0"/><text class="t" x="790" y="361">Disponible en</text><text class="t" x="790" y="381">el inventario</text></g><g class="n op"><rect x="935" y="183" width="150" height="78" rx="0"/><text class="t" x="1010" y="208">Elige la prenda</text><text class="t" x="1010" y="228">y pide moverla</text><text class="t" x="1010" y="248">o entregarla</text></g><g class="n sy"><path d="M930 365L1010 317L1090 365L1010 413Z"/><text class="t s" x="1010" y="362">¿Mover o</text><text class="t s" x="1010" y="380">entregar?</text></g><g class="n ad"><path d="M930 520L1010 472L1090 520L1010 568Z"/><text class="t s" x="1010" y="526">¿Autoriza?</text></g><circle class="q" cx="952.0" cy="485.0" r="13"/><text class="qn" x="952.0" y="490.5">6</text><g class="n op"><rect x="1135" y="183" width="150" height="78" rx="0"/><text class="t" x="1210" y="218">Entrega y firma</text><text class="t" x="1210" y="238">quien recibe</text></g><circle class="q" cx="1135.0" cy="183.0" r="13"/><text class="qn" x="1135.0" y="188.5">7</text><g class="n sy"><rect x="1135" y="326" width="150" height="78" rx="0"/><text class="t" x="1210" y="351">Registra quién</text><text class="t" x="1210" y="371">pidió, autorizó</text><text class="t" x="1210" y="391">y recibió</text></g><g class="n sy"><path d="M1320 365L1400 317L1480 365L1400 413Z"/><text class="t s" x="1400" y="362">¿Vuelve</text><text class="t s" x="1400" y="380">algo?</text></g><g class="n op"><rect x="1325" y="183" width="150" height="78" rx="0"/><text class="t" x="1400" y="218">Recibe y cuenta</text><text class="t" x="1400" y="238">lo que vuelve</text></g><g class="n sy"><rect x="1525" y="326" width="110" height="78" rx="39"/><text class="t" x="1580" y="361">Fuera</text><text class="t" x="1580" y="381">del stock</text></g></svg>
+      </div>
+      <figcaption class="flow-legend">
+        <span><i></i> Lo hace el operador, en la tablet</span>
+        <span><i class="lg-sy"></i> Lo registra el sistema</span>
+        <span><i class="lg-ad"></i> Lo decide un admin, en la computadora</span>
+        <span><i class="lg-q">Nº</i> Paso que depende de la pregunta Nº de la lámina 8</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 5. TABLET · RECEPCIÓN ══════════════ -->
+<section class="slide" data-slide="5">
+  <div class="slide-content slide-content--wide">
+    <div class="split split--device">
+      <div>
+        <div class="label anim">04 · En la tablet</div>
+        <h2 class="anim" style="font-size:2.4rem; margin-bottom:18px;">La recepción, con una foto.</h2>
+        <p class="anim" style="font-size:1.05rem;">Se saca una foto del remito general y el sistema carga todo lo que debería llegar. Después se escanea cada caja y se va tildando.</p>
+        <ul class="icon-list icon-list--sm anim" style="margin-top:22px;">
+          <li><i data-lucide="triangle-alert"></i><div><strong>Si una caja no coincide,</strong> queda en revisión y no suma al stock hasta que se resuelve.</div></li>
+          <li><i data-lucide="file-down"></i><div><strong>Si Adidas manda el remito en digital,</strong> se carga directo y la foto no hace falta.</div></li>
+        </ul>
+        <div class="try-hint anim"><i data-lucide="pointer"></i><span>Probalo: tocá el botón de la cámara. Datos de ejemplo.</span></div>
+      </div>
+      <div class="anim">
+        <div class="tablet" id="tb-scan" data-state="cam">
+          <div class="tb-device"><div class="tb-viewport"><div class="tb-screen">
+            <div class="tb-top">
+              <div class="tb-title"><b>Recepción</b><span>Envío Adidas</span></div>
+              <div class="tb-right">
+                <button class="tb-reset" type="button" data-act="reset"><i data-lucide="rotate-ccw"></i> Repetir</button>
+                <div class="tb-user"><i>OP</i>Operador</div>
+              </div>
+            </div>
+            <div class="tb-body">
+              <div class="cam">
+                <div class="cam-hint">Encuadrá el remito general</div>
+                <div class="paper" aria-hidden="true">
+                  <div class="pp-h"><b>REMITO</b><span>N° 48213</span></div>
+                  <div class="pp-s">Adidas · Envío a Port St. Lucie SC</div>
+                  <table class="pp-t">
+                    <tr><td>Caja 1 · Camiseta entrenamiento</td><td>40</td></tr>
+                    <tr><td>Caja 2 · Camiseta entrenamiento</td><td>40</td></tr>
+                    <tr><td>Caja 3 · Medias</td><td>40</td></tr>
+                    <tr><td>Caja 4 · Short entrenamiento</td><td>40</td></tr>
+                    <tr><td>Caja 5 · Short entrenamiento</td><td>40</td></tr>
+                    <tr><td>Caja 6 · Campera presentación</td><td>40</td></tr>
+                    <tr class="tot"><td>Total · 6 cajas</td><td>240</td></tr>
+                  </table>
+                  <div class="pp-sig"><span>Entregó</span><span>Recibió</span></div>
+                </div>
+                <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="scanline"></div></div>
+                <div class="cam-ctl">
+                  <div class="seg" role="group" aria-label="Qué se escanea">
+                    <button type="button" class="on" data-act="mode" data-m="general" aria-pressed="true">Remito general</button>
+                    <button type="button" data-act="mode" data-m="caja" aria-pressed="false">Caja por caja</button>
+                  </div>
+                  <button class="shutter" type="button" data-act="shoot" aria-label="Sacar la foto del remito"></button>
+                  <div class="cam-count">Foto 1 de 1</div>
+                </div>
+                <div class="flash"></div>
+              </div>
+              <div class="rx">
+                <div class="rx-doc">
+                  <div class="mini"><div class="mini-p" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mini-ok"><i data-lucide="check"></i></span></div>
+                  <div class="rx-meta">
+                    <div><span class="u-k">Remito</span><b>N° 48213 · Adidas</b><span class="src"><i data-lucide="scan-text"></i> Leído de la foto</span></div>
+                    <div><span class="u-k">Debería llegar</span><b>6 cajas · 240 prendas</b></div>
+                    <div><span class="u-k">Recibe</span><b>Operador · hoy</b></div>
+                  </div>
+                </div>
+                <div class="rx-main">
+                  <div class="rx-head"><b>Cajas</b><span id="scan-count">0 de 6 controladas</span></div>
+                  <ul class="boxes" id="boxes"></ul>
+                  <div class="rx-foot">
+                    <p id="scan-sum">Escaneá la etiqueta de cada caja.</p>
+                    <button class="btn-u" type="button" data-act="next" id="scan-next"><i data-lucide="scan-barcode"></i> <span>Escanear caja 1</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 6. TABLET · UBICAR ══════════════ -->
+<section class="slide" data-slide="6" id="s-ubicar">
+  <div class="slide-content slide-content--wide">
+    <div class="split split--device">
+      <div>
+        <div class="label anim">05 · En la tablet</div>
+        <h2 class="anim" style="font-size:2.4rem; margin-bottom:18px;">Arrastrar y soltar.</h2>
+        <p class="anim" style="font-size:1.05rem;">Cada prenda se arrastra al lugar donde queda guardada y se elige para quién es. Desde ese momento está disponible en el inventario.</p>
+        <ul class="icon-list icon-list--sm anim" style="margin-top:22px;">
+          <li><i data-lucide="split"></i><div><strong>Lugar y destino son dos datos.</strong> Algo puede estar en la oficina y ser para un evento.</div></li>
+          <li><i data-lucide="lock"></i><div><strong>Lo que está en revisión no se puede ubicar</strong> hasta que se resuelve con Adidas.</div></li>
+        </ul>
+        <div class="try-hint anim"><i data-lucide="pointer"></i><span>Probalo: arrastrá una prenda a un lugar, o tocala y después tocá el lugar. Los lugares son de ejemplo.</span></div>
+      </div>
+      <div class="anim">
+        <div class="tablet" id="tb-place">
+          <div class="tb-device"><div class="tb-viewport"><div class="tb-screen">
+            <div class="tb-top">
+              <div class="tb-title"><b>Ubicar</b><span>Remito N° 48213</span></div>
+              <div class="tb-right">
+                <button class="tb-reset" type="button" data-act="reset"><i data-lucide="rotate-ccw"></i> Repetir</button>
+                <div class="tb-user"><i>OP</i>Operador</div>
+              </div>
+            </div>
+            <div class="tb-body">
+              <div class="pl">
+                <div class="pool" id="pool">
+                  <div class="pool-head"><b>Por ubicar</b><span id="pool-count">200 prendas</span></div>
+                  <button class="it" type="button" data-id="cam" data-name="Camisetas de entrenamiento" data-short="Camisetas" data-q="80"><span class="ic"><i data-lucide="shirt"></i></span><span class="nm"><b>Camisetas de entrenamiento</b><small>S a XL · cajas 1 y 2</small></span><span class="q">80</span></button>
+                  <button class="it" type="button" data-id="sho" data-name="Shorts de entrenamiento" data-short="Shorts" data-q="80"><span class="ic"><i data-lucide="layers"></i></span><span class="nm"><b>Shorts de entrenamiento</b><small>S a XL · cajas 4 y 5</small></span><span class="q">80</span></button>
+                  <button class="it" type="button" data-id="cmp" data-name="Camperas de presentación" data-short="Camperas" data-q="40"><span class="ic"><i data-lucide="wind"></i></span><span class="nm"><b>Camperas de presentación</b><small>S a XL · caja 6</small></span><span class="q">40</span></button>
+                  <div class="pool-empty"><i data-lucide="circle-check"></i>Todo ubicado</div>
+                  <div class="it lock" aria-disabled="true"><span class="ic"><i data-lucide="lock"></i></span><span class="nm"><b>Medias</b><small>Caja 3 en revisión</small></span><span class="q">38</span></div>
+                  <p class="pool-tip"><i data-lucide="info"></i><span>Las medias no se pueden ubicar hasta que se resuelva la diferencia.</span></p>
+                </div>
+                <div class="right">
+                  <div class="zones" id="zones">
+                    <button class="zone" type="button" data-z="Oficina"><span class="zt"><i data-lucide="map-pin"></i>Oficina</span><span class="zc">Vacío</span><span class="zl"></span></button>
+                    <button class="zone" type="button" data-z="Club"><span class="zt"><i data-lucide="map-pin"></i>Club</span><span class="zc">Vacío</span><span class="zl"></span></button>
+                    <button class="zone" type="button" data-z="Depósito"><span class="zt"><i data-lucide="map-pin"></i>Depósito</span><span class="zc">Vacío</span><span class="zl"></span></button>
+                    <div class="zone add"><i data-lucide="plus"></i>Agregar lugar</div>
+                  </div>
+                  <div class="pl-foot">
+                    <p id="pl-prog"><b>0 de 3</b> ubicados</p>
+                    <button class="btn-u" type="button" data-act="confirm" id="pl-confirm" disabled><i data-lucide="check"></i> Confirmar ubicación</button>
+                  </div>
+                </div>
+              </div>
+              <div class="sheet" id="sheet">
+                <div class="sh" role="dialog" aria-modal="true" aria-labelledby="sh-title">
+                  <div class="sh-t"><b id="sh-title">Camisetas de entrenamiento</b><span id="sh-sub">80 prendas</span></div>
+                  <p class="sh-q" id="sh-q">Van a Oficina. ¿Para quién son?</p>
+                  <div class="dsts">
+                    <button class="dst" type="button" data-d="Staff"><i data-lucide="briefcase"></i>Staff</button>
+                    <button class="dst" type="button" data-d="Jugadores"><i data-lucide="users"></i>Jugadores</button>
+                    <button class="dst" type="button" data-d="Evento"><i data-lucide="calendar-days"></i>Evento</button>
+                    <button class="dst" type="button" data-d="Sin asignar"><i data-lucide="circle-dashed"></i>Sin asignar</button>
+                  </div>
+                  <button class="sh-x" type="button" data-act="cancel">Cancelar</button>
+                </div>
+              </div>
+              <div class="toast" id="toast" role="status"><i data-lucide="circle-check"></i><span>200 prendas disponibles en el inventario</span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 7. QUIÉN HACE QUÉ ══════════════ -->
+<section class="slide" data-slide="7">
+  <div class="slide-content">
+    <div class="label anim">06 · Quién hace qué</div>
+    <h2 class="shimmer-text anim" style="font-size:2.6rem; margin-bottom:32px;">Dos roles para empezar.</h2>
+    <div class="grid-2 anim">
+      <div class="card card--sm card--accent-1">
+        <div class="card-sub"><i data-lucide="tablet"></i> En la tablet</div>
+        <h4>Operador</h4>
+        <ul class="checklist">
+          <li><i data-lucide="scan-line"></i>Escanea remitos y cajas</li>
+          <li><i data-lucide="map-pin"></i>Ubica cada prenda y le asigna destino</li>
+          <li><i data-lucide="arrow-left-right"></i>Pide mover o entregar</li>
+          <li><i data-lucide="pen-line"></i>Entrega con la firma de quien recibe</li>
+        </ul>
+      </div>
+      <div class="card card--sm card--accent-2">
+        <div class="card-sub"><i data-lucide="monitor"></i> En la computadora</div>
+        <h4>Admin</h4>
+        <ul class="checklist">
+          <li><i data-lucide="shield-check"></i>Autoriza las entregas</li>
+          <li><i data-lucide="triangle-alert"></i>Resuelve las diferencias con Adidas</li>
+          <li><i data-lucide="history"></i>Ve el historial completo de movimientos</li>
+          <li><i data-lucide="users"></i>Maneja usuarios, lugares y ajustes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note anim"><i data-lucide="users-round"></i><span><strong>Al menos dos admins.</strong> Nadie autoriza su propio pedido, y si uno no está, el otro puede aprobar.</span></div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 8. DUDAS ══════════════ -->
+<section class="slide" data-slide="8">
+  <div class="slide-content">
+    <div class="label anim">07 · Lo que necesitamos saber</div>
+    <h2 class="anim" style="font-size:2.4rem; margin-bottom:10px;">Siete preguntas para el club.</h2>
+    <p class="anim" style="margin-bottom:26px;">Los números son los mismos que marcan el flujo: cada respuesta cierra un paso.</p>
+    <ol class="qs anim">
+      <li><span class="qn">1</span><div><strong>Envíos</strong>¿Cuántas cajas llegan por envío y cada cuánto?</div></li>
+      <li><span class="qn">2</span><div><strong>Control de cajas</strong>¿Cómo controlan hoy: contra el remito general, caja por caja o las dos cosas? ¿Abren y cuentan?</div></li>
+      <li><span class="qn">3</span><div><strong>Remito</strong>¿El remito general detalla qué trae cada caja, con talles? ¿Adidas lo puede mandar en digital?</div></li>
+      <li><span class="qn">4</span><div><strong>Lo que ya está</strong>¿Cuánto hay hoy sin registrar, más o menos, y quién lo contaría?</div></li>
+      <li><span class="qn">5</span><div><strong>Lugares</strong>¿Dónde se guarda la ropa hoy y quién tiene acceso a cada lugar?</div></li>
+      <li><span class="qn">6</span><div><strong>Admins</strong>¿Quiénes serían los dos admins? ¿Necesitan autorizar desde el celular?</div></li>
+      <li><span class="qn">7</span><div><strong>Jugadores</strong>¿Lo que reciben los jugadores se registra por persona o por cantidad?</div></li>
+    </ol>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 9. PRÓXIMOS PASOS ══════════════ -->
+<section class="slide" data-slide="9">
+  <div class="slide-content">
+    <div class="label anim">08 · Próximos pasos</div>
+    <h2 class="shimmer-text anim" style="font-size:2.6rem; margin-bottom:48px;">Cómo arrancamos.</h2>
+    <div class="steps anim">
+      <div class="step"><div class="step-num">01</div><div><h4>Respuestas del club</h4><p>Las siete preguntas, para cerrar el flujo.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div><h4>Lugares y admins</h4><p>Definir dónde se guarda la ropa y quién autoriza.</p></div></div>
+      <div class="step"><div class="step-num">03</div><div><h4>Carga inicial</h4><p>Contar lo que ya está en el club, un lugar por vez, y cargarlo.</p></div></div>
+      <div class="step"><div class="step-num">04</div><div><h4>Prueba real</h4><p>Recibir el próximo envío de Adidas con el sistema nuevo.</p></div></div>
+    </div>
+    <div class="foot-note anim" style="margin-top:44px;"><i data-lucide="shirt"></i><span><strong>Después, la ropa de fan.</strong> Entra con el mismo sistema, una vez que el circuito de Adidas esté probado.</span></div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 10. GRACIAS ══════════════ -->
+<section class="slide slide--thanks" data-slide="10">
+  <div class="blob blob--purple" style="top:-150px; right:-100px;"></div>
+  <div class="blob blob--magenta" style="bottom:-150px; left:-100px;"></div>
+  <div class="slide-content" style="position:relative; z-index:1;">
+    <img src="../yacare-logotipo-horizontal-blanco.svg" alt="Yacaré" class="cover-logo anim">
+    <h2 class="shimmer-text anim">Gracias</h2>
+    <p class="anim" style="color:var(--text-secondary); font-size:1.1rem; margin-top:8px;">Con las respuestas del club cerramos el flujo y arrancamos la prueba.</p>
+    <div class="contact-row anim">
+      <div class="contact-item"><i data-lucide="globe" style="width:16px; height:16px;"></i> yacare.io</div>
+      <div class="contact-item"><i data-lucide="mail" style="width:16px; height:16px;"></i> contact@yacare.io</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ 11. CHAT ══════════════ -->
+<section class="slide slide--chat" data-slide="11">
+  <div class="slide-content" style="display:flex; flex-direction:column; height:100%; max-height:600px;">
+    <div class="anim" style="text-align:center; margin-bottom:24px;">
+      <h2 style="font-size:1.8rem; margin-bottom:8px;">¿Tenés alguna duda sobre esta propuesta?</h2>
+      <p style="font-size:0.95rem; max-width:600px; margin:0 auto;">Preguntale lo que quieras al asistente. Tiene acceso al contenido completo de esta presentación.</p>
+    </div>
+    <div id="chat-container" class="anim" style="flex:1; display:flex; flex-direction:column; max-width:700px; width:100%; margin:0 auto; border:1px solid var(--border-subtle); border-radius:20px; background:rgba(255,255,255,0.02); overflow:hidden; min-height:340px;">
+      <div id="chat-messages" style="flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:16px;">
+        <div id="chat-suggestions" style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="chat-chip" onclick="askSuggestion(this)">Resumime la idea</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Cómo se recibe un envío?</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Qué pasa si una caja no coincide?</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Quién autoriza las entregas?</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Qué tiene que definir el club?</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Cómo se relaciona con el shop?</button>
+        </div>
+      </div>
+      <div style="padding:16px; border-top:1px solid var(--border-subtle); display:flex; gap:12px; align-items:center;">
+        <input id="chat-input" type="text" placeholder="Escribí tu pregunta..." aria-label="Tu pregunta"
+          style="flex:1; background:transparent; border:1px solid var(--border-medium); border-radius:999px; padding:12px 20px; color:var(--text-primary); font-family:var(--font-body); font-size:0.9rem; outline:none;"
+          onkeydown="if(event.key==='Enter')sendMessage()">
+        <button onclick="sendMessage()" aria-label="Enviar" style="background:var(--text-primary); color:#000; border:none; border-radius:50%; width:40px; height:40px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <i data-lucide="send" style="width:18px; height:18px;"></i>
+        </button>
+      </div>
+    </div>
+    <p class="anim" style="text-align:center; font-size:0.7rem; color:var(--text-muted); margin-top:12px;">
+      Este asistente responde solo sobre el contenido de esta presentación. Puede cometer errores. Para consultas formales, escribí a contact@yacare.io.
+    </p>
+  </div>
+</section>
+
+
+</div><!-- end .deck -->
+
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const deck = document.getElementById('deck');
+const slides = Array.from(deck.querySelectorAll('.slide'));
+const totalSlides = slides.length;
+const counterEl = document.getElementById('slide-counter');
+const isMobile = window.innerWidth <= 768;
+
+document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
+
+// Scroll hint
+const hint = document.getElementById('scroll-hint');
+let hintHidden = false;
+deck.addEventListener('scroll', () => {
+  if (!hintHidden && deck.scrollTop > 50) { hintHidden = true; hint.classList.add('hidden'); }
+}, { passive: true });
+
+// Slide counter
+function updateCounter() {
+  if (isMobile) return;
+  const currentIndex = Math.round(deck.scrollTop / deck.clientHeight) + 1;
+  counterEl.textContent = Math.min(currentIndex, totalSlides) + ' / ' + totalSlides;
+}
+if (!isMobile) { deck.addEventListener('scroll', updateCounter, { passive: true }); updateCounter(); }
+
+function goToSlide(i) { deck.scrollTo({ top: slides[i].offsetTop, behavior: 'smooth' }); }
+
+// Keyboard navigation
+if (!isMobile) {
+  document.addEventListener('keydown', function(e) {
+    if (e.target.id === 'chat-input') return;
+    if (e.target.closest && e.target.closest('.tablet') && (e.key === ' ' || e.key === 'Enter')) return;
+    const currentIndex = Math.round(deck.scrollTop / deck.clientHeight);
+    switch (e.key) {
+      case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+        e.preventDefault(); if (currentIndex < totalSlides - 1) goToSlide(currentIndex + 1); break;
+      case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+        e.preventDefault(); if (currentIndex > 0) goToSlide(currentIndex - 1); break;
+      case 'Home': e.preventDefault(); goToSlide(0); break;
+      case 'End': e.preventDefault(); goToSlide(totalSlides - 1); break;
+    }
+  });
+}
+
+// Animations
+if (!isMobile) {
+  const animObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      entry.target.querySelectorAll('.anim').forEach(function(el) {
+        el.classList.toggle('anim--visible', entry.isIntersecting);
+      });
+    });
+  }, { threshold: 0.3 });
+  slides.forEach(function(slide) { animObserver.observe(slide); });
+}
+
+// Toolbar
+function printPDF() { window.print(); }
+function goToChat() {
+  goToSlide(totalSlides - 1);
+  setTimeout(function() { document.getElementById('chat-input')?.focus(); }, 500);
+}
+
+// ═══════════════════════════════════════
+// TABLETS: escala de la pantalla (diseñada a 800 × 540)
+// ═══════════════════════════════════════
+document.querySelectorAll('.tb-viewport').forEach(function(vp) {
+  const fit = function() { vp.style.setProperty('--s', vp.clientWidth / 800); };
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(vp); else window.addEventListener('resize', fit);
+});
+
+// ═══════════════════════════════════════
+// TABLET 1: recepción
+// ═══════════════════════════════════════
+(function() {
+  const tb = document.getElementById('tb-scan');
+  const BOXES = [
+    { n: 1, art: 'Camisetas de entrenamiento', q: 40, got: 40 },
+    { n: 2, art: 'Camisetas de entrenamiento', q: 40, got: 40 },
+    { n: 3, art: 'Medias', q: 40, got: 38 },
+    { n: 4, art: 'Shorts de entrenamiento', q: 40, got: 40 },
+    { n: 5, art: 'Shorts de entrenamiento', q: 40, got: 40 },
+    { n: 6, art: 'Camperas de presentación', q: 40, got: 40 }
+  ];
+  const list = document.getElementById('boxes');
+  const nextBtn = document.getElementById('scan-next');
+  const count = document.getElementById('scan-count');
+  const sum = document.getElementById('scan-sum');
+  const flash = tb.querySelector('.flash');
+  let done = 0, busy = false;
+
+  function render() {
+    list.innerHTML = BOXES.map(function(b, i) {
+      let cls = '', st = 'Pendiente';
+      if (i < done) { const ok = b.got === b.q; cls = ok ? 'ok' : 'bad'; st = b.got + ' de ' + b.q + (ok ? '' : ' · Revisión'); }
+      else if (i === done) cls = 'next';
+      return '<li class="' + cls + '"><span class="bx">Caja ' + b.n + '</span><span>' + b.art + '</span><span class="qt">' + b.q + '</span><span class="st">' + st + '</span></li>';
+    }).join('');
+    count.textContent = done + ' de ' + BOXES.length + ' controladas';
+    const label = nextBtn.querySelector('span');
+    if (done < BOXES.length) {
+      label.textContent = 'Escanear caja ' + (done + 1);
+      sum.innerHTML = done ? 'Seguí con la caja ' + (done + 1) + '.' : 'Escaneá la etiqueta de cada caja.';
+    } else {
+      label.textContent = 'Ubicar 200 prendas';
+      sum.innerHTML = '<b>5 cajas OK</b> · 1 en revisión';
+    }
+  }
+  function shoot() {
+    if (busy) return; busy = true;
+    flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    setTimeout(function() { tb.dataset.state = 'rx'; busy = false; render(); }, 380);
+  }
+  function next() {
+    if (done >= BOXES.length) { goToSlide(slides.indexOf(document.getElementById('s-ubicar'))); return; }
+    if (busy) return; busy = true;
+    const row = list.children[done];
+    row.classList.add('scanning');
+    setTimeout(function() { done++; busy = false; render(); }, 480);
+  }
+  function reset() { done = 0; busy = false; tb.dataset.state = 'cam'; render(); }
+  tb.addEventListener('click', function(e) {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'shoot') shoot();
+    else if (act === 'next') next();
+    else if (act === 'reset') reset();
+    else if (act === 'mode') {
+      tb.querySelectorAll('.seg button').forEach(function(x) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      tb.querySelector('.cam-hint').textContent = b.dataset.m === 'general' ? 'Encuadrá el remito general' : 'Encuadrá la etiqueta de la caja';
+    }
+  });
+  render();
+})();
+
+// ═══════════════════════════════════════
+// TABLET 2: ubicar (arrastrar o tocar)
+// ═══════════════════════════════════════
+(function() {
+  const tb = document.getElementById('tb-place');
+  const screen = tb.querySelector('.tb-screen');
+  const pool = document.getElementById('pool');
+  const zonesEl = document.getElementById('zones');
+  const sheet = document.getElementById('sheet');
+  const confirmBtn = document.getElementById('pl-confirm');
+  const prog = document.getElementById('pl-prog');
+  const poolCount = document.getElementById('pool-count');
+  const toast = document.getElementById('toast');
+  const items = Array.from(pool.querySelectorAll('.it[data-id]'));
+  const TOTAL = items.length;
+  let selected = null, pending = null, drag = null, suppressClick = false;
+  const placed = {};
+
+  function zoneAt(x, y) {
+    const el = document.elementFromPoint(x, y);
+    return el && el.closest ? el.closest('#zones .zone:not(.add)') : null;
+  }
+  function select(it) {
+    selected = (selected === it) ? null : it;
+    items.forEach(function(x) { x.classList.toggle('sel', x === selected); });
+    tb.classList.toggle('picking', !!selected);
+  }
+  function openSheet(it, zone) {
+    pending = { it: it, zone: zone };
+    const n = +it.dataset.q;
+    document.getElementById('sh-title').textContent = it.dataset.name;
+    document.getElementById('sh-sub').textContent = n + ' prendas';
+    document.getElementById('sh-q').textContent = 'Van a ' + zone.dataset.z + '. ¿Para quién son?';
+    sheet.classList.add('open');
+    setTimeout(function() { sheet.querySelector('.dst').focus({ preventScroll: true }); }, 30);
+  }
+  function closeSheet() { sheet.classList.remove('open'); pending = null; }
+  function update() {
+    const n = Object.keys(placed).length;
+    const left = items.filter(function(x) { return !placed[x.dataset.id]; }).reduce(function(a, x) { return a + (+x.dataset.q); }, 0);
+    prog.innerHTML = '<b>' + n + ' de ' + TOTAL + '</b> ubicados';
+    poolCount.textContent = left + ' prendas';
+    pool.classList.toggle('all', n === TOTAL);
+    confirmBtn.disabled = n !== TOTAL;
+    zonesEl.querySelectorAll('.zone[data-z]').forEach(function(z) {
+      const here = items.filter(function(x) { return placed[x.dataset.id] && placed[x.dataset.id].zone === z.dataset.z; });
+      const total = here.reduce(function(a, x) { return a + (+x.dataset.q); }, 0);
+      z.querySelector('.zc').textContent = total ? total + ' prendas' : 'Vacío';
+      z.querySelector('.zl').innerHTML = here.map(function(x) {
+        return '<span class="chip-u">' + x.dataset.short + ' · ' + x.dataset.q + '<em>' + placed[x.dataset.id].dest + '</em></span>';
+      }).join('');
+    });
+  }
+  function place(dest) {
+    if (!pending) return;
+    placed[pending.it.dataset.id] = { zone: pending.zone.dataset.z, dest: dest };
+    pending.it.classList.add('done');
+    closeSheet(); select(null); update();
+  }
+  function reset() {
+    Object.keys(placed).forEach(function(k) { delete placed[k]; });
+    items.forEach(function(x) { x.classList.remove('done', 'sel', 'lifted'); });
+    closeSheet(); select(null); toast.classList.remove('show'); update();
+  }
+
+  items.forEach(function(it) {
+    it.addEventListener('pointerdown', function(e) {
+      if (e.button !== 0 || placed[it.dataset.id]) return;
+      drag = { it: it, x: e.clientX, y: e.clientY, ghost: null, over: null, id: e.pointerId };
+      it.setPointerCapture(e.pointerId);
+    });
+    it.addEventListener('pointermove', function(e) {
+      if (!drag || drag.it !== it) return;
+      const r = screen.getBoundingClientRect(), s = r.width / 800;
+      if (!drag.ghost) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+        const ir = it.getBoundingClientRect();
+        drag.ox = (drag.x - ir.left) / s; drag.oy = (drag.y - ir.top) / s;
+        drag.ghost = it.cloneNode(true);
+        drag.ghost.classList.add('ghost'); drag.ghost.classList.remove('sel');
+        drag.ghost.removeAttribute('data-id');
+        screen.appendChild(drag.ghost);
+        it.classList.add('lifted');
+      }
+      drag.ghost.style.left = ((e.clientX - r.left) / s - drag.ox) + 'px';
+      drag.ghost.style.top = ((e.clientY - r.top) / s - drag.oy) + 'px';
+      const z = zoneAt(e.clientX, e.clientY);
+      if (z !== drag.over) { if (drag.over) drag.over.classList.remove('over'); if (z) z.classList.add('over'); drag.over = z; }
+    });
+    function end(e, cancelled) {
+      if (!drag || drag.it !== it) return;
+      const d = drag; drag = null;
+      if (d.over) d.over.classList.remove('over');
+      if (d.ghost) {
+        d.ghost.remove(); it.classList.remove('lifted'); suppressClick = true;
+        setTimeout(function() { suppressClick = false; }, 50);
+        if (!cancelled && d.over) openSheet(it, d.over);
+      }
+    }
+    it.addEventListener('pointerup', function(e) { end(e, false); });
+    it.addEventListener('pointercancel', function(e) { end(e, true); });
+    it.addEventListener('click', function() { if (suppressClick) return; select(it); });
+  });
+
+  zonesEl.addEventListener('click', function(e) {
+    const z = e.target.closest('.zone[data-z]');
+    if (z && selected) openSheet(selected, z);
+  });
+  sheet.addEventListener('click', function(e) {
+    const d = e.target.closest('.dst');
+    if (d) return place(d.dataset.d);
+    if (e.target.closest('[data-act="cancel"]') || e.target === sheet) closeSheet();
+  });
+  tb.addEventListener('keydown', function(e) { if (e.key === 'Escape') { if (sheet.classList.contains('open')) closeSheet(); else select(null); } });
+  tb.addEventListener('click', function(e) {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'reset') reset();
+    if (b.dataset.act === 'confirm' && !b.disabled) {
+      toast.classList.add('show');
+      setTimeout(function() { toast.classList.remove('show'); }, 2600);
+    }
+  });
+  update();
+})();
+
+// ═══════════════════════════════════════
+// CHAT: Q&A local (sin API)
+// ═══════════════════════════════════════
+const QA_ENTRIES = [
+  { keywords: ['hola', 'hello', 'buenas', 'buen dia', 'buenos dias', 'hey', 'que tal'],
+    answer: '¡Hola! Soy el asistente de esta presentación. Podés preguntarme cómo se recibe un envío, cómo se ubica la ropa, quién autoriza las entregas o qué tiene que definir el club.' },
+  { keywords: ['gracias', 'thanks', 'genial', 'perfecto', 'excelente', 'buenisimo', 'copado', 'dale'],
+    answer: '¡De nada! Si te surge otra duda, estoy acá. También podés escribir a contact@yacare.io.' },
+  { keywords: ['chau', 'adios', 'nos vemos', 'bye', 'hasta luego'],
+    answer: '¡Hasta luego! Cualquier duda, podés volver a consultar acá o escribir a contact@yacare.io.' },
+  { keywords: ['resumen', 'resumime', 'resumi', 'de que se trata', 'que es esto', 'explicame', 'en pocas palabras', 'la idea'],
+    answer: 'Es un sistema propio del club para controlar la ropa Adidas. Cada envío se controla contra el remito, cada prenda se ubica en un lugar con un destino (staff, jugadores o eventos) y nada sale sin la autorización de un admin. Se opera con una tablet y se administra desde la computadora de la oficina. Es el paso anterior al shop: ahí se decide qué va a la venta y qué queda para el club.' },
+  { keywords: ['que puedo preguntar', 'ayuda', 'help', 'opciones'],
+    answer: 'Podés preguntarme sobre: cómo se recibe un envío, qué pasa si una caja no coincide, cómo se ubica la ropa, la diferencia entre lugar y destino, mover y entregar, los roles, la relación con el shop, la carga inicial o las preguntas para el club.' },
+  { keywords: ['recibe', 'recepcion', 'llega', 'envio', 'remito', 'foto', 'escanea', 'escaneo', 'caja'],
+    answer: 'Cuando llega un envío, el operador saca una foto del remito general con la tablet y el sistema carga todo lo que debería llegar. Después escanea cada caja y la va tildando. Si Adidas manda el remito en digital, se carga directo y la foto no hace falta. Si se usa el remito general, el de cada caja o los dos depende de cómo controla hoy el club.' },
+  { keywords: ['no coincide', 'diferencia', 'falta', 'sobra', 'revision', 'error'],
+    answer: 'Si una caja no coincide con el remito, queda en revisión: no suma al stock y no se puede ubicar hasta que el admin resuelve la diferencia con Adidas. Así lo que figura en el sistema siempre es lo que realmente entró.' },
+  { keywords: ['ubica', 'ubicar', 'arrastrar', 'drag', 'lugar', 'oficina', 'deposito', 'inventario'],
+    answer: 'Una vez controladas las cajas, cada prenda se arrastra en la tablet al lugar donde queda guardada (por ejemplo Oficina, Club o Depósito) y se elige para quién es. Desde ese momento está disponible en el inventario. Los lugares reales los define el club.' },
+  { keywords: ['destino', 'staff', 'jugadores', 'evento', 'para quien'],
+    answer: 'Cada prenda tiene dos datos: el lugar (dónde está guardada) y el destino (para quién es: staff, jugadores, eventos o sin asignar). Son separados porque algo puede estar en la oficina y ser para un evento.' },
+  { keywords: ['mover', 'entregar', 'entrega', 'sale', 'salida', 'se lleva', 'firma'],
+    answer: 'Mover es cambiar algo de lugar: sigue en el stock y alcanza con registrarlo. Entregar es que alguien se lo lleve: sale del stock, necesita la autorización de un admin y la firma de quien recibe. Queda registrado quién lo pidió, quién lo autorizó y quién lo recibió.' },
+  { keywords: ['autoriza', 'autorizacion', 'aprueba', 'admin', 'administrador', 'permiso'],
+    answer: 'Las entregas las autoriza un admin, desde la computadora de la oficina. Proponemos al menos dos admins: nadie autoriza su propio pedido, y si uno no está, el otro puede aprobar. Falta definir si tienen que poder autorizar desde el celular.' },
+  { keywords: ['rol', 'roles', 'operador', 'usuario', 'usuarios', 'quien hace'],
+    answer: 'Para empezar hay dos roles. El operador, en la tablet: escanea remitos y cajas, ubica la ropa, pide movimientos y entrega con firma. El admin, en la computadora: autoriza entregas, resuelve diferencias con Adidas, ve el historial y maneja usuarios, lugares y ajustes.' },
+  { keywords: ['tablet', 'computadora', 'dispositivo', 'equipo', 'celular'],
+    answer: 'Toda la operación se hace con una sola tablet: recibir, ubicar y entregar. La computadora de la oficina se usa para lo administrativo: autorizaciones, historial, usuarios y ajustes.' },
+  { keywords: ['shop', 'shopify', 'tienda', 'venta', 'vender', 'proveedor'],
+    answer: 'Este sistema es el paso anterior al shop. Acá se decide qué va a la venta y qué queda para el club (staff, jugadores, eventos). Lo que pasa al shop sale de este sistema y desde ahí lo controla Shopify, para que una misma prenda no figure en los dos lados.' },
+  { keywords: ['ya esta', 'carga inicial', 'existente', 'sin registrar', 'contar', 'conteo'],
+    answer: 'Lo que ya está en el club se cuenta y se carga como carga inicial, un lugar por vez y sin sacar nada mientras se cuenta. Conviene hacerlo antes de recibir el primer envío con el sistema nuevo, para no mezclar lo viejo con lo que llega.' },
+  { keywords: ['definir', 'preguntas', 'dudas', 'necesitan', 'falta', 'club tiene'],
+    answer: 'Necesitamos siete respuestas del club: (1) cuántas cajas llegan y cada cuánto; (2) cómo controlan hoy las cajas; (3) si el remito detalla cada caja con talles y si Adidas lo puede mandar en digital; (4) cuánto hay sin registrar y quién lo contaría; (5) qué lugares hay y quién accede; (6) quiénes serían los admins; (7) si lo de jugadores se registra por persona o por cantidad.' },
+  { keywords: ['proximo', 'siguiente', 'pasos', 'arrancar', 'empezar', 'comenzar'],
+    answer: 'Los próximos pasos son cuatro: las respuestas del club a las siete preguntas; definir lugares y admins; la carga inicial de lo que ya está; y una prueba real con el próximo envío de Adidas.' },
+  { keywords: ['fan', 'china', 'otra ropa', 'merch'],
+    answer: 'Empezamos por Adidas porque llega con remito y es lo más ordenado. La ropa de fan se suma después, con el mismo sistema, una vez que el circuito de Adidas esté probado.' },
+  { keywords: ['historial', 'registro', 'trazabilidad', 'quien se llevo'],
+    answer: 'Cada movimiento queda registrado: qué prenda, de dónde a dónde, quién lo pidió, quién lo autorizó y quién lo recibió. El historial completo se ve desde la computadora de la oficina.' },
+  { keywords: ['precio', 'costo', 'cuanto cuesta', 'presupuesto', 'plazo', 'cuando esta'],
+    answer: 'Esta presentación es la definición del flujo: no incluye costos ni plazos. Se arman con el club una vez cerradas las respuestas. Podés escribir a contact@yacare.io.' },
+  { keywords: ['yacare', 'estudio', 'quienes', 'contacto'],
+    answer: 'Yacaré (yacare.io) es el estudio de producto digital que trabaja con Port St. Lucie SC. Para consultas, escribí a contact@yacare.io.' }
+];
+
+const FALLBACK_ANSWER = 'No tengo una respuesta específica para eso en esta presentación. Podés reformular la pregunta o escribir a contact@yacare.io. También podés preguntarme cómo se recibe un envío, cómo se ubica la ropa o quién autoriza las entregas.';
+
+function findBestAnswer(question) {
+  const q = question.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[¿?¡!.,;:]/g, '');
+  let bestMatch = null, bestScore = 0;
+  for (const entry of QA_ENTRIES) {
+    let score = 0;
+    for (const kw of entry.keywords) {
+      const k = kw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      if (q.includes(k)) score += k.length;
+    }
+    if (score > bestScore) { bestScore = score; bestMatch = entry; }
+  }
+  return bestScore >= 2 ? bestMatch.answer : FALLBACK_ANSWER;
+}
+function askSuggestion(btn) {
+  const s = document.getElementById('chat-suggestions'); if (s) s.style.display = 'none';
+  document.getElementById('chat-input').value = btn.textContent; sendMessage();
+}
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const messages = document.getElementById('chat-messages');
+  const text = input.value.trim(); if (!text) return;
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg chat-msg--user';
+  userMsg.innerHTML = '<p>' + escapeHtml(text) + '</p>';
+  messages.appendChild(userMsg); input.value = ''; messages.scrollTop = messages.scrollHeight;
+  const typing = document.createElement('div');
+  typing.className = 'chat-typing'; typing.textContent = 'Pensando';
+  messages.appendChild(typing); messages.scrollTop = messages.scrollHeight;
+  setTimeout(function() {
+    typing.remove();
+    const m = document.createElement('div');
+    m.className = 'chat-msg chat-msg--assistant';
+    m.innerHTML = '<p>' + escapeHtml(findBestAnswer(text)) + '</p>';
+    messages.appendChild(m); messages.scrollTop = messages.scrollHeight;
+  }, 600);
+}
+function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+</script>
+</body>
+</html>
