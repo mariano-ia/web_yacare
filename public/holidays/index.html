@@ -7,41 +7,41 @@
   <title>Port St. Lucie SC — You're watching a club be born.</title>
 
   <!-- Fuentes de marca self-hosted (Ferryman, Druk, Druk Text Wide, Proxima Nova, Cabazon) -->
-  <link rel="stylesheet" href="./tokens/fonts.css?v=67" />
+  <link rel="stylesheet" href="/holidays/tokens/fonts.css?v=67" />
 
   <!-- Tokens -->
-  <link rel="stylesheet" href="./tokens/tokens.css?v=69" />
+  <link rel="stylesheet" href="/holidays/tokens/tokens.css?v=69" />
 
   <!-- Patrones compartidos -->
-  <link rel="stylesheet" href="./native/_patterns/cards.css?v=67" />
-  <link rel="stylesheet" href="./native/_patterns/motion.css?v=68" />
+  <link rel="stylesheet" href="/holidays/native/_patterns/cards.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/_patterns/motion.css?v=68" />
 
   <!-- Bloques nativos -->
-  <link rel="stylesheet" href="./native/home/00-nav.css?v=79" />
-  <link rel="stylesheet" href="./native/home/00c-holiday.css?v=5" />
-  <link rel="stylesheet" href="./native/home/01-hero.css?v=67" />
-  <link rel="stylesheet" href="./native/home/01b-hero-coleccion.css?v=4" />
-  <link rel="stylesheet" href="./native/home/01c-coleccion.css?v=2" />
-  <link rel="stylesheet" href="./native/home/01d-hero-groundbreaking.css?v=4" />
-  <link rel="stylesheet" href="./native/home/01e-banner-groundbreaking.css?v=4" />
-  <link rel="stylesheet" href="./native/home/01f-hero-coach.css?v=1" />
-  <link rel="stylesheet" href="./native/home/02-stats.css?v=67" />
-  <link rel="stylesheet" href="./native/home/03-project.css?v=67" />
-  <link rel="stylesheet" href="./native/home/04b-fixtures.css?v=67" />
-  <link rel="stylesheet" href="./native/home/05-jersey.css?v=67" />
-  <link rel="stylesheet" href="./native/home/06-founders.css?v=67" />
-  <link rel="stylesheet" href="./native/home/07b-school.css?v=2" />
-  <link rel="stylesheet" href="./native/home/08-news.css?v=67" />
-  <link rel="stylesheet" href="./native/home/09-cierre-footer.css?v=68" />
+  <link rel="stylesheet" href="/holidays/native/home/00-nav.css?v=79" />
+  <link rel="stylesheet" href="/holidays/native/home/00c-holiday.css?v=5" />
+  <link rel="stylesheet" href="/holidays/native/home/01-hero.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/01b-hero-coleccion.css?v=4" />
+  <link rel="stylesheet" href="/holidays/native/home/01c-coleccion.css?v=2" />
+  <link rel="stylesheet" href="/holidays/native/home/01d-hero-groundbreaking.css?v=4" />
+  <link rel="stylesheet" href="/holidays/native/home/01e-banner-groundbreaking.css?v=4" />
+  <link rel="stylesheet" href="/holidays/native/home/01f-hero-coach.css?v=1" />
+  <link rel="stylesheet" href="/holidays/native/home/02-stats.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/03-project.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/04b-fixtures.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/05-jersey.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/06-founders.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/07b-school.css?v=2" />
+  <link rel="stylesheet" href="/holidays/native/home/08-news.css?v=67" />
+  <link rel="stylesheet" href="/holidays/native/home/09-cierre-footer.css?v=68" />
 
   <!-- Piezas a medida -->
-  <link rel="stylesheet" href="./custom/card/card.css?v=1" />
-  <link rel="stylesheet" href="./custom/card/photo-capture.css?v=1" />
-  <link rel="stylesheet" href="./custom/live-counter/live-counter.css?v=67" />
-  <link rel="stylesheet" href="./custom/jersey-viewer/jersey-viewer.css?v=67" />
-  <link rel="stylesheet" href="./custom/departures-board/departures-board.css?v=68" />
-  <link rel="stylesheet" href="./custom/founder-id/founder-id.css?v=68" />
-  <!-- Matchday archivado (ver native/home/04b-fixtures.html): <link rel="stylesheet" href="./custom/fixtures/fixtures.css?v=67" /> -->
+  <link rel="stylesheet" href="/holidays/custom/card/card.css?v=1" />
+  <link rel="stylesheet" href="/holidays/custom/card/photo-capture.css?v=1" />
+  <link rel="stylesheet" href="/holidays/custom/live-counter/live-counter.css?v=67" />
+  <link rel="stylesheet" href="/holidays/custom/jersey-viewer/jersey-viewer.css?v=67" />
+  <link rel="stylesheet" href="/holidays/custom/departures-board/departures-board.css?v=68" />
+  <link rel="stylesheet" href="/holidays/custom/founder-id/founder-id.css?v=68" />
+  <!-- Matchday archivado (ver native/home/04b-fixtures.html): <link rel="stylesheet" href="/holidays/custom/fixtures/fixtures.css?v=67" /> -->
 
   <style>
     html, body { margin: 0; padding: 0; background: var(--color-ink); }
@@ -72,11 +72,11 @@
   <!-- ac-forms.js: funciones globales (acInstallResultHooks, …) que llaman los forms de AC
        (newsletter del footer, contacto, tryouts). En WordPress las carga el sitio; acá hay que
        cargarlas antes del init o el script se corta y no arrancan video, timelines ni reveal. -->
-  <script src="./custom/ac-forms/ac-forms.js?v=1"></script>
+  <script src="/holidays/custom/ac-forms/ac-forms.js?v=1"></script>
   <script type="module">
     // Holiday (00c): arranca antes de inyectar los bloques, así el vidrio empañado está desde el primer cuadro.
     // En WordPress es un bloque más (psl-home-00c-holiday). ?holiday=off lo apaga.
-    import('./native/home/00c-holiday.js?v=9').then((m) => m.initHoliday());
+    import('/holidays/native/home/00c-holiday.js?v=9').then((m) => m.initHoliday());
     const blocks = [
       '00-nav', '01-hero', '02-stats', '03-project', '04b-fixtures',
       '05-jersey', '06-founders', '07b-school', '08-news', '09-cierre-footer',
@@ -139,7 +139,7 @@
       const file = name === '01-hero' && after ? '01f-hero-coach'
         : name === '01-hero' && gbHero ? '01d-hero-groundbreaking'
         : name === '01-hero' && cc !== 'off' && !ended ? '01b-hero-coleccion' : name;
-      const html = await fetch(`./native/home/${file}.html${bust}`).then((r) => r.text());
+      const html = await fetch(`/holidays/native/home/${file}.html${bust}`).then((r) => r.text());
       await fontsReady;   // el bloque se baja en paralelo con las fuentes y se inserta cuando están
       document.querySelector(`[data-block="${name}"]`).innerHTML = html
         .replaceAll('__COLECCION_API__', `/.local/coleccion/state-${stateDay}.json`)
@@ -152,14 +152,14 @@
     // Init de los scripts nativos que dependen del DOM ya inyectado + sistema de motion.
     // (El sitio es English-only: no hay init de idioma.)
     const [{ initNewsletter }, { initHeroMorph, initHeroVideo }, { initHeroColeccion }, { initColeccionEntry }, { initGbCountdown, initGbVideo }, { initGbSince }, { initProjectTimeline }, { initMotion }] = await Promise.all([
-      import('./native/home/09-cierre-footer.js?v=67'),
-      import('./native/home/01-hero.js?v=67'),
-      import('./native/home/01b-hero-coleccion.js?v=7'),
-      import('./native/home/01c-coleccion.js?v=2'),
-      import('./native/home/01d-hero-groundbreaking.js?v=3'),
-      import('./native/home/01e-banner-groundbreaking.js?v=2'),
-      import('./native/home/03-project.js?v=67'),
-      import('./native/_patterns/motion.js?v=68'),
+      import('/holidays/native/home/09-cierre-footer.js?v=67'),
+      import('/holidays/native/home/01-hero.js?v=67'),
+      import('/holidays/native/home/01b-hero-coleccion.js?v=7'),
+      import('/holidays/native/home/01c-coleccion.js?v=2'),
+      import('/holidays/native/home/01d-hero-groundbreaking.js?v=3'),
+      import('/holidays/native/home/01e-banner-groundbreaking.js?v=2'),
+      import('/holidays/native/home/03-project.js?v=67'),
+      import('/holidays/native/_patterns/motion.js?v=68'),
     ]);
     initNewsletter();
     initHeroMorph();
@@ -171,7 +171,7 @@
     initGbVideo();   // intro de fondo del hero 01d o del banner 01e (la que esté)
     initProjectTimeline();
     initMotion();   // activa reveal, parallax, nav reactiva, grano, cursor — tras inyectar los bloques
-    import('./native/home/00-nav.js?v=4').then((m) => m.initNav());   // hamburguesa + banderín de la School
+    import('/holidays/native/home/00-nav.js?v=4').then((m) => m.initNav());   // hamburguesa + banderín de la School
 
     // Aterrizaje con #ancla desde otra página: los bloques se inyectan DESPUÉS del load, así que
     // el navegador no encontró el ancla — la buscamos ahora (el scroll es suave vía CSS, motion.css).
@@ -179,12 +179,12 @@
   </script>
 
   <!-- Web components a medida -->
-  <script type="module" src="./custom/card/card.js?v=1"></script>
-  <script type="module" src="./custom/card/photo-capture.js?v=1"></script>
-  <script type="module" src="./custom/live-counter/live-counter.js?v=70"></script>
-  <script type="module" src="./custom/jersey-viewer/jersey-viewer.js?v=67"></script>
-  <script type="module" src="./custom/departures-board/departures-board.js?v=68"></script>
-  <script type="module" src="./custom/founder-id/founder-id.js?v=69"></script>
-  <!-- Matchday archivado (ver native/home/04b-fixtures.html): <script type="module" src="./custom/fixtures/fixtures.js?v=67"></script> -->
+  <script type="module" src="/holidays/custom/card/card.js?v=1"></script>
+  <script type="module" src="/holidays/custom/card/photo-capture.js?v=1"></script>
+  <script type="module" src="/holidays/custom/live-counter/live-counter.js?v=70"></script>
+  <script type="module" src="/holidays/custom/jersey-viewer/jersey-viewer.js?v=67"></script>
+  <script type="module" src="/holidays/custom/departures-board/departures-board.js?v=68"></script>
+  <script type="module" src="/holidays/custom/founder-id/founder-id.js?v=69"></script>
+  <!-- Matchday archivado (ver native/home/04b-fixtures.html): <script type="module" src="/holidays/custom/fixtures/fixtures.js?v=67"></script> -->
 </body>
 </html>
