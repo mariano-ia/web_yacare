@@ -556,6 +556,80 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 .toast svg { color: var(--u-aqua); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* IA analizando (pantalla 1) */
+.ai { position: absolute; inset: 0; z-index: 4; display: none; align-items: center; justify-content: center; background: rgba(10,10,9,0.55); }
+.tablet.analyzing .ai { display: flex; }
+.tablet.analyzing .cam-ctl, .tablet.analyzing .cam-hint { opacity: 0; }
+.ai-card { width: 340px; background: #fff; border-radius: 18px; padding: 18px 20px 16px; box-shadow: 0 24px 50px rgba(0,0,0,0.45); animation: up 0.3s var(--ease-out); }
+.ai-h { display: flex; align-items: center; gap: 12px; }
+.ai-h b { display: block; font-size: 17px; font-weight: 700; }
+.ai-h span { font-size: 13px; color: var(--u-muted); }
+.ai-ic { width: 38px; height: 38px; border-radius: 12px; background: var(--u-ink); color: var(--u-aqua); display: flex; align-items: center; justify-content: center; }
+.ai-ic svg { width: 20px; height: 20px; }
+.ai-bar { height: 4px; border-radius: 2px; margin: 14px 0 12px; background: linear-gradient(90deg, #E3E4DF, #AAF6E6, #0E8C79, #AAF6E6, #E3E4DF); background-size: 200% 100%; animation: aibar 1.1s linear infinite; }
+@keyframes aibar { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.ai-l { display: flex; flex-direction: column; gap: 9px; }
+.ai-l li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; opacity: 0.3; transition: opacity 0.25s; }
+.ai-l li.on { opacity: 1; }
+.ai-d { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #CFD0CA; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+.ai-l li.on .ai-d { background: var(--u-ok); border-color: var(--u-ok); }
+.ai-l li.on .ai-d::after { content: '✓'; }
+.btn-u .bi { display: none; }
+.btn-u .bi svg { width: 18px; height: 18px; }
+.btn-u[data-mode="photo"] .bi-photo, .btn-u[data-mode="print"] .bi-print, .btn-u[data-mode="go"] .bi-go { display: inline-flex; }
+.btn-o { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px !important; border-radius: 14px; border: 1.5px solid var(--u-line) !important; background: var(--u-card) !important; font-size: 15px !important; font-weight: 600 !important; }
+.btn-o:hover { border-color: var(--u-ink) !important; }
+
+/* Pantalla 3 · etiqueta QR */
+.tablet[data-state="info"] .cam, .tablet[data-state="cam"] .info { display: none; }
+.cbox { position: absolute; left: 50%; top: 34px; width: 480px; height: 340px; margin-left: -240px; border-radius: 6px; background: linear-gradient(170deg, #CDA67D, #B48A60); box-shadow: 0 26px 50px rgba(0,0,0,0.5), inset 0 -10px 0 rgba(0,0,0,0.06); }
+.cbox::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 84px; margin-left: -42px; background: rgba(238,220,186,0.5); }
+.lbl { position: absolute; left: 50%; top: 46px; width: 196px; margin-left: -98px; background: #fff; border-radius: 6px; padding: 12px 12px 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.28); display: flex; flex-direction: column; align-items: center; gap: 5px; color: #111; transform: rotate(-1.5deg); }
+.lbl .qr { width: 148px; height: 148px; }
+.lbl b { font-size: 15px; letter-spacing: 0.1em; }
+.lbl span { font-size: 10.5px; color: #555; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.frame--qr { top: 62px; width: 250px; height: 262px; margin-left: -125px; }
+.shutter--qr { display: flex; align-items: center; justify-content: center; color: #fff !important; }
+.shutter--qr svg { width: 28px; height: 28px; }
+.info { position: absolute; inset: 0; display: grid; grid-template-columns: 318px 1fr; }
+.info-box { background: var(--u-card); border-right: 1px solid var(--u-line); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.ib-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ib-h > div:first-child { display: flex; flex-direction: column; gap: 2px; }
+.ib-h b { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.ib-h small { font-size: 13px; color: var(--u-muted); }
+.qr--mini { width: 58px; height: 58px; padding: 3px; border: 1px solid var(--u-line); border-radius: 8px; flex-shrink: 0; }
+.ib-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.ib-chips span { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; padding: 6px 11px; border-radius: 999px; background: var(--u-bg); }
+.ib-chips svg { width: 15px; height: 15px; color: var(--u-muted); }
+.ib-c { display: flex; flex-direction: column; gap: 9px; padding-top: 14px; border-top: 1px solid var(--u-line); }
+.ib-ch { display: flex; justify-content: space-between; align-items: baseline; }
+.ib-ch b { font-size: 22px; font-weight: 800; }
+.ib-ch small { font-size: 14px; color: var(--u-muted); font-weight: 600; }
+.ib-art { font-size: 15px !important; font-weight: 600; }
+.sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sizes div { background: var(--u-bg); border-radius: 10px; padding: 8px 0 7px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.sizes b { font-size: 19px; font-weight: 700; }
+.sizes span { font-size: 12px; color: var(--u-muted); font-weight: 600; }
+.ib-bar { height: 6px; border-radius: 3px; background: var(--u-line); overflow: hidden; }
+.ib-bar i { display: block; height: 100%; background: var(--u-ok); border-radius: 3px; }
+.info-mv { padding: 16px 22px 18px; display: flex; flex-direction: column; min-width: 0; }
+.mv-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.mv-h b { font-size: 17px; font-weight: 700; }
+.mv-h span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--u-ok); font-weight: 600; }
+.mv-h span::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--u-ok); }
+.mv { display: flex; flex-direction: column; }
+.mv li { position: relative; display: flex; flex-direction: column; gap: 1px; padding: 0 0 13px 26px; }
+.mv li::before { content: ''; position: absolute; left: 3px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid #BDBEB8; }
+.mv li::after { content: ''; position: absolute; left: 8px; top: 19px; bottom: 1px; width: 2px; background: var(--u-line); }
+.mv li:last-child::after { display: none; }
+.mv li:first-child::before { border-color: var(--u-ok); background: var(--u-ok); }
+.mv-t { font-size: 12.5px; color: var(--u-muted); }
+.mv b { font-size: 15px; font-weight: 700; }
+.mv .mv-d { font-size: 13px; color: var(--u-muted); }
+.mv-act { margin-top: auto; display: flex; gap: 10px; justify-content: flex-end; }
+.tablet.fresh .mv li:first-child { animation: pop 0.45s var(--ease-out); }
+
 /* ═══════════════════════════════════════
    TOOLBAR, COUNTER, CHAT
    ═══════════════════════════════════════ */
@@ -700,7 +774,7 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
   <button class="toolbar-btn" onclick="goToChat()"><i data-lucide="message-circle-question"></i> Dudas</button>
 </div>
 
-<div class="slide-counter" id="slide-counter">1 / 11</div>
+<div class="slide-counter" id="slide-counter">1 / 12</div>
 
 <div class="scroll-hint" id="scroll-hint"><span>Deslizá</span><i data-lucide="chevron-down"></i></div>
 
@@ -752,13 +826,13 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
     <div class="grid-3 anim">
       <div class="card card--sm card--accent-1">
         <div class="card-sub"><i data-lucide="package-check"></i> Entra</div>
-        <h4>Se controla contra el remito</h4>
-        <p>Se escanea el remito y cada caja. Lo que no coincide queda en revisión y no suma al stock.</p>
+        <h4>Una foto, y la IA la lee</h4>
+        <p>Se saca una foto del remito y de cada caja, y un agente de inteligencia artificial lo compara. Lo que no coincide queda en revisión.</p>
       </div>
       <div class="card card--sm card--accent-2">
         <div class="card-sub"><i data-lucide="map-pin"></i> Se ubica</div>
         <h4>Lugar y destino</h4>
-        <p>Cada prenda tiene un lugar (dónde está guardada) y un destino (para quién es: staff, jugadores o eventos).</p>
+        <p>Cada caja lleva una etiqueta QR, un lugar (dónde está) y un destino (para quién es: staff, jugadores o eventos).</p>
       </div>
       <div class="card card--sm card--accent-3">
         <div class="card-sub"><i data-lucide="hand-helping"></i> Sale</div>
@@ -777,16 +851,16 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
   <div class="slide-content slide-content--wide">
     <div class="label anim">03 · El flujo</div>
     <h2 class="anim" style="font-size:2.4rem; margin-bottom:10px;">De la caja a quien la usa.</h2>
-    <p class="anim" style="font-size:0.95rem; margin-bottom:20px;">Los números en círculos blancos remiten a las preguntas para el club de la lámina 8.</p>
+    <p class="anim" style="font-size:0.95rem; margin-bottom:20px;">Los números en círculos blancos remiten a las preguntas para el club de la lámina 9.</p>
     <figure class="flow anim">
       <div class="flow-scroll">
-<svg viewBox="0 0 1650 604" role="img" aria-label="El operador recibe los envíos de Adidas, escanea remitos y asigna ubicación y destino. El stock queda disponible. Mover solo cambia la ubicación; entregar necesita la autorización de un admin. Lo que vuelve se ubica de nuevo."><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="lane lo" x="0" y="56" width="1650" height="229"/><text class="ln" x="16" y="168.5">Operador</text><text class="lu" x="16" y="189.5">Tablet</text><rect class="lane ls" x="0" y="285" width="1650" height="160"/><text class="ln" x="16" y="363">Sistema</text><text class="lu" x="16" y="384">Automático</text><rect class="lane la" x="0" y="445" width="1650" height="155"/><text class="ln" x="16" y="520.5">Admin</text><text class="lu" x="16" y="541.5">Computadora</text><text class="ph" x="135" y="26">Recepción</text><path class="pl" d="M135 40H690"/><text class="ph" x="715" y="26">Ubicación</text><path class="pl" d="M715 40H865"/><text class="ph" x="930" y="26">Pedido</text><path class="pl" d="M930 40H1090"/><text class="ph" x="1135" y="26">Entrega</text><path class="pl" d="M1135 40H1285"/><text class="ph" x="1320" y="26">Devolución</text><path class="pl" d="M1320 40H1635"/><path class="e" d="M285 222H323"/><path class="e" d="M400 261V324"/><path class="e" d="M475 365H495V222H513"/><path class="e" d="M590 261V315"/><path class="e" d="M670 365H690V222H713"/><path class="e nh" d="M665 520H690V365"/><path class="e" d="M590 413V479"/><path class="e" d="M475 112H513"/><path class="e" d="M665 112H790V181"/><path class="e" d="M790 261V324"/><path class="e" d="M865 345H900V222H933"/><path class="e" d="M1010 261V315"/><path class="e" d="M930 365H867"/><path class="e" d="M1010 413V470"/><path class="e" d="M930 520H790V406"/><path class="e" d="M1090 520H1112V222H1133"/><path class="e" d="M1210 261V324"/><path class="e" d="M1285 365H1318"/><path class="e" d="M1400 317V263"/><path class="e nh" d="M1400 183V112H790"/><path class="e" d="M1480 365H1523"/><text class="el" x="678" y="354" text-anchor="middle">Sí</text><text class="el" x="602" y="449" text-anchor="start">No</text><text class="el" x="700" y="478" text-anchor="start">Resuelto</text><text class="el" x="898" y="387" text-anchor="middle">Mover</text><text class="el" x="1022" y="449" text-anchor="start">Entregar</text><text class="el" x="898" y="510" text-anchor="middle">No</text><text class="el" x="1122" y="478" text-anchor="start">Sí</text><text class="el" x="1412" y="296" text-anchor="start">Sí</text><text class="el" x="1500" y="354" text-anchor="middle">No</text><text class="el" x="1095" y="102" text-anchor="middle">Lo que vuelve se ubica de nuevo</text><g class="n op"><rect x="135" y="183" width="150" height="78" rx="39"/><text class="t" x="210" y="218">Llega el envío</text><text class="t" x="210" y="238">de Adidas</text></g><circle class="q" cx="135.0" cy="183.0" r="13"/><text class="qn" x="135.0" y="188.5">1</text><g class="n op"><rect x="325" y="183" width="150" height="78" rx="0"/><text class="t" x="400" y="218">Escanea el</text><text class="t" x="400" y="238">remito general</text></g><circle class="q" cx="325.0" cy="183.0" r="13"/><text class="qn" x="325.0" y="188.5">2</text><g class="n op"><rect x="515" y="183" width="150" height="78" rx="0"/><text class="t" x="590" y="218">Escanea el remito</text><text class="t" x="590" y="238">de cada caja</text></g><circle class="q" cx="515.0" cy="183.0" r="13"/><text class="qn" x="515.0" y="188.5">2</text><g class="n sy"><rect x="325" y="326" width="150" height="78" rx="0"/><text class="t" x="400" y="361">Carga lo que</text><text class="t" x="400" y="381">debería llegar</text></g><circle class="q" cx="325.0" cy="326.0" r="13"/><text class="qn" x="325.0" y="331.5">3</text><g class="n sy"><path d="M510 365L590 317L670 365L590 413Z"/><text class="t s" x="590" y="362">¿Llegó lo</text><text class="t s" x="590" y="380">esperado?</text></g><g class="n ad"><rect x="515" y="481" width="150" height="78" rx="0"/><text class="t" x="590" y="506">Revisa la</text><text class="t" x="590" y="526">diferencia</text><text class="t" x="590" y="546">con Adidas</text></g><g class="n op"><rect x="325" y="80" width="150" height="64" rx="32"/><text class="t" x="400" y="108">Stock que ya</text><text class="t" x="400" y="128">está en el club</text></g><g class="n op"><rect x="515" y="80" width="150" height="64" rx="0"/><text class="t" x="590" y="108">Cuenta un lugar</text><text class="t" x="590" y="128">por vez</text></g><circle class="q" cx="515.0" cy="80.0" r="13"/><text class="qn" x="515.0" y="85.5">4</text><g class="n op"><rect x="715" y="183" width="150" height="78" rx="0"/><text class="t" x="790" y="218">Asigna ubicación</text><text class="t" x="790" y="238">y destino</text></g><circle class="q" cx="715.0" cy="183.0" r="13"/><text class="qn" x="715.0" y="188.5">5</text><g class="n key"><rect x="715" y="326" width="150" height="78" rx="0"/><text class="t" x="790" y="361">Disponible en</text><text class="t" x="790" y="381">el inventario</text></g><g class="n op"><rect x="935" y="183" width="150" height="78" rx="0"/><text class="t" x="1010" y="208">Elige la prenda</text><text class="t" x="1010" y="228">y pide moverla</text><text class="t" x="1010" y="248">o entregarla</text></g><g class="n sy"><path d="M930 365L1010 317L1090 365L1010 413Z"/><text class="t s" x="1010" y="362">¿Mover o</text><text class="t s" x="1010" y="380">entregar?</text></g><g class="n ad"><path d="M930 520L1010 472L1090 520L1010 568Z"/><text class="t s" x="1010" y="526">¿Autoriza?</text></g><circle class="q" cx="952.0" cy="485.0" r="13"/><text class="qn" x="952.0" y="490.5">6</text><g class="n op"><rect x="1135" y="183" width="150" height="78" rx="0"/><text class="t" x="1210" y="218">Entrega y firma</text><text class="t" x="1210" y="238">quien recibe</text></g><circle class="q" cx="1135.0" cy="183.0" r="13"/><text class="qn" x="1135.0" y="188.5">7</text><g class="n sy"><rect x="1135" y="326" width="150" height="78" rx="0"/><text class="t" x="1210" y="351">Registra quién</text><text class="t" x="1210" y="371">pidió, autorizó</text><text class="t" x="1210" y="391">y recibió</text></g><g class="n sy"><path d="M1320 365L1400 317L1480 365L1400 413Z"/><text class="t s" x="1400" y="362">¿Vuelve</text><text class="t s" x="1400" y="380">algo?</text></g><g class="n op"><rect x="1325" y="183" width="150" height="78" rx="0"/><text class="t" x="1400" y="218">Recibe y cuenta</text><text class="t" x="1400" y="238">lo que vuelve</text></g><g class="n sy"><rect x="1525" y="326" width="110" height="78" rx="39"/><text class="t" x="1580" y="361">Fuera</text><text class="t" x="1580" y="381">del stock</text></g></svg>
+<svg viewBox="0 0 1650 604" role="img" aria-label="El operador recibe los envíos de Adidas, escanea remitos y asigna ubicación y destino. El stock queda disponible. Mover solo cambia la ubicación; entregar necesita la autorización de un admin. Lo que vuelve se ubica de nuevo."><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs><rect class="lane lo" x="0" y="56" width="1650" height="229"/><text class="ln" x="16" y="168.5">Operador</text><text class="lu" x="16" y="189.5">Tablet</text><rect class="lane ls" x="0" y="285" width="1650" height="160"/><text class="ln" x="16" y="363">Sistema</text><text class="lu" x="16" y="384">Automático</text><rect class="lane la" x="0" y="445" width="1650" height="155"/><text class="ln" x="16" y="520.5">Admin</text><text class="lu" x="16" y="541.5">Computadora</text><text class="ph" x="135" y="26">Recepción</text><path class="pl" d="M135 40H690"/><text class="ph" x="715" y="26">Ubicación</text><path class="pl" d="M715 40H865"/><text class="ph" x="930" y="26">Pedido</text><path class="pl" d="M930 40H1090"/><text class="ph" x="1135" y="26">Entrega</text><path class="pl" d="M1135 40H1285"/><text class="ph" x="1320" y="26">Devolución</text><path class="pl" d="M1320 40H1635"/><path class="e" d="M285 222H323"/><path class="e" d="M400 261V324"/><path class="e" d="M475 365H495V222H513"/><path class="e" d="M590 261V315"/><path class="e" d="M670 365H690V222H713"/><path class="e nh" d="M665 520H690V365"/><path class="e" d="M590 413V479"/><path class="e" d="M475 112H513"/><path class="e" d="M665 112H790V181"/><path class="e" d="M790 261V324"/><path class="e" d="M865 345H900V222H933"/><path class="e" d="M1010 261V315"/><path class="e" d="M930 365H867"/><path class="e" d="M1010 413V470"/><path class="e" d="M930 520H790V406"/><path class="e" d="M1090 520H1112V222H1133"/><path class="e" d="M1210 261V324"/><path class="e" d="M1285 365H1318"/><path class="e" d="M1400 317V263"/><path class="e nh" d="M1400 183V112H790"/><path class="e" d="M1480 365H1523"/><text class="el" x="678" y="354" text-anchor="middle">Sí</text><text class="el" x="602" y="449" text-anchor="start">No</text><text class="el" x="700" y="478" text-anchor="start">Resuelto</text><text class="el" x="898" y="387" text-anchor="middle">Mover</text><text class="el" x="1022" y="449" text-anchor="start">Entregar</text><text class="el" x="898" y="510" text-anchor="middle">No</text><text class="el" x="1122" y="478" text-anchor="start">Sí</text><text class="el" x="1412" y="296" text-anchor="start">Sí</text><text class="el" x="1500" y="354" text-anchor="middle">No</text><text class="el" x="1095" y="102" text-anchor="middle">Lo que vuelve se ubica de nuevo</text><g class="n op"><rect x="135" y="183" width="150" height="78" rx="39"/><text class="t" x="210" y="218">Llega el envío</text><text class="t" x="210" y="238">de Adidas</text></g><circle class="q" cx="135.0" cy="183.0" r="13"/><text class="qn" x="135.0" y="188.5">1</text><g class="n op"><rect x="325" y="183" width="150" height="78" rx="0"/><text class="t" x="400" y="218">Foto del</text><text class="t" x="400" y="238">remito general</text></g><circle class="q" cx="325.0" cy="183.0" r="13"/><text class="qn" x="325.0" y="188.5">2</text><g class="n op"><rect x="515" y="183" width="150" height="78" rx="0"/><text class="t" x="590" y="218">Foto de</text><text class="t" x="590" y="238">cada caja</text></g><circle class="q" cx="515.0" cy="183.0" r="13"/><text class="qn" x="515.0" y="188.5">2</text><g class="n sy"><rect x="325" y="326" width="150" height="78" rx="0"/><text class="t" x="400" y="351">La IA lee</text><text class="t" x="400" y="371">la foto y carga</text><text class="t" x="400" y="391">lo esperado</text></g><circle class="q" cx="325.0" cy="326.0" r="13"/><text class="qn" x="325.0" y="331.5">3</text><g class="n sy"><path d="M510 365L590 317L670 365L590 413Z"/><text class="t s" x="590" y="362">¿Llegó lo</text><text class="t s" x="590" y="380">esperado?</text></g><g class="n ad"><rect x="515" y="481" width="150" height="78" rx="0"/><text class="t" x="590" y="506">Revisa la</text><text class="t" x="590" y="526">diferencia</text><text class="t" x="590" y="546">con Adidas</text></g><g class="n op"><rect x="325" y="80" width="150" height="64" rx="32"/><text class="t" x="400" y="108">Stock que ya</text><text class="t" x="400" y="128">está en el club</text></g><g class="n op"><rect x="515" y="80" width="150" height="64" rx="0"/><text class="t" x="590" y="108">Cuenta un lugar</text><text class="t" x="590" y="128">por vez</text></g><circle class="q" cx="515.0" cy="80.0" r="13"/><text class="qn" x="515.0" y="85.5">4</text><g class="n op"><rect x="715" y="183" width="150" height="78" rx="0"/><text class="t" x="790" y="208">Pega etiqueta QR,</text><text class="t" x="790" y="228">asigna ubicación</text><text class="t" x="790" y="248">y destino</text></g><circle class="q" cx="715.0" cy="183.0" r="13"/><text class="qn" x="715.0" y="188.5">5</text><g class="n key"><rect x="715" y="326" width="150" height="78" rx="0"/><text class="t" x="790" y="361">Disponible en</text><text class="t" x="790" y="381">el inventario</text></g><g class="n op"><rect x="935" y="183" width="150" height="78" rx="0"/><text class="t" x="1010" y="208">Elige la prenda</text><text class="t" x="1010" y="228">y pide moverla</text><text class="t" x="1010" y="248">o entregarla</text></g><g class="n sy"><path d="M930 365L1010 317L1090 365L1010 413Z"/><text class="t s" x="1010" y="362">¿Mover o</text><text class="t s" x="1010" y="380">entregar?</text></g><g class="n ad"><path d="M930 520L1010 472L1090 520L1010 568Z"/><text class="t s" x="1010" y="526">¿Autoriza?</text></g><circle class="q" cx="952.0" cy="485.0" r="13"/><text class="qn" x="952.0" y="490.5">6</text><g class="n op"><rect x="1135" y="183" width="150" height="78" rx="0"/><text class="t" x="1210" y="218">Entrega y firma</text><text class="t" x="1210" y="238">quien recibe</text></g><circle class="q" cx="1135.0" cy="183.0" r="13"/><text class="qn" x="1135.0" y="188.5">7</text><g class="n sy"><rect x="1135" y="326" width="150" height="78" rx="0"/><text class="t" x="1210" y="351">Registra quién</text><text class="t" x="1210" y="371">pidió, autorizó</text><text class="t" x="1210" y="391">y recibió</text></g><g class="n sy"><path d="M1320 365L1400 317L1480 365L1400 413Z"/><text class="t s" x="1400" y="362">¿Vuelve</text><text class="t s" x="1400" y="380">algo?</text></g><g class="n op"><rect x="1325" y="183" width="150" height="78" rx="0"/><text class="t" x="1400" y="218">Recibe y cuenta</text><text class="t" x="1400" y="238">lo que vuelve</text></g><g class="n sy"><rect x="1525" y="326" width="110" height="78" rx="39"/><text class="t" x="1580" y="361">Fuera</text><text class="t" x="1580" y="381">del stock</text></g></svg>
       </div>
       <figcaption class="flow-legend">
         <span><i></i> Lo hace el operador, en la tablet</span>
         <span><i class="lg-sy"></i> Lo registra el sistema</span>
         <span><i class="lg-ad"></i> Lo decide un admin, en la computadora</span>
-        <span><i class="lg-q">Nº</i> Paso que depende de la pregunta Nº de la lámina 8</span>
+        <span><i class="lg-q">Nº</i> Paso que depende de la pregunta Nº de la lámina 9</span>
       </figcaption>
     </figure>
   </div>
@@ -799,12 +873,13 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
   <div class="slide-content slide-content--wide">
     <div class="split split--device">
       <div>
-        <div class="label anim">04 · En la tablet</div>
-        <h2 class="anim" style="font-size:2.4rem; margin-bottom:18px;">La recepción, con una foto.</h2>
-        <p class="anim" style="font-size:1.05rem;">Se saca una foto del remito general y el sistema carga todo lo que debería llegar. Después se escanea cada caja y se va tildando.</p>
+        <div class="label anim">04 · Recepción con inteligencia artificial</div>
+        <h2 class="anim" style="font-size:2.4rem; margin-bottom:18px;">Una foto, y la IA hace el resto.</h2>
+        <p class="anim" style="font-size:1.05rem;">Se saca una foto del remito y un agente de inteligencia artificial la analiza: detecta las cajas, los artículos, los talles y las cantidades, y carga todo lo que debería llegar. Después, una foto de cada caja, y el agente confirma que coincida.</p>
         <ul class="icon-list icon-list--sm anim" style="margin-top:22px;">
-          <li><i data-lucide="triangle-alert"></i><div><strong>Si una caja no coincide,</strong> queda en revisión y no suma al stock hasta que se resuelve.</div></li>
-          <li><i data-lucide="file-down"></i><div><strong>Si Adidas manda el remito en digital,</strong> se carga directo y la foto no hace falta.</div></li>
+          <li><i data-lucide="sparkles"></i><div><strong>Nadie tipea nada.</strong> El agente lee el remito en segundos, aunque venga en papel.</div></li>
+          <li><i data-lucide="triangle-alert"></i><div><strong>Si algo no coincide, el agente lo marca.</strong> La caja queda en revisión y no suma al stock hasta que se resuelve.</div></li>
+          <li><i data-lucide="printer"></i><div><strong>Al terminar, se imprime una etiqueta QR</strong> para cada caja.</div></li>
         </ul>
         <div class="try-hint anim"><i data-lucide="pointer"></i><span>Probalo: tocá el botón de la cámara. Datos de ejemplo.</span></div>
       </div>
@@ -845,12 +920,25 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
                   <div class="cam-count">Foto 1 de 1</div>
                 </div>
                 <div class="flash"></div>
+                <div class="ai" aria-live="polite">
+                  <div class="ai-card">
+                    <div class="ai-h"><span class="ai-ic"><i data-lucide="sparkles"></i></span><div><b>Analizando la foto</b><span>Agente de inteligencia artificial</span></div></div>
+                    <div class="ai-bar"></div>
+                    <ul class="ai-l">
+                      <li><span class="ai-d"></span>Remito N° 48213 de Adidas</li>
+                      <li><span class="ai-d"></span>6 cajas detectadas</li>
+                      <li><span class="ai-d"></span>4 artículos, talles S a XL</li>
+                      <li><span class="ai-d"></span>240 prendas esperadas</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
+              <div class="toast" id="scan-toast" role="status"><i data-lucide="printer"></i><span>5 etiquetas QR impresas, una por caja</span></div>
               <div class="rx">
                 <div class="rx-doc">
                   <div class="mini"><div class="mini-p" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mini-ok"><i data-lucide="check"></i></span></div>
                   <div class="rx-meta">
-                    <div><span class="u-k">Remito</span><b>N° 48213 · Adidas</b><span class="src"><i data-lucide="scan-text"></i> Leído de la foto</span></div>
+                    <div><span class="u-k">Remito</span><b>N° 48213 · Adidas</b><span class="src"><i data-lucide="sparkles"></i> Leído por IA en 2 segundos</span></div>
                     <div><span class="u-k">Debería llegar</span><b>6 cajas · 240 prendas</b></div>
                     <div><span class="u-k">Recibe</span><b>Operador · hoy</b></div>
                   </div>
@@ -859,8 +947,8 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
                   <div class="rx-head"><b>Cajas</b><span id="scan-count">0 de 6 controladas</span></div>
                   <ul class="boxes" id="boxes"></ul>
                   <div class="rx-foot">
-                    <p id="scan-sum">Escaneá la etiqueta de cada caja.</p>
-                    <button class="btn-u" type="button" data-act="next" id="scan-next"><i data-lucide="scan-barcode"></i> <span>Escanear caja 1</span></button>
+                    <p id="scan-sum">Sacá una foto de cada caja.</p>
+                    <button class="btn-u" type="button" data-act="next" id="scan-next" data-mode="photo"><span class="bi bi-photo"><i data-lucide="camera"></i></span><span class="bi bi-print"><i data-lucide="printer"></i></span><span class="bi bi-go"><i data-lucide="arrow-right"></i></span><span class="bl">Foto de la caja 1</span></button>
                   </div>
                 </div>
               </div>
@@ -946,18 +1034,91 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 </section>
 
 
-<!-- ══════════════ 7. QUIÉN HACE QUÉ ══════════════ -->
+<!-- ══════════════ 7. ETIQUETAS QR ══════════════ -->
 <section class="slide" data-slide="7">
+  <div class="slide-content slide-content--wide">
+    <div class="split split--device">
+      <div>
+        <div class="label anim">06 · Etiquetas QR</div>
+        <h2 class="anim" style="font-size:2.4rem; margin-bottom:18px;">Cada caja dice qué tiene adentro.</h2>
+        <p class="anim" style="font-size:1.05rem;">Nuestra idea es sumar una impresora de etiquetas. Cada caja sale de la recepción con su código QR: al escanearlo con la tablet aparece qué hay adentro, dónde está, para quién es y qué movimientos tuvo.</p>
+        <ul class="icon-list icon-list--sm anim" style="margin-top:22px;">
+          <li><i data-lucide="printer"></i><div><strong>Una etiqueta por caja,</strong> impresa en la recepción apenas se controla.</div></li>
+          <li><i data-lucide="refresh-cw"></i><div><strong>Siempre al día.</strong> Cuando se saca algo de una caja, se escanea y el contenido se actualiza.</div></li>
+          <li><i data-lucide="package-search"></i><div><strong>Sin abrir cajas</strong> para saber qué queda adentro.</div></li>
+        </ul>
+        <div class="try-hint anim"><i data-lucide="pointer"></i><span>Probalo: tocá el botón para escanear la etiqueta. Datos de ejemplo.</span></div>
+      </div>
+      <div class="anim">
+        <div class="tablet" id="tb-qr" data-state="cam">
+          <div class="tb-device"><div class="tb-viewport"><div class="tb-screen">
+            <div class="tb-top">
+              <div class="tb-title"><b>Escanear</b><span>Etiqueta de caja</span></div>
+              <div class="tb-right">
+                <button class="tb-reset" type="button" data-act="reset"><i data-lucide="rotate-ccw"></i> Repetir</button>
+                <div class="tb-user"><i>OP</i>Operador</div>
+              </div>
+            </div>
+            <div class="tb-body">
+              <div class="cam">
+                <div class="cam-hint">Apuntá a la etiqueta de la caja</div>
+                <div class="cbox" aria-hidden="true">
+                  <div class="lbl"><div class="qr" data-seed="7"></div><b>CAJA 02</b><span>PSLSC · Remito N° 48213</span></div>
+                </div>
+                <div class="frame frame--qr" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="scanline"></div></div>
+                <div class="cam-ctl">
+                  <button class="shutter shutter--qr" type="button" data-act="scan" aria-label="Escanear la etiqueta"><i data-lucide="scan-qr-code"></i></button>
+                </div>
+                <div class="flash"></div>
+              </div>
+              <div class="info">
+                <div class="info-box">
+                  <div class="ib-h"><div><span class="u-k">Caja</span><b>Caja 02</b><small>Remito N° 48213 · Adidas</small></div><div class="qr qr--mini" data-seed="7"></div></div>
+                  <div class="ib-chips"><span><i data-lucide="map-pin"></i>Oficina</span><span><i data-lucide="tag"></i>Destino: Staff</span></div>
+                  <div class="ib-c">
+                    <div class="ib-ch"><span class="u-k">Contenido</span><b>34 <small>de 40</small></b></div>
+                    <p class="ib-art">Camisetas de entrenamiento</p>
+                    <div class="sizes"><div><b>6</b><span>S</span></div><div><b>10</b><span>M</span></div><div><b>12</b><span>L</span></div><div><b>6</b><span>XL</span></div></div>
+                    <div class="ib-bar"><i style="width:85%"></i></div>
+                  </div>
+                </div>
+                <div class="info-mv">
+                  <div class="mv-h"><b>Últimos movimientos</b><span>Actualizado</span></div>
+                  <ol class="mv">
+                    <li><span class="mv-t">Hoy · 11:20</span><b>Salieron 6 para Staff</b><span class="mv-d">S 2 · M 2 · L 1 · XL 1 · Autorizó Admin</span></li>
+                    <li><span class="mv-t">Ayer · 16:05</span><b>Ubicada en Oficina</b><span class="mv-d">Destino: Staff</span></li>
+                    <li><span class="mv-t">Ayer · 15:42</span><b>Etiqueta impresa</b><span class="mv-d">Una por caja del remito</span></li>
+                    <li><span class="mv-t">Ayer · 15:40</span><b>Recibida: 40 de 40</b><span class="mv-d">Foto leída por IA</span></li>
+                  </ol>
+                  <div class="mv-act">
+                    <button class="btn-o" type="button" data-act="move"><i data-lucide="arrow-left-right"></i> Mover caja</button>
+                    <button class="btn-u" type="button" data-act="take"><i data-lucide="hand-helping"></i> Sacar prendas</button>
+                  </div>
+                </div>
+              </div>
+              <div class="toast" id="qr-toast" role="status"><i data-lucide="info"></i><span></span></div>
+            </div>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="brand-bar"><span>yacare.io</span><span>Port St. Lucie SC · Confidencial</span></div>
+</section>
+
+
+<!-- ══════════════ 7. QUIÉN HACE QUÉ ══════════════ -->
+<section class="slide" data-slide="8">
   <div class="slide-content">
-    <div class="label anim">06 · Quién hace qué</div>
+    <div class="label anim">07 · Quién hace qué</div>
     <h2 class="shimmer-text anim" style="font-size:2.6rem; margin-bottom:32px;">Dos roles para empezar.</h2>
     <div class="grid-2 anim">
       <div class="card card--sm card--accent-1">
         <div class="card-sub"><i data-lucide="tablet"></i> En la tablet</div>
         <h4>Operador</h4>
         <ul class="checklist">
-          <li><i data-lucide="scan-line"></i>Escanea remitos y cajas</li>
-          <li><i data-lucide="map-pin"></i>Ubica cada prenda y le asigna destino</li>
+          <li><i data-lucide="camera"></i>Saca fotos de remitos y cajas</li>
+          <li><i data-lucide="qr-code"></i>Etiqueta cada caja y la ubica</li>
           <li><i data-lucide="arrow-left-right"></i>Pide mover o entregar</li>
           <li><i data-lucide="pen-line"></i>Entrega con la firma de quien recibe</li>
         </ul>
@@ -980,9 +1141,9 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 
 
 <!-- ══════════════ 8. DUDAS ══════════════ -->
-<section class="slide" data-slide="8">
+<section class="slide" data-slide="9">
   <div class="slide-content">
-    <div class="label anim">07 · Lo que necesitamos saber</div>
+    <div class="label anim">08 · Lo que necesitamos saber</div>
     <h2 class="anim" style="font-size:2.4rem; margin-bottom:10px;">Siete preguntas para el club.</h2>
     <p class="anim" style="margin-bottom:26px;">Los números son los mismos que marcan el flujo: cada respuesta cierra un paso.</p>
     <ol class="qs anim">
@@ -1000,13 +1161,13 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 
 
 <!-- ══════════════ 9. PRÓXIMOS PASOS ══════════════ -->
-<section class="slide" data-slide="9">
+<section class="slide" data-slide="10">
   <div class="slide-content">
-    <div class="label anim">08 · Próximos pasos</div>
+    <div class="label anim">09 · Próximos pasos</div>
     <h2 class="shimmer-text anim" style="font-size:2.6rem; margin-bottom:48px;">Cómo arrancamos.</h2>
     <div class="steps anim">
       <div class="step"><div class="step-num">01</div><div><h4>Respuestas del club</h4><p>Las siete preguntas, para cerrar el flujo.</p></div></div>
-      <div class="step"><div class="step-num">02</div><div><h4>Lugares y admins</h4><p>Definir dónde se guarda la ropa y quién autoriza.</p></div></div>
+      <div class="step"><div class="step-num">02</div><div><h4>Lugares, admins e impresora</h4><p>Definir dónde se guarda la ropa, quién autoriza y la impresora de etiquetas.</p></div></div>
       <div class="step"><div class="step-num">03</div><div><h4>Carga inicial</h4><p>Contar lo que ya está en el club, un lugar por vez, y cargarlo.</p></div></div>
       <div class="step"><div class="step-num">04</div><div><h4>Prueba real</h4><p>Recibir el próximo envío de Adidas con el sistema nuevo.</p></div></div>
     </div>
@@ -1017,7 +1178,7 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 
 
 <!-- ══════════════ 10. GRACIAS ══════════════ -->
-<section class="slide slide--thanks" data-slide="10">
+<section class="slide slide--thanks" data-slide="11">
   <div class="blob blob--purple" style="top:-150px; right:-100px;"></div>
   <div class="blob blob--magenta" style="bottom:-150px; left:-100px;"></div>
   <div class="slide-content" style="position:relative; z-index:1;">
@@ -1033,7 +1194,7 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 
 
 <!-- ══════════════ 11. CHAT ══════════════ -->
-<section class="slide slide--chat" data-slide="11">
+<section class="slide slide--chat" data-slide="12">
   <div class="slide-content" style="display:flex; flex-direction:column; height:100%; max-height:600px;">
     <div class="anim" style="text-align:center; margin-bottom:24px;">
       <h2 style="font-size:1.8rem; margin-bottom:8px;">¿Tenés alguna duda sobre esta propuesta?</h2>
@@ -1043,12 +1204,12 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
       <div id="chat-messages" style="flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; gap:16px;">
         <div id="chat-suggestions" style="display:flex; flex-wrap:wrap; gap:8px;">
           <button class="chat-chip" onclick="askSuggestion(this)">Resumime la idea</button>
-          <button class="chat-chip" onclick="askSuggestion(this)">¿Cómo se recibe un envío?</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Qué hace la inteligencia artificial?</button>
+          <button class="chat-chip" onclick="askSuggestion(this)">¿Para qué sirve la etiqueta QR?</button>
           <button class="chat-chip" onclick="askSuggestion(this)">¿Qué pasa si una caja no coincide?</button>
           <button class="chat-chip" onclick="askSuggestion(this)">¿Quién autoriza las entregas?</button>
           <button class="chat-chip" onclick="askSuggestion(this)">¿Qué tiene que definir el club?</button>
-          <button class="chat-chip" onclick="askSuggestion(this)">¿Cómo se relaciona con el shop?</button>
-        </div>
+                  </div>
       </div>
       <div style="padding:16px; border-top:1px solid var(--border-subtle); display:flex; gap:12px; align-items:center;">
         <input id="chat-input" type="text" placeholder="Escribí tu pregunta..." aria-label="Tu pregunta"
@@ -1160,9 +1321,13 @@ document.querySelectorAll('.tb-viewport').forEach(function(vp) {
   const nextBtn = document.getElementById('scan-next');
   const count = document.getElementById('scan-count');
   const sum = document.getElementById('scan-sum');
+  const toast = document.getElementById('scan-toast');
   const flash = tb.querySelector('.flash');
-  let done = 0, busy = false;
+  const steps = Array.from(tb.querySelectorAll('.ai-l li'));
+  let done = 0, printed = false, busy = false, timers = [];
+  const later = function(fn, ms) { timers.push(setTimeout(fn, ms)); };
 
+  function setBtn(mode, label) { nextBtn.dataset.mode = mode; nextBtn.querySelector('.bl').textContent = label; }
   function render() {
     list.innerHTML = BOXES.map(function(b, i) {
       let cls = '', st = 'Pendiente';
@@ -1171,28 +1336,43 @@ document.querySelectorAll('.tb-viewport').forEach(function(vp) {
       return '<li class="' + cls + '"><span class="bx">Caja ' + b.n + '</span><span>' + b.art + '</span><span class="qt">' + b.q + '</span><span class="st">' + st + '</span></li>';
     }).join('');
     count.textContent = done + ' de ' + BOXES.length + ' controladas';
-    const label = nextBtn.querySelector('span');
     if (done < BOXES.length) {
-      label.textContent = 'Escanear caja ' + (done + 1);
-      sum.innerHTML = done ? 'Seguí con la caja ' + (done + 1) + '.' : 'Escaneá la etiqueta de cada caja.';
-    } else {
-      label.textContent = 'Ubicar 200 prendas';
+      setBtn('photo', 'Foto de la caja ' + (done + 1));
+      sum.innerHTML = done ? 'La IA compara cada foto con el remito.' : 'Sacá una foto de cada caja.';
+    } else if (!printed) {
+      setBtn('print', 'Imprimir 5 etiquetas');
       sum.innerHTML = '<b>5 cajas OK</b> · 1 en revisión';
+    } else {
+      setBtn('go', 'Ubicar 200 prendas');
+      sum.innerHTML = '<b>5 etiquetas impresas</b> · listas para ubicar';
     }
   }
   function shoot() {
     if (busy) return; busy = true;
     flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
-    setTimeout(function() { tb.dataset.state = 'rx'; busy = false; render(); }, 380);
+    tb.classList.add('analyzing');
+    steps.forEach(function(li, i) { li.classList.remove('on'); later(function() { li.classList.add('on'); }, 550 + i * 420); });
+    later(function() { tb.classList.remove('analyzing'); tb.dataset.state = 'rx'; busy = false; render(); }, 550 + steps.length * 420 + 450);
   }
   function next() {
-    if (done >= BOXES.length) { goToSlide(slides.indexOf(document.getElementById('s-ubicar'))); return; }
+    if (done >= BOXES.length) {
+      if (!printed) {
+        printed = true; render();
+        toast.classList.add('show'); later(function() { toast.classList.remove('show'); }, 2400);
+        return;
+      }
+      goToSlide(slides.indexOf(document.getElementById('s-ubicar'))); return;
+    }
     if (busy) return; busy = true;
-    const row = list.children[done];
-    row.classList.add('scanning');
-    setTimeout(function() { done++; busy = false; render(); }, 480);
+    list.children[done].classList.add('scanning');
+    later(function() { done++; busy = false; render(); }, 520);
   }
-  function reset() { done = 0; busy = false; tb.dataset.state = 'cam'; render(); }
+  function reset() {
+    timers.forEach(clearTimeout); timers = [];
+    done = 0; printed = false; busy = false;
+    tb.classList.remove('analyzing'); steps.forEach(function(li) { li.classList.remove('on'); });
+    toast.classList.remove('show'); tb.dataset.state = 'cam'; render();
+  }
   tb.addEventListener('click', function(e) {
     const b = e.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act;
@@ -1201,7 +1381,7 @@ document.querySelectorAll('.tb-viewport').forEach(function(vp) {
     else if (act === 'reset') reset();
     else if (act === 'mode') {
       tb.querySelectorAll('.seg button').forEach(function(x) { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-      tb.querySelector('.cam-hint').textContent = b.dataset.m === 'general' ? 'Encuadrá el remito general' : 'Encuadrá la etiqueta de la caja';
+      tb.querySelector('.cam-hint').textContent = b.dataset.m === 'general' ? 'Encuadrá el remito general' : 'Encuadrá el remito de la caja';
     }
   });
   render();
@@ -1333,6 +1513,46 @@ document.querySelectorAll('.tb-viewport').forEach(function(vp) {
 })();
 
 // ═══════════════════════════════════════
+// TABLET 3: etiqueta QR de la caja
+// ═══════════════════════════════════════
+function qrSvg(seed) {
+  const N = 25; let s = seed * 9301 + 49297;
+  const rnd = function() { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  const finder = function(x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3"/>'; };
+  const inFinder = function(x, y) { return (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9); };
+  let cells = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (!inFinder(x, y) && rnd() < 0.47) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+  }
+  return '<svg viewBox="-1 -1 ' + (N + 2) + ' ' + (N + 2) + '" shape-rendering="crispEdges" aria-hidden="true"><rect x="-1" y="-1" width="' + (N + 2) + '" height="' + (N + 2) + '" fill="#fff"/><g fill="#111">' + cells + finder(0, 0) + finder(N - 7, 0) + finder(0, N - 7) + '</g></svg>';
+}
+document.querySelectorAll('.qr[data-seed]').forEach(function(el) { el.innerHTML = qrSvg(+el.dataset.seed); });
+
+(function() {
+  const tb = document.getElementById('tb-qr');
+  const flash = tb.querySelector('.flash');
+  const toast = document.getElementById('qr-toast');
+  let busy = false, tt = null;
+  function say(msg) {
+    toast.querySelector('span').textContent = msg;
+    toast.classList.add('show'); clearTimeout(tt);
+    tt = setTimeout(function() { toast.classList.remove('show'); }, 2600);
+  }
+  tb.addEventListener('click', function(e) {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'scan') {
+      if (busy) return; busy = true;
+      flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+      setTimeout(function() { tb.dataset.state = 'info'; tb.classList.add('fresh'); busy = false; }, 420);
+    } else if (act === 'reset') {
+      tb.dataset.state = 'cam'; tb.classList.remove('fresh'); toast.classList.remove('show');
+    } else if (act === 'take') say('Se eligen talles y cantidad, y un admin lo autoriza');
+    else if (act === 'move') say('Se elige el lugar nuevo y la caja se mueve con su historial');
+  });
+})();
+
+// ═══════════════════════════════════════
 // CHAT: Q&A local (sin API)
 // ═══════════════════════════════════════
 const QA_ENTRIES = [
@@ -1343,11 +1563,15 @@ const QA_ENTRIES = [
   { keywords: ['chau', 'adios', 'nos vemos', 'bye', 'hasta luego'],
     answer: '¡Hasta luego! Cualquier duda, podés volver a consultar acá o escribir a contact@yacare.io.' },
   { keywords: ['resumen', 'resumime', 'resumi', 'de que se trata', 'que es esto', 'explicame', 'en pocas palabras', 'la idea'],
-    answer: 'Es un sistema propio del club para controlar la ropa Adidas. Cada envío se controla contra el remito, cada prenda se ubica en un lugar con un destino (staff, jugadores o eventos) y nada sale sin la autorización de un admin. Se opera con una tablet y se administra desde la computadora de la oficina. Es el paso anterior al shop: ahí se decide qué va a la venta y qué queda para el club.' },
+    answer: 'Es un sistema propio del club para controlar la ropa Adidas. Cada envío se recibe con fotos que analiza un agente de inteligencia artificial, cada caja lleva una etiqueta QR con su contenido al día y un destino (staff, jugadores o eventos), y nada sale sin la autorización de un admin. Se opera con una tablet y se administra desde la computadora de la oficina. Es el paso anterior al shop: ahí se decide qué va a la venta y qué queda para el club.' },
   { keywords: ['que puedo preguntar', 'ayuda', 'help', 'opciones'],
-    answer: 'Podés preguntarme sobre: cómo se recibe un envío, qué pasa si una caja no coincide, cómo se ubica la ropa, la diferencia entre lugar y destino, mover y entregar, los roles, la relación con el shop, la carga inicial o las preguntas para el club.' },
-  { keywords: ['recibe', 'recepcion', 'llega', 'envio', 'remito', 'foto', 'escanea', 'escaneo', 'caja'],
-    answer: 'Cuando llega un envío, el operador saca una foto del remito general con la tablet y el sistema carga todo lo que debería llegar. Después escanea cada caja y la va tildando. Si Adidas manda el remito en digital, se carga directo y la foto no hace falta. Si se usa el remito general, el de cada caja o los dos depende de cómo controla hoy el club.' },
+    answer: 'Podés preguntarme sobre: cómo se recibe un envío, qué hace la inteligencia artificial, las etiquetas QR, qué pasa si una caja no coincide, cómo se ubica la ropa, la diferencia entre lugar y destino, mover y entregar, los roles, la relación con el shop, la carga inicial o las preguntas para el club.' },
+  { keywords: ['recibe', 'recepcion', 'llega', 'envio', 'remito', 'foto', 'caja'],
+    answer: 'Cuando llega un envío, el operador saca una foto del remito con la tablet y un agente de inteligencia artificial la analiza: detecta las cajas, los artículos, los talles y las cantidades, y carga todo lo que debería llegar. Después saca una foto de cada caja y el agente confirma que coincida. Si se usa el remito general, el de cada caja o los dos depende de cómo controla hoy el club.' },
+  { keywords: ['inteligencia', 'artificial', 'agente', 'la ia', 'una ia', ' ia ', 'analiza', 'automatico'],
+    answer: 'La recepción se hace con fotos. Un agente de inteligencia artificial analiza la foto del remito y la de cada caja: lee el número de remito, detecta las cajas, los artículos, los talles y las cantidades, y lo compara con lo esperado. Nadie tiene que tipear nada, y si algo no coincide, el agente lo marca y la caja queda en revisión.' },
+  { keywords: ['etiqueta', 'qr', 'impresora', 'imprime', 'imprimir', 'escanea', 'escanear', 'codigo'],
+    answer: 'La idea es sumar una impresora de etiquetas: cada caja que entra recibe una etiqueta con un código QR. Al escanearlo con la tablet aparece qué hay adentro (por talle), dónde está, para quién es y sus últimos movimientos. Cuando se saca algo de una caja, se escanea y el contenido se actualiza, así nunca hace falta abrirla para saber qué queda.' },
   { keywords: ['no coincide', 'diferencia', 'falta', 'sobra', 'revision', 'error'],
     answer: 'Si una caja no coincide con el remito, queda en revisión: no suma al stock y no se puede ubicar hasta que el admin resuelve la diferencia con Adidas. Así lo que figura en el sistema siempre es lo que realmente entró.' },
   { keywords: ['ubica', 'ubicar', 'arrastrar', 'drag', 'lugar', 'oficina', 'deposito', 'inventario'],
@@ -1359,9 +1583,9 @@ const QA_ENTRIES = [
   { keywords: ['autoriza', 'autorizacion', 'aprueba', 'admin', 'administrador', 'permiso'],
     answer: 'Las entregas las autoriza un admin, desde la computadora de la oficina. Proponemos al menos dos admins: nadie autoriza su propio pedido, y si uno no está, el otro puede aprobar. Falta definir si tienen que poder autorizar desde el celular.' },
   { keywords: ['rol', 'roles', 'operador', 'usuario', 'usuarios', 'quien hace'],
-    answer: 'Para empezar hay dos roles. El operador, en la tablet: escanea remitos y cajas, ubica la ropa, pide movimientos y entrega con firma. El admin, en la computadora: autoriza entregas, resuelve diferencias con Adidas, ve el historial y maneja usuarios, lugares y ajustes.' },
+    answer: 'Para empezar hay dos roles. El operador, en la tablet: saca fotos de remitos y cajas, etiqueta y ubica cada caja, pide movimientos y entrega con firma. El admin, en la computadora: autoriza entregas, resuelve diferencias con Adidas, ve el historial y maneja usuarios, lugares y ajustes.' },
   { keywords: ['tablet', 'computadora', 'dispositivo', 'equipo', 'celular'],
-    answer: 'Toda la operación se hace con una sola tablet: recibir, ubicar y entregar. La computadora de la oficina se usa para lo administrativo: autorizaciones, historial, usuarios y ajustes.' },
+    answer: 'Toda la operación se hace con una sola tablet: las fotos de la recepción, escanear las etiquetas QR, ubicar y entregar. La computadora de la oficina se usa para lo administrativo: autorizaciones, historial, usuarios y ajustes.' },
   { keywords: ['shop', 'shopify', 'tienda', 'venta', 'vender', 'proveedor'],
     answer: 'Este sistema es el paso anterior al shop. Acá se decide qué va a la venta y qué queda para el club (staff, jugadores, eventos). Lo que pasa al shop sale de este sistema y desde ahí lo controla Shopify, para que una misma prenda no figure en los dos lados.' },
   { keywords: ['ya esta', 'carga inicial', 'existente', 'sin registrar', 'contar', 'conteo'],
@@ -1369,7 +1593,7 @@ const QA_ENTRIES = [
   { keywords: ['definir', 'preguntas', 'dudas', 'necesitan', 'falta', 'club tiene'],
     answer: 'Necesitamos siete respuestas del club: (1) cuántas cajas llegan y cada cuánto; (2) cómo controlan hoy las cajas; (3) si el remito detalla cada caja con talles y si Adidas lo puede mandar en digital; (4) cuánto hay sin registrar y quién lo contaría; (5) qué lugares hay y quién accede; (6) quiénes serían los admins; (7) si lo de jugadores se registra por persona o por cantidad.' },
   { keywords: ['proximo', 'siguiente', 'pasos', 'arrancar', 'empezar', 'comenzar'],
-    answer: 'Los próximos pasos son cuatro: las respuestas del club a las siete preguntas; definir lugares y admins; la carga inicial de lo que ya está; y una prueba real con el próximo envío de Adidas.' },
+    answer: 'Los próximos pasos son cuatro: las respuestas del club a las siete preguntas; definir lugares, admins e impresora de etiquetas; la carga inicial de lo que ya está; y una prueba real con el próximo envío de Adidas.' },
   { keywords: ['fan', 'china', 'otra ropa', 'merch'],
     answer: 'Empezamos por Adidas porque llega con remito y es lo más ordenado. La ropa de fan se suma después, con el mismo sistema, una vez que el circuito de Adidas esté probado.' },
   { keywords: ['historial', 'registro', 'trazabilidad', 'quien se llevo'],
