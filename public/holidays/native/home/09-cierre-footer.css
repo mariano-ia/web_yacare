@@ -1,0 +1,212 @@
+/* Bloque 09 · Newsletter + Footer */
+
+/* --- Newsletter --- */
+.newsletter { position: relative; overflow: hidden; border-top: 1px solid var(--color-line); }
+/* ancla (without shape) como marca de agua sutil — detalle de marca */
+.newsletter__anchor {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 300px;
+  height: auto;
+  opacity: .06;
+  pointer-events: none;
+  /* deriva lenta: da "vida" a la marca de agua sin distraer — solo transform */
+  animation: psl-float 11s var(--ease-in-out-soft) infinite;
+  will-change: transform;
+}
+.newsletter__inner {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--section-pad) var(--gutter);
+  text-align: center;
+}
+.newsletter__title { font-size: clamp(34px, 5.4vw, 72px); }
+.newsletter__lead {
+  margin: 18px auto 0;
+  max-width: 48ch;
+  font: 400 15px/1.6 var(--font-body);
+  color: var(--color-text-muted);
+}
+.newsletter__form {
+  /* Columna: Full name, Email y el botón uno abajo del otro, todos al mismo ancho (el del consent) */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 440px;
+  margin: 32px auto 0;
+}
+.newsletter__input {
+  width: 100%;
+  background: var(--color-ink-3);
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text);
+  font: 400 15px/1 var(--font-body);
+  padding: 15px 18px;
+  border-radius: var(--radius-pill);
+  outline: none;
+}
+.newsletter__input::placeholder { color: var(--color-text-faint); }
+.newsletter__input:focus { border-color: var(--color-aqua); }
+/* min-height = alto de los inputs (15px de texto + 30 de padding + 2 de borde): apilados, se nota si difieren */
+.newsletter__btn { width: 100%; min-height: 47px; justify-content: center; padding: 15px 26px; font-size: 14px; }
+.newsletter__consent {
+  margin: 14px auto 0;
+  max-width: 440px;
+  font: 400 12px/1.5 var(--font-body);
+  color: var(--color-text-faint);
+}
+.newsletter__consent a { color: var(--color-aqua); text-decoration: underline; text-underline-offset: 2px; }
+.newsletter__consent a:hover { color: var(--color-text); }
+.newsletter__msg {
+  min-height: 14px;
+  margin-top: 16px;
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: .12em;
+  color: var(--color-teal);
+}
+
+/* --- Footer --- */
+.footer { border-top: 1px solid var(--color-line); position: relative; overflow: hidden; }
+.footer .psl-container { position: relative; z-index: 1; padding-block: clamp(48px, 6vw, 72px); }
+
+/* Ghost text de marca (blackletter Cabazon gigante, apenas sobre el ink) — textura de fondo del
+   footer, inspirada en el brandbook (wordmark enorme detrás del contenido). */
+.footer__ghost {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  margin: 0;
+  font: 400 clamp(150px, 30vw, 420px)/0.78 var(--font-detail);
+  letter-spacing: -.03em;
+  color: rgba(244, 241, 234, .045);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Lockup del tagline oficial ("Anchored in Glory · Pride of the City") */
+.ftag {
+  text-align: center;
+  padding: clamp(6px, 2vw, 20px) 0 clamp(30px, 4vw, 46px);
+  margin-bottom: clamp(30px, 4vw, 46px);
+  border-bottom: 1px solid var(--color-line);
+}
+.ftag__kicker {
+  display: block;
+  margin-bottom: 18px;
+  font: 500 var(--fs-label)/1 var(--font-label);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+.ftag__lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 22px);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.ftag__rule { flex: 1 1 auto; height: 1px; background: linear-gradient(90deg, transparent, var(--color-aqua)); }
+.ftag__lockup .ftag__rule:last-child { background: linear-gradient(90deg, var(--color-aqua), transparent); }
+.ftag__word {
+  flex: none;
+  font: 400 clamp(26px, 4.4vw, 52px)/1 var(--font-detail);   /* Cabazon (blackletter), aquamarine */
+  color: var(--color-aqua);
+  white-space: nowrap;
+}
+.ftag__seal {
+  flex: none;
+  width: clamp(46px, 6vw, 62px);
+  height: clamp(46px, 6vw, 62px);
+  border-radius: 50%;
+  background: var(--color-aqua);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 3px rgba(170, 246, 230, .2), inset 0 0 0 2px rgba(12, 12, 10, .1);
+}
+.ftag__seal img { width: 56%; height: auto; display: block; }
+.ftag__sub {
+  display: block;
+  margin-top: 15px;
+  font: 500 var(--fs-kicker)/1 var(--font-label);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+/* El ghost usa clamp(150px, 30vw, 420px) + white-space:nowrap: en pantallas angostas gana el piso
+   de 150px, el wordmark completo mide mucho mas que el viewport y el overflow:hidden del footer
+   deja ver solo una tajada del medio ("St Lu"), que se lee como una mancha gris sin sentido
+   (reportado por el cliente 2026-09-22 con captura de un iPhone). Abajo de 640px lo atamos al
+   ancho real de la pantalla para que entre el wordmark entero, que es lo que le da la textura. */
+@media (max-width: 640px) {
+  .footer__ghost { font-size: clamp(42px, 13vw, 90px); }
+}
+
+@media (max-width: 480px) {
+  .ftag__word { font-size: 22px; }
+  .ftag__seal { width: 42px; height: 42px; }
+  .ftag__lockup { gap: 10px; }
+}
+
+.footer__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.footer__brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-text); }
+.footer__crest {
+  height: 47px; width: auto; display: block;
+  transition: transform var(--dur-med) var(--ease-out-expo);
+  will-change: transform;
+}
+.footer__brand:hover .footer__crest { transform: rotate(-6deg) scale(1.06); }
+
+.footer__cols { display: flex; gap: clamp(28px, 5vw, 64px); flex-wrap: wrap; }
+.footer__col { display: flex; flex-direction: column; gap: 12px; }
+.footer__col-title { font: 500 10px/1 var(--font-mono); letter-spacing: .16em; color: var(--color-text-faint); text-transform: uppercase; }
+.footer__col a { font: 400 14px/1 var(--font-body); color: var(--color-text-muted); text-decoration: none; }
+.footer__col a:hover { color: var(--color-text); }
+/* Soccer School: etiqueta "5–13" en el rojo de la School, con el corte en diagonal del botón "Register now" */
+.footer__col a.footer__school { display: inline-flex; align-items: center; gap: 9px; }
+.footer__school i {
+  padding: 5px 12px 5px 7px;
+  background: var(--color-school-red); color: var(--color-white);
+  font: 700 10px/1 var(--font-body); font-style: normal; letter-spacing: .06em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* Redes: fila de íconos circulares, monocromos, en currentColor; hover aqua */
+.footer__social { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer__social a {
+  width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-line-strong); border-radius: 50%;
+  color: var(--color-text-muted); transition: color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.footer__social a:hover { color: var(--color-aqua); border-color: var(--color-aqua); transform: translateY(-1px); }
+.footer__social svg { width: 17px; height: 17px; display: block; }
+
+.footer__bottom {
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font: 500 11px/1.5 var(--font-mono);
+  letter-spacing: .06em;
+  color: var(--color-text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter__anchor { animation: none; }
+  .footer__crest { transition: none; }
+  .footer__brand:hover .footer__crest { transform: none; }
+}

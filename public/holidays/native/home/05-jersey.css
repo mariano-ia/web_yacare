@@ -1,0 +1,32 @@
+/* Bloque 05 · Jersey / Shop */
+
+.jersey { border-top: 1px solid var(--color-line); position: relative; overflow: hidden; }
+
+.jersey__grid {
+  padding-block: var(--section-pad);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+/* stage 360° un 20% más chico, centrado en su columna */
+.jersey psl-jersey-viewer { display: block; width: 80%; justify-self: center; }
+@media (max-width: 860px) {
+  .jersey psl-jersey-viewer { width: 100%; max-width: 380px; }
+}
+
+/* max-width calibrado contra el copy en ES (más largo que EN) para que sea siempre ≤2 líneas */
+.jersey__title { max-width: 19ch; font-size: clamp(34px, 5.4vw, 72px); }
+.jersey__lead {
+  margin: 22px 0 0;
+  max-width: 46ch;
+  font: 400 var(--fs-body-lg)/1.6 var(--font-body);
+  color: var(--color-text-muted);
+}
+
+.jersey__buy { margin-top: 32px; }
+
+@media (max-width: 860px) {
+  .jersey__grid { grid-template-columns: 1fr; }
+}

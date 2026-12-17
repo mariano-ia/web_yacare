@@ -1,0 +1,68 @@
+/* <psl-jersey-viewer> — stage 360° scroll-scrubbed. Ver decisiones en jersey-viewer.js */
+
+psl-jersey-viewer { display: block; }
+
+.jviewer {
+  position: relative;
+  aspect-ratio: 4/5;
+  border-radius: 18px;
+  overflow: hidden;
+  /* estudio claro, igual que la secuencia de frames (se ve solo mientras precargan) */
+  background: #d6d6d3;
+  border: 1px solid var(--color-line);
+}
+
+/* el canvas donde se dibuja el frame actual (llena el stage: frames 4:5 = stage 4:5) */
+.jviewer__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+.jviewer.is-loaded .jviewer__canvas { opacity: 1; }
+
+/* Skeleton claro con shimmer — mientras precarga el primer frame (nunca spinner) */
+.jviewer__skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+.jviewer.is-loading .jviewer__skeleton { opacity: 1; }
+.jviewer.is-loaded .jviewer__skeleton { opacity: 0; }
+.jviewer__skeleton-shape {
+  width: 46%;
+  height: 64%;
+  border-radius: 14px;
+  background: linear-gradient(100deg, rgba(0, 0, 0, .03) 30%, rgba(0, 0, 0, .09) 50%, rgba(0, 0, 0, .03) 70%);
+  background-size: 200% 100%;
+  animation: psl-shimmer 1.4s ease-in-out infinite;
+}
+
+/* hint "scroll to rotate" — sobre el panel claro; se va apenas empieza a girar */
+.jviewer__tag--hint {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: .16em;
+  color: rgba(12, 12, 10, .5);
+  background: rgba(255, 255, 255, .45);
+  backdrop-filter: blur(2px);
+  padding: 6px 9px;
+  border-radius: 5px;
+  transition: opacity 300ms ease;
+}
+.jviewer__tag--hint.is-hidden { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jviewer__skeleton-shape { animation: none; }
+  .jviewer__canvas { transition: none; }
+}

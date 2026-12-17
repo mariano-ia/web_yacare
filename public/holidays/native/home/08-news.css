@@ -1,0 +1,64 @@
+/* Bloque 08 · News */
+
+.news .psl-container { padding-block: var(--section-pad); }
+
+.news__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+.news__title { font-size: clamp(32px, 4.6vw, 58px); }
+.news__all { font: 600 13px/1 var(--font-body); letter-spacing: .02em; color: var(--color-text-on-paper); text-decoration: none; white-space: nowrap; }
+
+.news__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+/* Las cards mockeadas del HTML son <article> (estáticas). Las que arma 08-news.js con noticias
+   reales son <a href="..."> al post real de WordPress — por eso .ncard soporta ambos tags:
+   display:block/text-decoration/color acá son no-op en <article> y necesarios en <a>. Hover sutil
+   porque las reales SÍ son clickeables (antes, mockeadas, no llevaban ningún link real). */
+.ncard {
+  display: block;
+  background: var(--color-paper-card);
+  border: 1px solid var(--color-paper-line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--dur-fast, 160ms) var(--ease-out-soft, ease);
+}
+a.ncard:hover,
+a.ncard:focus-visible { border-color: var(--color-aqua-deep); }
+
+/* Con motion activo la card lleva [data-reveal]: transición de ENTRADA (stagger del grupo,
+   --reveal-delay lo setea motion.js). No es hover. */
+.psl-motion .ncard[data-reveal] {
+  transition: opacity var(--dur-med) var(--ease-out-soft),
+              transform var(--dur-med) var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.ncard__media {
+  aspect-ratio: 16/10;
+  background: repeating-linear-gradient(135deg, #E7E1D4, #E7E1D4 11px, #E1DACB 11px, #E1DACB 22px);
+}
+/* Foto real (08-news.js): reemplaza el placeholder rayado por la imagen destacada del post. */
+.ncard__media--photo {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.ncard__body { padding: 20px 20px 24px; }
+.ncard__date { font: 500 10px/1 var(--font-mono); letter-spacing: .14em; color: var(--color-text-on-paper-faint); text-transform: uppercase; }
+.ncard__title { margin: 12px 0 0; font: 800 18px/1.1 var(--font-display); letter-spacing: var(--ls-display); color: var(--color-text-on-paper); }
+
+/* Excerpt siempre visible (sin reveal por hover). Texto real en el DOM (indexable). */
+.ncard__excerpt {
+  margin: 12px 0 0;
+  font: 400 13px/1.5 var(--font-body);
+  color: var(--color-text-on-paper-muted);
+}
+
+@media (max-width: 860px) { .news__grid { grid-template-columns: 1fr; } }

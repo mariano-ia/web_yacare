@@ -1,0 +1,286 @@
+/* Bloque 04 · Proof / milestones */
+
+.proof { position: relative; overflow: hidden; }
+.proof .psl-container { padding-block: var(--section-pad); }
+
+.proof__title { max-width: 24ch; font-size: clamp(34px, 5.6vw, 76px); }
+.proof__lead {
+  margin: 22px 0 0;
+  max-width: 56ch;
+  font: 400 var(--fs-body-lg)/1.6 var(--font-body);
+  color: var(--color-text-muted);
+}
+
+/* ====== PEEK (linterna sobre el render) ====== */
+.proof__peek {
+  position: relative;
+  margin-top: clamp(40px, 5vw, 60px);
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  background: #000;
+}
+.proof__peek-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* con las luces bajas (tenue) mientras se espía Y durante la expansión del reveal — hasta .lights-on.
+   peek--auto = modo mobile: el render se ve entero (sin linterna) pero apagado hasta entrar en viewport. */
+.proof__peek.peek--active:not(.lights-on) .proof__peek-img { filter: brightness(.5) saturate(.9); }
+/* mobile: no hay capa negra ni linterna, la foto ES el contenido -> apagarla a .5 la dejaba
+   ilegible en un render nocturno. .72 se lee y igual deja notar el encendido. */
+.proof__peek.peek--auto:not(.lights-on) .proof__peek-img { filter: brightness(.72) saturate(.95); }
+/* .lights-on lo agrega el JS un instante DESPUÉS de que terminó de abrirse el círculo:
+   se encienden TODAS las luces (flicker de reflector → brillo pleno). Sin fill: reposo = brillo base. */
+.proof__peek.lights-on .proof__peek-img { animation: proof-lights-on 1.3s var(--ease-out-soft); }
+@keyframes proof-lights-on {
+  0%   { filter: brightness(.5) saturate(.9); }
+  10%  { filter: brightness(1.28) saturate(1.06); }
+  16%  { filter: brightness(.55) saturate(.9); }
+  27%  { filter: brightness(1.32) saturate(1.08); }
+  35%  { filter: brightness(.72); }
+  50%  { filter: brightness(1.34) saturate(1.1); }
+  64%  { filter: brightness(.96); }
+  100% { filter: brightness(1) saturate(1); }
+}
+
+/* destello (surge de luz) desde el punto del click */
+.proof__peek-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, .75), rgba(170, 246, 230, .28) 38%, transparent 68%);
+}
+.proof__peek.lights-on .proof__peek-flash { animation: proof-flash .6s ease-out; }
+@keyframes proof-flash { 0% { opacity: 0; } 12% { opacity: .6; } 100% { opacity: 0; } }
+
+/* ====== REFLECTORES: blooms de luz que "prenden" en las torres / videoboard / tribuna ====== */
+.proof__peek-lights { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.proof__peek-lamp {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 260px);
+  height: var(--s, 260px);
+  margin: calc(var(--s, 260px) / -2) 0 0 calc(var(--s, 260px) / -2);
+  border-radius: 50%;
+  /* luz cálida de reflector */
+  background: radial-gradient(circle, rgba(255, 244, 214, .9), rgba(255, 240, 200, .34) 30%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.proof__peek-lamp--cool { background: radial-gradient(circle, rgba(222, 248, 255, .85), rgba(170, 246, 230, .3) 34%, transparent 68%); }
+.proof__peek-lamp--wide { background: radial-gradient(circle, rgba(255, 246, 222, .6), rgba(255, 240, 205, .22) 42%, transparent 72%); }
+/* prenden con .lights-on: flicker de reflector, cada uno con su delay; quedan encendidos (both) */
+.proof__peek.lights-on .proof__peek-lamp {
+  animation:
+    proof-lamp-on 1.5s ease-out var(--lamp-d, 0s) both,
+    proof-lamp-idle 5.5s var(--ease-in-out-soft) calc(var(--lamp-d, 0s) + 1.6s) infinite;
+}
+@keyframes proof-lamp-idle {
+  0%, 100% { opacity: var(--lamp-o, .7); }
+  50%      { opacity: calc(var(--lamp-o, .7) * .84); }
+}
+@keyframes proof-lamp-on {
+  0%   { opacity: 0; }
+  14%  { opacity: .85; }
+  20%  { opacity: .12; }
+  38%  { opacity: 1; }
+  48%  { opacity: .35; }
+  70%  { opacity: .9; }
+  100% { opacity: var(--lamp-o, .7); }
+}
+
+/* capa negra plena con el hueco-linterna. BORDE PLENO (sin blur). Solo con JS (.peek--active). */
+.proof__peek-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: none;
+  background: #000;
+}
+.proof__peek.peek--active .proof__peek-mask {
+  display: block;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+    transparent calc(var(--r, 120px) - 1px),
+    #000 var(--r, 120px));
+}
+
+/* anillo aqua alrededor de la linterna (sigue el cursor vía --mx/--my/--r) */
+.proof__peek-ring {
+  position: absolute;
+  z-index: 5;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: calc(var(--r, 120px) * 2);
+  height: calc(var(--r, 120px) * 2);
+  margin: calc(var(--r, 120px) * -1) 0 0 calc(var(--r, 120px) * -1);
+  border-radius: 50%;
+  border: 2px solid var(--color-aqua);
+  box-shadow: 0 0 18px rgba(170, 246, 230, .4);
+  pointer-events: none;
+  display: none;
+}
+.proof__peek.peek--active .proof__peek-ring { display: block; }
+
+/* ===== MOBILE (peek--touch): la misma linterna, pero arrastrable con el dedo =====
+   Dos diferencias con desktop, las dos por el dedo:
+   1) el hueco va DESPLAZADO por encima del punto de contacto (lo calcula el JS en --my), como la
+      lupa de selección de texto de iOS: si quedara debajo, el dedo taparía justo lo que se mira.
+   2) la capa no es negra plena sino un velo: el visitante que no toca nada igual ve el render y el
+      bloque no parece roto. El velo ya oscurece, así que la foto NO se apaga además. */
+.proof__peek.peek--touch { touch-action: none; }          /* el arrastre explora, no scrollea */
+.proof__peek.peek--touch.is-revealed { touch-action: auto; }
+.proof__peek.peek--touch.peek--active .proof__peek-mask {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+    transparent calc(var(--r, 88px) - 1px),
+    rgba(12, 12, 10, .8) var(--r, 88px));
+}
+.proof__peek.peek--touch.peek--active:not(.lights-on) .proof__peek-img { filter: none; }
+.proof__peek.peek--touch.peek--active:not(.is-revealed) { cursor: pointer; }
+/* la etiqueta NO sigue a la linterna en mobile: la caja mide ~195px de alto y entre el circulo
+   y sus bordes no queda lugar, se recortaba. Va fija al pie, centrada. */
+.proof__peek.peek--touch .proof__peek-label,
+.proof__peek.peek--touch.peek--label-above .proof__peek-label {
+  left: 50%;
+  top: auto;
+  bottom: 10px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+/* el círculo LATE para llamar la atención; deja de latir apenas el usuario lo mueve (.peek--touched) */
+.proof__peek.peek--active:not(.is-revealed):not(.peek--touched) .proof__peek-ring { animation: proof-peek-pulse 1.25s ease-in-out infinite; }
+.proof__peek.is-revealed .proof__peek-ring { opacity: 0; transition: opacity .5s ease; }
+@keyframes proof-peek-pulse {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 20px rgba(170, 246, 230, .4),  inset 0 0 24px rgba(170, 246, 230, .1); }
+  50%      { transform: scale(1.07); box-shadow: 0 0 38px rgba(170, 246, 230, .75), inset 0 0 40px rgba(170, 246, 230, .2); }
+}
+
+/* la linterna ES el cursor: lo ocultamos mientras se espía; vuelve al revelar */
+.proof__peek.peek--active:not(.is-revealed) { cursor: none; }
+
+/* etiqueta que acompaña a la linterna: invita a espiar y, tras explorar, muta (scramble) al CTA.
+   sigue al cursor (--lx clamp horizontal en JS; flip arriba/abajo cerca del borde inferior). */
+.proof__peek-label {
+  position: absolute;
+  z-index: 6;
+  left: var(--lx, 50%);
+  top: var(--my, 50%);
+  transform: translate(-50%, calc(var(--peek-r0, 120px) + 20px));
+  font: 600 12px/1.2 var(--font-label);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--color-aqua);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, .85);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s ease, color .4s ease, text-shadow .4s ease;
+}
+.proof__peek.peek--active:not(.is-revealed) .proof__peek-label { opacity: 1; }
+.proof__peek.peek--label-above .proof__peek-label {
+  transform: translate(-50%, calc(-100% - var(--peek-r0, 120px) - 20px));
+}
+/* fase CTA: la etiqueta se enciende (glow aqua) para leerse como acción */
+.proof__peek.peek--ready .proof__peek-label {
+  color: #fff;
+  text-shadow: 0 0 16px rgba(170, 246, 230, .9), 0 1px 14px rgba(0, 0, 0, .85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof__peek.peek--active:not(.is-revealed) .proof__peek-ring { animation: none !important; }
+  .proof__peek.lights-on .proof__peek-lamp { animation: proof-lamp-on 1.5s ease-out var(--lamp-d, 0s) both; }
+}
+
+.proof__stage { position: relative; margin-top: clamp(40px, 5vw, 60px); }
+
+/* ====== TIMELINE = overlay sobre el render, aparece ~2s post-reveal (desktop) ====== */
+.proof__timeline {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 7;
+  margin: 0;
+  padding: 26px 30px 26px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* scrim negro-gradient para legibilidad sobre la foto */
+  background: linear-gradient(to top,
+    rgba(0, 0, 0, .96) 0%, rgba(0, 0, 0, .92) 46%, rgba(0, 0, 0, .55) 82%, transparent 100%);
+  border-radius: 0 0 16px 16px;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity .8s var(--ease-out-soft), transform .8s var(--ease-out-soft);
+}
+.proof__stage.timeline-in .proof__timeline { opacity: 1; transform: none; pointer-events: auto; }
+
+/* eje 2024 → 2027 dibujado por JS (scaleX = --proof-p) */
+.proof__timeline::before {
+  content: "";
+  position: absolute;
+  top: 26px; left: 30px; right: 30px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(var(--proof-p, 0));
+  background: linear-gradient(90deg, var(--color-aqua-deep), var(--color-aqua));
+  will-change: transform;
+}
+
+.proof__step { padding: 24px 18px 0 0; position: relative; transition: opacity 300ms ease; }
+.proof__step:not(.is-active) { opacity: .5; }
+.proof__step.is-active { opacity: 1; }
+
+.proof__dot {
+  position: absolute;
+  top: -4px; left: 0;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.proof__step.is-active .proof__dot { transform: scale(1.5); box-shadow: 0 0 0 4px rgba(170, 246, 230, .18); }
+.proof__dot[data-state="done"] { background: var(--color-teal); }
+.proof__dot[data-state="now"]  { background: var(--color-sky); }
+.proof__dot[data-state="next"] { background: rgba(239, 235, 225, .35); }
+.proof__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; opacity: 0; pointer-events: none; }
+.proof__step.is-active .proof__dot::after { animation: psl-ping var(--dur-reveal) var(--ease-out-soft) 1; }
+
+.proof__year { font: 500 11px/1 var(--font-mono); letter-spacing: .18em; text-transform: uppercase; }
+.proof__year--done { color: var(--color-teal); }
+.proof__year--now  { color: var(--color-sky); }
+.proof__year--next { color: rgba(239, 235, 225, .5); }
+.proof__step-title { margin: 11px 0 5px; font: 800 18px/1.05 var(--font-display); letter-spacing: var(--ls-display); color: #fff; }
+.proof__step-desc { margin: 0; font: 400 12.5px/1.5 var(--font-body); color: rgba(239, 235, 225, .74); }
+
+/* ≤780: la timeline va DEBAJO del peek (estática, siempre visible) — la foto es chica para overlay */
+@media (max-width: 780px) {
+  .proof__timeline {
+    /* relative, NO static: el eje 2024->2027 es un ::before absolute. Con static, el timeline deja
+       de ser su bloque contenedor y el ::before se ancla a .proof__stage -> la linea aqua se iba
+       al borde SUPERIOR del bloque, flotando arriba de la foto (reportado 2026-09-22 en mobile). */
+    position: relative;
+    opacity: 1; transform: none; pointer-events: auto;
+    background: none;
+    border-radius: 0;
+    margin-top: 26px;
+    padding: 26px 0 0;
+    border-top: 1px solid var(--color-line-strong);
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 26px;
+  }
+  .proof__timeline::before { top: -1px; left: 0; right: 0; }
+  .proof__step { padding: 26px 22px 0; }
+  .proof__step:not(.is-active) { opacity: 1; }
+  .proof__step-title { color: var(--color-text); }
+  .proof__step-desc { color: var(--color-text-muted); }
+}
+@media (max-width: 460px) {
+  .proof__timeline { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proof__timeline { transition: none; }
+  .proof__dot::after, .proof__step.is-active .proof__dot::after { animation: none; }
+}

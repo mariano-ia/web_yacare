@@ -1,0 +1,62 @@
+<!--
+  Bloque 04 · Proof / construction schedule — Home. 🟩 Nativo.
+  Muestra la obra como prueba de que el proyecto es real: "peek" del render con una linterna →
+  al hacer click se revela entero → la timeline de obra aparece sobre la foto. Todo en 04-proof.js.
+-->
+<section class="proof surface-ink" id="proof">
+  <div class="psl-container" data-reveal-group="90">
+    <span class="psl-kicker" data-reveal>02 — Proof</span>
+    <h2 class="psl-h2 proof__title" data-reveal>This isn&rsquo;t a pitch deck. It&rsquo;s a construction schedule.</h2>
+    <p class="proof__lead" data-reveal>Land approved. Ground broken. A reserve team already competing in the USL Academy League. Every year between here and 2027 has a date on it.</p>
+
+    <!-- Peek: el complejo detrás, capa negra plena adelante con una "linterna" que sigue el mouse.
+         Click (o tap) revela todo. Lo activa/anima 04-proof.js (initProofTimeline → setupPeek). -->
+    <div class="proof__stage" data-reveal="scale">
+      <div class="proof__peek" data-peek tabindex="0" role="button"
+         aria-label="Sneak peek — click to reveal the full stadium complex">
+      <img class="proof__peek-img" src="/holidays/assets/proof/stadium-aerial.webp"
+           alt="Aerial render of the Port St. Lucie SC stadium complex"
+           width="1920" height="1072" loading="lazy" decoding="async" />
+      <!-- reflectores: blooms de luz en las torres, el videoboard y la tribuna — prenden con .lights-on -->
+      <div class="proof__peek-lights" aria-hidden="true">
+        <span class="proof__peek-lamp" style="--x:8%;  --y:4%;  --s:300px; --lamp-o:.95; --lamp-d:0s"></span>
+        <span class="proof__peek-lamp" style="--x:15%; --y:21%; --s:230px; --lamp-o:.8;  --lamp-d:.14s"></span>
+        <span class="proof__peek-lamp proof__peek-lamp--cool" style="--x:50%; --y:19%; --s:250px; --lamp-o:.7;  --lamp-d:.22s"></span>
+        <span class="proof__peek-lamp proof__peek-lamp--wide" style="--x:44%; --y:9%;  --s:440px; --lamp-o:.55; --lamp-d:.06s"></span>
+        <span class="proof__peek-lamp proof__peek-lamp--wide" style="--x:60%; --y:11%; --s:320px; --lamp-o:.5;  --lamp-d:.3s"></span>
+      </div>
+      <div class="proof__peek-flash" aria-hidden="true"></div>
+      <div class="proof__peek-mask" aria-hidden="true"></div>
+      <div class="proof__peek-ring" aria-hidden="true"></div>
+      <span class="proof__peek-label" aria-hidden="true"></span>
+    </div>
+
+      <ol class="proof__timeline">
+      <li class="proof__step">
+        <span class="proof__dot" data-state="done" aria-hidden="true"></span>
+        <span class="proof__year proof__year--done">2024 · Done</span>
+        <h3 class="proof__step-title">Land approved</h3>
+        <p class="proof__step-desc">Site secured on the Treasure Coast. Paperwork, not vibes.</p>
+      </li>
+      <li class="proof__step">
+        <span class="proof__dot" data-state="done" aria-hidden="true"></span>
+        <span class="proof__year proof__year--done">2026 · Done</span>
+        <h3 class="proof__step-title">Groundbreaking</h3>
+        <p class="proof__step-desc">Construction underway on stadium and training grounds.</p>
+      </li>
+      <li class="proof__step">
+        <span class="proof__dot" data-state="now" aria-hidden="true"></span>
+        <span class="proof__year proof__year--now">2026</span>
+        <h3 class="proof__step-title">Steel rising</h3>
+        <p class="proof__step-desc">Phase-one seating bowl takes shape. Squad building begins.</p>
+      </li>
+      <li class="proof__step proof__step--last">
+        <span class="proof__dot" data-state="next" aria-hidden="true"></span>
+        <span class="proof__year proof__year--next">2027 · Next</span>
+        <h3 class="proof__step-title">First whistle</h3>
+        <p class="proof__step-desc">Debut in USL League One. The first pro match in the city.</p>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
